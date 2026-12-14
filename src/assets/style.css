@@ -486,6 +486,11 @@ html[data-lang="both"] .card-category .bi-en { display: block; margin-left: 0; }
 /* 范围 chip：中英两段放不下时，英文整体换到下一行，不从词中间断开 */
 .filter-scope { flex-wrap: wrap; padding: 3px 10px; }
 .filter-scope .bi-zh, .filter-scope .bi-en { white-space: nowrap; }
+/* 双语档的 range chip：中英并排会把 chip 撑到一行放不下两个
+   （「我的收藏 My favorites」一个就 150px）。英文另起一行后 chip 变窄，
+   一行能放下两个 */
+html[data-lang="both"] .filter-scope { flex-direction: column; align-items: flex-start; }
+html[data-lang="both"] .filter-scope .bi-en { margin-left: 0; }
 .filter-scope.is-on {
   border-color: var(--accent); color: var(--accent-fg); font-weight: 600;
   background: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -539,7 +544,10 @@ html[data-lang="both"] .card-category .bi-en { display: block; margin-left: 0; }
      nowrap 下文字宽度翻倍，而 max-width: 100% 只夹住盒子不夹住文字，
      文字会溢出来压到相邻 chip 上（窄屏最明显）。换行后盒子包得住内容。 */
   white-space: normal;
+  /* 中英各自是一整个名字，放不下时英文整体换到下一行，不从词中间断开 */
+  flex-wrap: wrap;
 }
+.map-chip .bi-zh, .map-chip .bi-en { white-space: nowrap; }
 .map-chip .cc {
   min-width: 16px; text-align: center; border-radius: 4px; padding: 0 3px;
   background: color-mix(in srgb, var(--line-soft) 55%, transparent);
@@ -821,21 +829,13 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
      三项横排时会把细条撑得比面板还宽，末尾的数字被挤出屏幕 */
   .hero-stats span .bi-en { display: block; margin-left: 0; font-size: 11px; line-height: 1.25; }
   .hero-panel > p { margin-top: 9px; padding-top: 8px; }
-  /* 页首目录改成一行一分区、chips 横向滚动：分类若全部换行排，平板竖屏要占掉整屏，
-     用户滚不到卡片就没了。窄屏上侧栏抽屉仍然兜底全部分类，这里只给入口 */
+  /* 页首目录：chips 放不下就换行，不再横着滑。
+     横滑的条子两端都截在词中间，看着像坏了；手指也得先知道能滑，才知道后面还有 */
   .all-map { margin-bottom: 16px; }
   .all-map-row { margin: 0 0 8px; gap: 9px; }
   .all-map-sec { min-width: 0; line-height: 1.7; }
-  .all-map-chips {
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    padding-bottom: 1px; -webkit-overflow-scrolling: touch;
-  }
-  .all-map-chips::-webkit-scrollbar { display: none; }
-  .all-map-chips .map-chip {
-    /* chip 按内容取宽。max-width: 100% 会把它压到容器宽，
-       里面的文字是 nowrap，溢出了胶囊本身——双语档下每个 chip 都在漏字 */
-    flex: 0 0 auto; max-width: none;
-  }
+  .all-map-chips { flex-wrap: wrap; row-gap: 5px; }
+  .all-map-chips .map-chip { flex: 0 0 auto; max-width: 100%; }
 }
 @media (max-width: 680px) {
   .topbar-inner {
@@ -947,13 +947,10 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
      （双语档的按钮更宽，320px 下只剩 90px），排不下就让按钮换到下一行 */
   .copy-panel-head { flex-wrap: wrap; gap: 8px; }
   .copy-panel-head > div { flex: 1 1 220px; min-width: 0; }
-  /* 页首目录：分区名与 chips 不再并排。英文档与双语档的分区名要占掉一半宽度，
-     chips 只剩 130px，连一个 chip 都放不下。分区名独占一行，chips 横着滚。
-     中文档的分区名只有四个字，并排也放得下，保持原来的一行一区 */
-  html[data-lang="en"] .all-map-row,
-  html[data-lang="both"] .all-map-row { flex-direction: column; align-items: stretch; gap: 4px; }
-  html[data-lang="en"] .all-map-sec,
-  html[data-lang="both"] .all-map-sec { min-width: 0; }
+  /* 页首目录：分区名与 chips 不再并排。分区名要占掉一块宽度，
+     chips 换行后能用的地方本就不多。分区名独占一行，chips 整行排 */
+  .all-map-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .all-map-sec { min-width: 0; }
 }
 @media (max-width: 390px) {
   .topbar-inner {
