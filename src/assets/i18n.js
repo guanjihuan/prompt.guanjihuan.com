@@ -14,8 +14,8 @@ window.PLIB_I18N = {
   '打开分类导航': 'Open category navigation',
   '提示词工作台': 'PROMPT WORKSPACE',
   '需求即提示词': 'Your requirement is the prompt',
-  '下一次对话，从一条好提示词开始': 'Start your next conversation with a better prompt',
-  '把需求说清楚，提示词就写好了。从工程实现到学术写作，把反复验证过的提示词按场景归类整理。无需登录，复制即用。': 'State the requirement clearly and the prompt is ready. Explore field-tested prompts for everything from software engineering to academic writing, organized by scenario. No sign-in; just copy and use.',
+  '下一次对话，从把需求说清楚开始': 'Start your next conversation by stating the requirement clearly',
+  '做法与验收标准按场景备好，从工程实现到学术写作反复验证过。无需登录，复制即用。': 'Methods and acceptance criteria are ready for every scenario, from software engineering to academic writing. No sign-in; copy and paste.',
   '内容统计': 'Library statistics',
   '条提示词': 'Prompts',
   '个分类': 'Categories',
@@ -118,9 +118,9 @@ window.PLIB_I18N = {
   '取消': 'Cancel',
   '保存提示词': 'Save prompt',
   '保存修改': 'Save changes',
-  '聚焦搜索框': 'Focus search',
+  '聚焦搜索框': 'Focus the search box',
   '关闭弹层 / 收起面板 / 清空搜索': 'Close dialogs / collapse panels / clear search',
-  '打开关于面板': 'Open this panel',
+  '打开关于面板': 'Open the about panel',
   '在卡片行与行之间上下移动': 'Move between rows of cards',
   '在同一行卡片之间左右移动': 'Move between cards in the same row',
   '复制当前提示词（优先简洁版）': 'Copy current prompt (short version when available)',
@@ -137,11 +137,14 @@ window.PLIB_I18N = {
   '换个分类看看，或者新建一条属于自己的提示词。': 'Try another category or create your own prompt.',
   '查看全部提示词': 'View all prompts',
   '关键词': 'Keyword',
-  '范围': 'Scope',
   '分类': 'Category',
   '当前筛选': 'Filters',
+  '切换范围': 'Switch scope',
   '移除此条件': 'Remove this filter',
   '移除': 'Remove',
+  '这个标签下没有提示词': 'No prompts under this tag',
+  '当前范围里没有带这个标签的条目，换个标签或换个范围看看。': 'Nothing in the current scope carries this tag; try another tag or another scope.',
+  '清空标签筛选': 'Clear the tag filter',
   '这一类覆盖': 'This category covers',
   '全部分类目录': 'All categories',
   '全部提示词按复制次数从多到少排列': 'All prompts sorted by copy count, highest first',
@@ -192,7 +195,7 @@ window.PLIB_I18N = {
   '主题': ' theme',
 
   'GUAN 提示词库 · 按场景分类的常用提示词': 'GUAN Prompt Library · Practical prompts organized by scenario',
-  '个人整理的提示词库：从工程实现到学术写作，反复验证过的提示词按场景分类，支持多关键词搜索、一键复制、收藏与自定义，无需登录。': 'A curated prompt library covering software engineering through academic writing. Search field-tested prompts by scenario with multiple keywords, copy in one click, favorite, and customize. No sign-in required.',
+  '个人整理的提示词库：从工程实现到学术写作，反复验证过的提示词按场景分类，支持多关键词搜索、一键复制、收藏与自定义，无需登录。': 'A personally curated prompt library: field-tested prompts from software engineering to academic writing, organized by scenario, with multi-keyword search, one-click copy, favorites, and custom prompts. No sign-in required.',
   '从工程实现到学术写作，反复验证过的提示词按场景分类，搜索即取、复制即用，无需登录。': 'Field-tested prompts from software engineering to academic writing, organized by scenario. Search, copy, and use without signing in.',
   'GUAN 提示词库 · 常用智能体提示词分类检索': 'GUAN Prompt Library · Browse agent prompts by category',
   '页面不存在 · GUAN 提示词库': 'Page not found · GUAN Prompt Library',
@@ -209,13 +212,14 @@ window.PLIB_I18N = {
   '#条目 id': '#prompt id',
 
   /* 分区名：侧栏把分类按这几个分区归并（与 src/i18n/sections.json 保持一致） */
-  '通用任务': 'General Tasks',
+  '通用方法': 'General Methods',
   '软件工程': 'Software Engineering',
-  '界面与产品': 'Interface and Product',
+  '界面与产品': 'Interfaces and Products',
   '文档与表达': 'Documents and Expression',
   '学术研究': 'Academic Research',
   '办公事务': 'Office Work',
-  '智能体与指令': 'Agents and Instructions',
+  '智能体协作': 'Agent Collaboration',
+  '学习与职业': 'Learning and Career',
 
   /* 带数量的动态文案：{n} 由运行时填入 */
   '再显示 {n} 条': 'Show {n} more',
@@ -239,12 +243,13 @@ window.PLIB_I18N = {
   '原有顺序': ' the original order',
   '随机顺序': ' a random order',
   '已复制 {n} 次': 'Copied {n} times',
+  '已复制 1 次': 'Copied once',
   '已导出 {n} 条收藏': 'Exported {n} favorites',
   '按复制次数排列：关闭后恢复': 'Sort by copy count: switch it off to restore',
   '按复制次数排列：把当前列表按复制次数从多到少排列': 'Sort by copy count: sort the current list by copy count, highest first',
   '按复制次数排列：搜索时按相关度排序，此开关在无搜索词时生效': 'Sort by copy count: search results stay ranked by relevance; this switch applies when no search term is present',
   '（当前已开启）': ' (currently on)',
-  '搜索标签：': 'Search tags: ',
+  '按标签筛选：': 'Filter by tag: ',
 
   /* 复制设置预览与导出说明 */
   '、': ', ',
@@ -267,30 +272,56 @@ window.PLIB_I18N = {
    只处理 HTML 里写死的文案；卡片等运行时生成的内容由 app.js 负责重绘。 */
 (function () {
   var table = window.PLIB_I18N;
-  var LANG_KEY = 'plib.lang.v1';
+  /* 三档语言：中文、中英对照、英文。循环顺序与站点另一处一致。 */
+  var LANGS = ['zh', 'both', 'en'];
+  /* 语言钮写的是「点下去是哪一版」，用对方的语言写；窄屏换短称。 */
+  var LANG_TOGGLE = {
+    zh: { full: '中文', short: '中文', title: '中文: Switch to Chinese', lang: 'zh-Hans' },
+    both: { full: '中文/EN', short: '中英', title: '中文/EN: 中英对照 · Bilingual', lang: 'zh-Hans' },
+    en: { full: 'EN', short: 'EN', title: 'EN: Switch to English', lang: 'en' }
+  };
+  /* 各档的地址（相对站点根）：中文在根目录，另两档各在子目录里。 */
+  var LANG_URL = { zh: '/', both: '/zh-en/', en: '/en/' };
 
-  function storedLang() {
-    try {
-      return JSON.parse(localStorage.getItem(LANG_KEY)) === 'en' ? 'en' : 'zh';
-    } catch (e) {
-      return 'zh';
-    }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
   function translate(lang, key) {
     return lang === 'en' && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key;
   }
 
+  /* 双语档的可见文案：中文在前，英文在后（英文缺译文时只留中文）。 */
+  function translateHTML(lang, key) {
+    if (lang !== 'both') return esc(translate(lang, key));
+    var en = translate('en', key);
+    if (!en || en === key) return esc(key);
+    return '<span class="bi-zh">' + esc(key) + '</span><span class="bi-en" lang="en">' + esc(en) + '</span>';
+  }
+
+  /* 属性（aria-label / title）里的文案：双语档写成「中文 / English」。 */
+  function translateAttr(lang, key) {
+    if (lang !== 'both') return translate(lang, key);
+    var en = translate('en', key);
+    return en && en !== key ? key + ' / ' + en : key;
+  }
+
   function apply(lang) {
     document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    document.documentElement.setAttribute('data-lang', lang);
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = translate(lang, nodes[i].getAttribute('data-i18n'));
+      var key = nodes[i].getAttribute('data-i18n');
+      /* <option> 只按纯文字渲染：塞进去的标记会被抹平，中英之间得自己留分隔 */
+      if (nodes[i].tagName === 'OPTION') nodes[i].textContent = translateAttr(lang, key);
+      else nodes[i].innerHTML = translateHTML(lang, key);
     }
     ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
       var targets = document.querySelectorAll('[data-i18n-' + attr + ']');
       for (var j = 0; j < targets.length; j++) {
-        targets[j].setAttribute(attr, translate(lang, targets[j].getAttribute('data-i18n-' + attr)));
+        targets[j].setAttribute(attr, translateAttr(lang, targets[j].getAttribute('data-i18n-' + attr)));
       }
     });
     /* 标题与描述：原文留一份中文，切回中文时照原文还原 */
@@ -304,13 +335,19 @@ window.PLIB_I18N = {
       if (!desc.dataset.i18nOrigin) desc.dataset.i18nOrigin = desc.getAttribute('content') || '';
       desc.setAttribute('content', translate(lang, desc.dataset.i18nOrigin));
     }
-    /* 顶栏语言按钮：中文界面提示切英文，英文界面提示切中文 */
+    /* 顶栏语言按钮：标的是「点一下会切到哪一档」，不是当前在哪一档 */
     var btn = document.getElementById('btn-language');
     if (btn) {
-      btn.textContent = lang === 'en' ? '中文' : 'EN';
-      btn.setAttribute('lang', lang === 'en' ? 'zh-Hans' : 'en');
-      btn.setAttribute('aria-label', lang === 'en' ? '中文: Switch to Chinese' : 'EN: Switch to English');
-      btn.setAttribute('title', lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
+      var next = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+      var label = LANG_TOGGLE[next];
+      btn.setAttribute('href', LANG_URL[next]);
+      btn.setAttribute('lang', label.lang);
+      btn.setAttribute('aria-label', label.title);
+      btn.setAttribute('title', label.title);
+      var full = btn.querySelector('.lg-full');
+      var short = btn.querySelector('.lg-short');
+      if (full) full.textContent = label.full;
+      if (short) short.textContent = label.short;
     }
   }
 
@@ -320,12 +357,9 @@ window.PLIB_I18N = {
     /* 首页由 app.js 一次性翻译并重绘动态区域；这里若再跑，会把结果计数等
        带 data-i18n 的节点还原成模板初始文案。静态初始化只服务独立的 404 页。 */
     if (document.getElementById('prompt-data')) return;
-    var lang = storedLang();
-    apply(lang);
-    /* 语言变化时重绘运行时生成的内容，由 app.js 监听这个事件 */
-    window.addEventListener('plib:langchange', function (ev) {
-      apply(ev && ev.detail === 'en' ? 'en' : 'zh');
-    });
+    /* 当前档位由页面自带（404 页按路径前缀判定，见 404.html 的引导脚本） */
+    var lang = document.documentElement.getAttribute('data-lang');
+    apply(lang === 'en' || lang === 'both' ? lang : 'zh');
   }
 
   if (document.readyState === 'loading') {

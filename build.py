@@ -35,12 +35,103 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_URL = "https://prompt.guanjihuan.com"
 
+# 三档语言各一个地址：中文在根目录，中英对照与英文各在子目录里。
+# 循环顺序与标签写法与站点另一处（harness.guanjihuan.com）一致。
+LANG_TARGETS = (
+    # 档位, 子目录, 规范地址后缀, 文档语言, og:locale
+    ("zh", "", "/", "zh-Hans", "zh_CN"),
+    ("both", "zh-en", "/zh-en/", "zh-Hans", "zh_CN"),
+    ("en", "en", "/en/", "en", "en_US"),
+)
+# 语言钮写的是「点下去是哪一版」，用对方的语言写；窄屏换短称。
+LANG_TOGGLE = {
+    "zh": ("中文", "中文", "中文: Switch to Chinese", "zh-Hans"),
+    "both": ("中文/EN", "中英", "中文/EN: 中英对照 · Bilingual", "zh-Hans"),
+    "en": ("EN", "EN", "EN: Switch to English", "en"),
+}
+LANG_CYCLE = ("zh", "both", "en")
+# 页面上写死的中文文案：英文档要换成界面字典里的对应译文（分享卡的抓取方不跑 JS）
+META_ZH = (
+    "GUAN 提示词库 · 按场景分类的常用提示词",
+    "个人整理的提示词库：从工程实现到学术写作，反复验证过的提示词按场景分类，支持多关键词搜索、一键复制、收藏与自定义，无需登录。",
+    "从工程实现到学术写作，反复验证过的提示词按场景分类，搜索即取、复制即用，无需登录。",
+    "GUAN 提示词库 · 常用智能体提示词分类检索",
+)
+
+
+def next_lang(mode):
+    return LANG_CYCLE[(LANG_CYCLE.index(mode) + 1) % len(LANG_CYCLE)]
+
+
+def load_ui_dict():
+    """界面字典（src/assets/i18n.js）里的中英对照，供构建期写 meta 用。"""
+    path = os.path.join(ASSET_DIR, "i18n.js")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            body = f.read().split("window.PLIB_I18N", 1)[1]
+    except (OSError, IndexError):
+        return {}
+    return {k: v for k, v in re.findall(r"'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'", body)}
+
+
+def alternates_html(modes=None):
+    """三档共用的 hreflang：告诉搜索引擎这份内容另有哪两种语言。
+
+    modes 是这次实际产出的档位（没有英文译文时只有中文一档）。
+    只列出真实存在的地址：hreflang 指向 404 的页面比不写更糟。
+    """
+    out = []
+    have = set(modes) if modes else {"zh", "both", "en"}
+    # 三档地址都要出现在 hreflang 里，而且三页列的是同一组：
+    # 少了中英对照档，/zh-en/ 就只能从 sitemap 进，搜索引擎关联不上它；
+    # 每页都列全（含自己那一档）才算互相印证。
+    for code, url, mode in (("zh-CN", SITE_URL + "/", "zh"),
+                            ("zh-Hans", SITE_URL + "/zh-en/", "both"),
+                            ("en", SITE_URL + "/en/", "en")):
+        if mode not in have:
+            continue
+        out.append('<link rel="alternate" hreflang="%s" href="%s" />' % (code, url))
+    if "zh" in have:
+        out.append('<link rel="alternate" hreflang="x-default" href="%s" />' % (SITE_URL + "/"))
+    return "\n".join(out)
+
+
+def page_data(data, mode):
+    """按档位裁剪要内联的数据：页面只带自己显示的那种语言。
+
+    中文页整块英文数据去掉；英文页每条只留 id、标签与英文译文，中文正文删掉
+    （标签要留：工作指令块是按中文标签「指令块」认出来的）；对照页两版都要，全留。
+
+    这样三个地址各自只传自己那份数据，而不是每页都带着两种语言的全部正文。
+    """
+    if mode == "both":
+        return data
+    out = {k: v for k, v in data.items() if k != "en" or mode == "en"}
+    if mode == "en":
+        cats = []
+        for c in out.get("categories", []):
+            cc = dict(c)
+            cc["prompts"] = [dict(p) for p in c.get("prompts", [])]
+            for p in cc["prompts"]:
+                for field in ("title", "short", "content", "note"):
+                    p.pop(field, None)
+            cats.append(cc)
+        out["categories"] = cats
+    return out
+
 FRONT_RE = re.compile(r"^---\s*$")
 TITLE_RE = re.compile(r"^##\s+(.*\S)\s*$")
 ID_RE = re.compile(r"^<!--\s*id:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*-->\s*$", re.I)
 TAG_RE = re.compile(r"^<!--\s*t:\s*(.*?)\s*-->\s*$", re.I)
 SHORT_RE = re.compile(r"^<!--\s*s:\s*(.*?)\s*-->\s*$", re.I)
 NOTE_RE = re.compile(r"^<!--\s*n:\s*(.*?)\s*-->\s*$", re.I)
+# 稳定 id 的约定写法：p- 加 16 位十六进制哈希（见 docs/content.md）。
+# 只用来提示，不用来拦构建——库里还留着早期编号。
+ID_SHAPE_RE = re.compile(r"^p-[0-9a-f]{16}$")
+# 早期编号（p001 之类）是历史事实，按约定保持原样，不算写错。
+# 历史上只到 p310（三位），所以只认三位：写成 p0311 这样的四位新编号
+# 会被当成「写法写错」提示出来，不会悄悄混进历史编号里。
+ID_LEGACY_RE = re.compile(r"^p\d{1,3}$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 
 KNOWN_KEYS = {"id", "name", "icon", "desc", "order", "section"}
@@ -48,13 +139,14 @@ KNOWN_KEYS = {"id", "name", "icon", "desc", "order", "section"}
 # 分区在侧栏的顺序。分类的 order 只决定全库分类的先后，分区位置在这里单独定；
 # 没写进这个表的分区按分类首次出现的顺序接在后面。
 SECTION_ORDER = [
-    "通用任务",
-    "办公事务",
+    "通用方法",
     "软件工程",
     "界面与产品",
     "文档与表达",
     "学术研究",
-    "智能体与指令",
+    "办公事务",
+    "智能体协作",
+    "学习与职业",
 ]
 
 # 侧栏固定图标（全部/收藏/自定义）与用户自建分类图标，分类图标不得占用
@@ -123,6 +215,10 @@ def parse_category(path, errors):
     cur = None
     in_fence = False
     fence_marker = None
+    # 元信息区的状态：见到过元信息注释（header_seen）、
+    # 元信息区已结束（header_done）。
+    header_seen = False
+    header_done = False
 
     for line in body:
         m = FENCE_RE.match(line)
@@ -141,29 +237,59 @@ def parse_category(path, errors):
             if cur:
                 items.append(cur)
             cur = {"id": "", "title": tm.group(1), "tags": [], "short": "", "note": "", "body": []}
+            header_seen = False
+            header_done = False
             continue
 
         if cur is None:
             continue
 
-        id_m = ID_RE.match(line)
-        if id_m:
-            cur["id"] = id_m.group(1)
-            continue
-        tag_m = TAG_RE.match(line)
-        if tag_m:
-            cur["tags"] = [t.strip() for t in tag_m.group(1).split(",") if t.strip()]
-            continue
-        short_m = SHORT_RE.match(line)
-        if short_m:
-            cur["short"] = short_m.group(1).strip()
-            continue
-        note_m = NOTE_RE.match(line)
-        if note_m:
-            cur["note"] = note_m.group(1).strip()
-            continue
+        # 元信息只认「条目标题之后、正文开始之前」的那一段。
+        # 正文里再出现 <!-- id/t/s/n: --> 形状的注释，那是提示词正文的一部分：
+        # 改写条目的稳定 id 或标签会悄悄弄坏收藏与分享链接，把这些行从正文里
+        # 删掉则等于吞掉用户的指令。代码块里的注释同样按正文处理。
+        #
+        # 元信息区的结束点：「元信息后面那一行空行」。正文之前都有一行空行，
+        # 空行之后再来 <!-- id/t/s/n: --> 就是正文的一部分了。
+        # 只看「正文里有没有非空行」是不够的：正文以空行开头时，
+        # 后面那条注释会被当成元信息，把条目的稳定 id 与标签悄悄改掉
+        # （收藏与分享链接会指到别的条目上去，构建还不报错）。
+        in_header = not in_fence and not header_done
+        if in_header:
+            id_m = ID_RE.match(line)
+            if id_m:
+                cur["id"] = id_m.group(1)
+                header_seen = True
+                continue
+            tag_m = TAG_RE.match(line)
+            if tag_m:
+                # 标签分隔符与前端导入一致：逗号、顿号、中文逗号都算，
+                # 只按半角逗号切会把「拆解，问题」整个当成一个标签。
+                cur["tags"] = [t.strip()
+                               for t in re.split(r"[，,、]", tag_m.group(1)) if t.strip()]
+                header_seen = True
+                continue
+            short_m = SHORT_RE.match(line)
+            if short_m:
+                cur["short"] = short_m.group(1).strip()
+                header_seen = True
+                continue
+            note_m = NOTE_RE.match(line)
+            if note_m:
+                cur["note"] = note_m.group(1).strip()
+                header_seen = True
+                continue
+            # 不是元信息注释：已经见过元信息、又碰上空行，元信息区到此结束。
+            if header_seen and not line.strip():
+                header_done = True
 
         cur["body"].append(line.rstrip())
+
+    if in_fence:
+        # 没闭合的代码块会把后面所有条目标题都吞进这一条正文，
+        # 而 id/tags 注释仍会被后面那条覆盖——构建不报错，站点却少了一半内容。
+        errors.append("%s: 代码块没有闭合（``` 或 ~~~ 缺少配对的结束行），"
+                      "其后的条目会被并进上一条" % rel)
 
     if cur:
         items.append(cur)
@@ -199,6 +325,8 @@ def collect(errors, warnings=None):
     seen_titles = {}
     seen_icons = {}
     seen_prompt_ids = {}
+    odd_ids = []
+    legacy_ids = []
 
     for fn in files:
         path = os.path.join(PROMPT_DIR, fn)
@@ -253,6 +381,15 @@ def collect(errors, warnings=None):
                               % (fn, seen_prompt_ids[item_id], item_id))
             else:
                 seen_prompt_ids[item_id] = fn
+            # id 的写法约定是 p- 加 16 位哈希（见 docs/content.md）。
+            # 写错一位不会立刻出事，却会让收藏与分享链接永久指错条目，
+            # 所以只提示不拦。早期编号（p001 之类）是历史事实，按约定原样保留，
+            # 与「写法写错了」分开统计：前者是旧账，后者才是要改的。
+            if item_id and not ID_SHAPE_RE.match(item_id):
+                if ID_LEGACY_RE.match(item_id):
+                    legacy_ids.append((fn, it["title"], item_id))
+                else:
+                    odd_ids.append((fn, it["title"], item_id))
             key = it["title"].strip().lower()
             if key in seen_titles:
                 errors.append("%s: 标题与 %s 重复 —— 「%s」"
@@ -298,7 +435,7 @@ def collect(errors, warnings=None):
                                        hits[j][0], "、".join(hits[j][1])))
 
     # 分区：按分类首次出现的顺序归并，再按 SECTION_ORDER 调整侧栏里的先后。
-    # 分类的 order 只管全库分类的排序（42~49 号的办公分类会排在末尾），
+    # 分类的 order 只管全库分类的排序（0~63 号与分区顺序一致），
     # 分区在侧栏的位置单独在这里定，免得为了挪一个分区去重排几十个分类的编号。
     sections = []
     seen_sec = set()
@@ -316,6 +453,17 @@ def collect(errors, warnings=None):
         return SECTION_ORDER.index(name) if name in SECTION_ORDER else len(SECTION_ORDER)
 
     sections.sort(key=section_rank)
+
+    # id 写法不合约定的条目汇总成提醒，分两类：
+    # 写法写错的（该改）只提示不拦；早期编号是历史事实，原样保留，只报个数。
+    if odd_ids and warnings is not None:
+        shown = "、".join(i for _, _, i in odd_ids[:5])
+        warnings.append("有 %d 条目的稳定 id 写法不合约定（应为 p- 加 16 位十六进制，如 %s）；"
+                        "改成合规写法后，收藏与分享链接才会指向同一条"
+                        % (len(odd_ids), shown))
+    if legacy_ids and warnings is not None:
+        warnings.append("另有 %d 条目沿用早期编号（如 %s），按约定保持原样，不影响构建"
+                        % (len(legacy_ids), legacy_ids[0][2]))
 
     return categories, sections
 
@@ -394,8 +542,9 @@ def load_english(categories, errors):
                 if item_id in prompts:
                     errors.append("%s: 条目 %s 的英文翻译必须是对象" % (json_name, item_id))
                 continue
-            if set(tr) != {"title", "tags", "short", "content"}:
-                errors.append("%s: 条目 %s 的字段必须恰好为 title/tags/short/content" % (json_name, item_id))
+            if set(tr) - {"note"} != {"title", "tags", "short", "content"}:
+                errors.append("%s: 条目 %s 的字段必须为 title/tags/short/content"
+                              "（note 可有可无）" % (json_name, item_id))
                 continue
             valid = all(isinstance(tr.get(k), str) for k in ("title", "short", "content"))
             valid = valid and isinstance(tr.get("tags"), list) and all(
@@ -407,6 +556,11 @@ def load_english(categories, errors):
                 errors.append("%s: 条目 %s 的英文标签数量与中文不一致" % (json_name, item_id))
             if bool(source["short"]) != bool(tr["short"].strip()):
                 errors.append("%s: 条目 %s 的简洁表达有无与中文不一致" % (json_name, item_id))
+            # 英文卡片的「简洁表达」也要真的是简版：只比中文那侧的「有无」，
+            # 英文里写一段比正文还长的“简版”，按钮点开反而更长。
+            if tr["short"].strip() and len(tr["short"].strip()) >= len(tr["content"].strip()):
+                errors.append("%s: 条目 %s 的英文简洁表达不短于英文正文"
+                              % (json_name, item_id))
             if item_id in seen_prompt_ids:
                 errors.append("%s: 英文条目 id 重复 %s" % (json_name, item_id))
             seen_prompt_ids.add(item_id)
@@ -437,6 +591,20 @@ def build(write=True):
         errors.append("无法读取页面模板：%s" % exc)
         html = ""
 
+    # 这几项缺了都会让产物半残，同样必须在清空 dist/ 之前查出来：
+    # 资源目录缺了产物没有样式与脚本；404 页面缺了静态托管下任意路径都没有落点。
+    if not os.path.isdir(ASSET_DIR):
+        errors.append("资源目录不存在：%s" % ASSET_DIR)
+    elif not os.listdir(ASSET_DIR):
+        errors.append("资源目录是空的：%s" % ASSET_DIR)
+    if not os.path.exists(os.path.join(SRC, "404.html")):
+        errors.append("缺少 404 页面模板：src/404.html")
+
+    # 提醒先于失败一起打印：构建失败时只看到错误，
+    # 「少了简洁表达」这类需要顺手补上的提示就被整条吞掉了。
+    for w in warnings:
+        print("  ! %s" % w)
+
     if errors:
         print("[check] 发现 %d 个问题：" % len(errors))
         for e in errors:
@@ -444,12 +612,23 @@ def build(write=True):
         return 1
 
     print("[check] 数据校验通过")
-    for w in warnings:
-        print("  ! %s" % w)
     if not write:
         return 0
 
     if os.path.isdir(DIST):
+        # 产物目录会被整个删掉再重建，所以先确认它确实是产物目录：
+        # `python build.py --out .` 要是照删，整个仓库（含 src/ 与 .git）就没了。
+        danger = [name for name in ("src", ".git", "tests", "build.py", "prompts")
+                   if os.path.exists(os.path.join(DIST, name))]
+        dist_abs = os.path.abspath(DIST)
+        root_abs = os.path.abspath(ROOT)
+        if dist_abs != root_abs and root_abs.startswith(dist_abs + os.sep):
+            danger.append("整个仓库")
+        if danger:
+            print("[build] 拒绝清空 %s：里面看着是源码目录（有 %s），不是产物目录。"
+                  % (DIST, "、".join(danger)))
+            print("[build] --out 请指向一个专门放产物的空目录。")
+            return 1
         # 目录可能被预览服务器占用，退化为「清空内容」而不是删除目录本身。
         shutil.rmtree(DIST, ignore_errors=True)
         if os.path.isdir(DIST):
@@ -462,6 +641,17 @@ def build(write=True):
                         os.remove(path)
                     except OSError:
                         pass
+        # 清不掉的旧文件必须说出来：src/assets 里删掉的文件会跟着留在
+        # 产物里，而 dist/ 是入库的，残留会被当成正常产物提交上去。
+        leftovers = []
+        for dp, _, fs in os.walk(DIST):
+            for f in fs:
+                leftovers.append(os.path.relpath(os.path.join(dp, f), DIST))
+        if leftovers:
+            print("[build] 警告：dist/ 中有 %d 个文件清理不掉（可能正被预览服务器占用），"
+                  "它们会随产物一起发布：" % len(leftovers))
+            for name in sorted(leftovers)[:20]:
+                print("  ! %s" % name)
     os.makedirs(DIST, exist_ok=True)
 
     total = sum(len(c["prompts"]) for c in categories)
@@ -477,12 +667,6 @@ def build(write=True):
     if english is not None:
         data["en"] = english
 
-    if errors:
-        print("[check] 发现 %d 个问题：" % len(errors))
-        for e in errors:
-            print("  - " + e)
-        return 1
-
     # 资源：复制并计算内容哈希，避免线上命中旧缓存
     import hashlib
     dist_assets = os.path.join(DIST, "assets")
@@ -497,37 +681,151 @@ def build(write=True):
 
     # 分享预览图：用库里的真实数字重画一遍（缺 Pillow 时沿用 src/assets 里的静态图）
     og_path = os.path.join(dist_assets, "og.png")
+    en_og_ver = ""
     if os.path.exists(og_path):
         try:
             from _tools import make_assets
             if not make_assets.HAVE_PILLOW:
                 raise RuntimeError("未安装 Pillow")
+            # make_og 自己先写临时文件再替换：中途出错时磁盘上的旧图原样保留，
+            # 不会出现「提示说沿用静态版、实际留下半张图」的情况。
             make_assets.make_og(og_path, total=total, cats=len(categories),
                                 sections=len(sections))
             with open(og_path, "rb") as fh:
                 versions["og.png"] = hashlib.sha1(fh.read()).hexdigest()[:8]
+            # 英文档有独立地址，分享卡片也要另出一张英文版预览图
+            en_og = os.path.join(DIST, "en", "og.png")
+            os.makedirs(os.path.dirname(en_og), exist_ok=True)
+            make_assets.make_og(en_og, total=total, cats=len(categories),
+                                sections=len(sections), lang="en")
+            with open(en_og, "rb") as fh:
+                en_og_ver = hashlib.sha1(fh.read()).hexdigest()[:8]
         except Exception as exc:  # Pillow 缺失或绘图出错都不该让构建失败
             print("[build] 预览图沿用静态版本（%s）" % exc)
+            # 沿用的那张图上印着当初的条数，与现在的库对不上就说明分享卡片
+            # 上的数字是错的：读图片里记的统计，比对不上就明说，别悄悄发出去。
+            try:
+                from _tools import make_assets
+                meta = make_assets.read_og_counts(og_path)
+            except Exception:
+                meta = None
+            if meta and (meta.get("total") != str(total) or
+                         meta.get("cats") != str(len(categories)) or
+                         meta.get("sections") != str(len(sections))):
+                print("[build] 警告：沿用的预览图是旧的（图上 %s 条 / %s 类 / %s 分区，"
+                      "现在是 %d 条 / %d 类 / %d 分区）；装上 Pillow 后重新构建即可："
+                      "pip install pillow"
+                      % (meta.get("total"), meta.get("cats"), meta.get("sections"),
+                         total, len(categories), len(sections)))
+            elif not meta:
+                print("[build] 警告：预览图里没有记统计数字，无法确认它是不是当前的")
 
-    # 模板注入：payload 用紧凑格式（dist 是产物，不需要可读性），比缩进版小约 15%；
-    # `</` 必须转义，否则内容里的 </script> 会提前闭合脚本块。
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = html.replace("/*__PROMPT_DATA__*/", payload)
-    for name, ver in versions.items():
-        html = html.replace('assets/%s"' % name, 'assets/%s?v=%s"' % (name, ver))
+    # 模板注入：payload 用紧凑格式（dist 是产物，不需要可读性），比缩进版小约 15%。
+    # payload 落在 <script type="application/json"> 里，HTML 解析器只认 </script> 收尾，
+    # 但见到 `<!--` 会进入 script-data-double-escaped 状态，之后真正的 </script>
+    # 就不再闭合脚本块——页面从数据处开始全部变成脚本文本。
+    # 因此把 < > & 一律转成 JSON 的 < 形式：
+    # 对 JSON.parse 来说完全等价，对 HTML 解析器来说没有任何可触发状态的字符。
+    # 三档语言各出一份 HTML：地址、初始档位与 meta 各不相同，
+    # 内联的数据也各带各的（每个页面只带自己显示的那种语言）。
+    # 资源路径用相对写法并按所在目录上浮一级（子目录里的 ../assets/…），
+    # 这样线上是 /assets/…，双击 dist/index.html 离线打开也能用。
+    ui = load_ui_dict()
+    # 没有英文译文就不出英文档与对照档：出了也是两张空页面
+    # （正文被裁掉、译文没有），每一张卡片都是空的，看着像站点坏了。
+    targets = LANG_TARGETS
+    if english is None:
+        targets = tuple(t for t in LANG_TARGETS if t[0] == "zh")
+        print("[build] 没有英文译文（src/i18n/en/ 不存在），只出中文档")
+    alternates = alternates_html({t[0] for t in targets})
+    for mode, subdir, url_suffix, html_lang, og_locale in targets:
+        # payload 用紧凑格式（dist 是产物，不需要可读性），比缩进版小约 15%。
+        # payload 落在 <script type="application/json"> 里，HTML 解析器只认 </script> 收尾，
+        # 但见到 `<!--` 会进入 script-data-double-escaped 状态，之后真正的 </script>
+        # 就不再闭合脚本块——页面从数据处开始全部变成脚本文本。
+        # 因此把 < > & 一律转成 JSON 的 < 形式：
+        # 对 JSON.parse 来说完全等价，对 HTML 解析器来说没有任何可触发状态的字符。
+        payload = json.dumps(page_data(data, mode), ensure_ascii=False,
+                             separators=(",", ":"))
+        payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        # 先改模板，最后再把数据塞进去：下面的替换都是整页字符串替换，
+        # 要是数据先插进来，提示词正文里出现的占位符（如 __ALTERNATES__）
+        # 会被一起替换掉——塞进去的是 HTML，JSON 当场解析失败，整页一条都出不来。
+        # 正文里出现 assets/… 也会被当成资源引用改写，三档语言就地对不上了。
+        page = html
+        for name, ver in versions.items():
+            page = page.replace('assets/%s"' % name, 'assets/%s?v=%s"' % (name, ver))
 
-    # 产物一律写 LF：Windows 默认会写成 CRLF，那样本机 build 出来的 dist
-    # 与 Linux CI 重建的产物行尾符不同，CI 的产物同步检查会一直误报。
-    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+        canonical = SITE_URL + url_suffix
+        next_mode = next_lang(mode)
+        label, short, title, toggle_lang = LANG_TOGGLE[next_mode]
+        # 语言钮指向下一档的地址：按当前页所在目录算（中文页在根目录，
+        # 另两档在子目录里，回到中文档要上浮一级）。
+        target_dir = {"zh": "", "both": "zh-en/", "en": "en/"}[next_mode]
+        toggle_href = ("../" if subdir else "") + target_dir
+        page = page.replace("__MODE__", mode)
+        page = page.replace("__HTML_LANG__", html_lang)
+        page = page.replace("__CANONICAL__", canonical)
+        page = page.replace("__OG_LOCALE__", og_locale)
+        # 分享图：英文档用英文版，中文档与对照档共用中文版。
+        # 带内容哈希版本号，避免换图后旧图被缓存住。
+        # 英文版没画出来时（缺 Pillow 或画图出错）退回中文版那张，
+        # 别让分享卡指向一个线上不存在的地址。
+        if mode == "en" and en_og_ver:
+            og_url = SITE_URL + "/en/og.png?v=" + en_og_ver
+        else:
+            og_url = SITE_URL + "/assets/og.png"
+            if versions.get("og.png"):
+                og_url += "?v=" + versions["og.png"]
+            if mode == "en":
+                print("[build] 警告：英文版预览图没生成，英文档的分享图先共用中文版")
+        page = page.replace("__OG_IMAGE__", og_url)
+        page = page.replace("__ALTERNATES__", alternates)
+        page = page.replace("__TOGGLE_HREF__", toggle_href)
+        page = page.replace("__TOGGLE_LABEL__", label)
+        page = page.replace("__TOGGLE_SHORT__", short)
+        page = page.replace("__TOGGLE_TITLE__", title)
+        page = page.replace("__TOGGLE_LANG__", toggle_lang)
+        # 英文档的标题与描述换成英文：分享卡的抓取方不执行 JS，
+        # 页面上写死的中文标题会被原样抓走。译文从界面字典取，不另抄一份。
+        if mode == "en":
+            for zh_text in META_ZH:
+                en_text = ui.get(zh_text)
+                if en_text:
+                    page = page.replace(zh_text, en_text)
+            page = page.replace(
+                '<meta name="keywords" content="提示词,prompt,AI,智能体,Claude,分类,复制">',
+                '<meta name="keywords" content="prompt,prompt library,AI,agents,Claude,categories,copy">')
+        elif mode == "both":
+            # 对照档的标题中英并排（描述留中文），与站点另一处一致
+            title_zh = META_ZH[0]
+            title_en = ui.get(title_zh)
+            if title_en:
+                page = page.replace(title_zh, title_zh + " " + title_en)
+        if subdir:
+            # 子目录里的页面要上浮一级找资源；只改属性值里的相对路径，
+            # 绝对地址（og:image 指向线上域名）不受影响。
+            page = re.sub(r'(["\'])assets/', r'\1../assets/', page)
 
-    # 404 页面：静态托管下任意路径都有落到的地方
+        # 数据最后塞进去：上面所有替换都只该作用在模板上。
+        page = page.replace("/*__PROMPT_DATA__*/", payload)
+
+        out_path = os.path.join(DIST, subdir, "index.html") if subdir else os.path.join(DIST, "index.html")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        # 产物一律写 LF：Windows 默认会写成 CRLF，那样本机 build 出来的 dist
+        # 与 Linux CI 重建的产物行尾符不同，CI 的产物同步检查会一直误报。
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(page)
+
+    # 404 页面：静态托管下任意路径都有落到的地方。
+    # 资源用绝对路径：404 可能是在 /en/ 之类的子路径下触发的，
+    # 相对路径会解析成 /en/assets/… 而 404。
     not_found = os.path.join(SRC, "404.html")
     if os.path.exists(not_found):
         with open(not_found, "r", encoding="utf-8") as f:
             nf = f.read()
         for name, ver in versions.items():
-            nf = nf.replace('assets/%s"' % name, 'assets/%s?v=%s"' % (name, ver))
+            nf = nf.replace('"/assets/%s"' % name, '"/assets/%s?v=%s"' % (name, ver))
         with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(nf)
 
@@ -539,22 +837,24 @@ def build(write=True):
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.write("  <url>\n    <loc>%s/</loc>\n    <lastmod>%s</lastmod>\n"
-                "    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
-                % (SITE_URL, today))
+        # 三档语言各一个地址：英文版与对照版是独立页面，各自写进 sitemap。
+        for mode, _subdir, url_suffix, _html_lang, _og_locale in targets:
+            priority = {"zh": "1.0", "en": "0.9", "both": "0.5"}[mode]
+            f.write("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
+                    "    <changefreq>weekly</changefreq>\n    <priority>%s</priority>\n  </url>\n"
+                    % (SITE_URL, url_suffix, today, priority))
         f.write("</urlset>\n")
 
     size = sum(os.path.getsize(os.path.join(dp, f))
                for dp, _, fs in os.walk(DIST) for f in fs)
     print("[build] %d 个分区，%d 个分类，%d 条提示词 -> %s（%.1f KB）"
           % (len(sections), len(categories), total, DIST, size / 1024.0))
-    return 1 if errors else 0
+    return 0
 
 
 def serve():
     import http.server
     import socket
-    import socketserver
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         """未知路径回站点自带的 404 页面。
@@ -599,8 +899,15 @@ def serve():
             pass
 
     os.chdir(DIST)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
+
+    # 用多线程的服务器：页面一次要取样式、脚本、图标等好几个资源，
+    # 单线程服务器一次只处理一个连接，浏览器并行开的那几个会被直接拒掉，
+    # 表现为预览页面样式全丢。
+    class Server(http.server.ThreadingHTTPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    with Server(("127.0.0.1", port), Handler) as httpd:
         print("[serve] http://127.0.0.1:%d  (Ctrl+C 结束)" % port)
         try:
             httpd.serve_forever()
@@ -614,7 +921,9 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if "--out" in args:
         i = args.index("--out")
-        if i + 1 >= len(args):
+        # --out 后面必须是个目录名：写成 `--out --check` 时不能把下一个开关
+        # 当成目录，否则会往一个叫「--check」的目录里产物。
+        if i + 1 >= len(args) or args[i + 1].startswith("--"):
             print("[build] --out 需要一个目录参数")
             sys.exit(2)
         DIST = os.path.abspath(args[i + 1])
@@ -622,5 +931,10 @@ if __name__ == "__main__":
         sys.exit(build(write=False))
     rc = build(write=True)
     if "--serve" in args:
-        rc = serve() or rc
+        if rc == 0:
+            serve()
+        else:
+            # 构建没过就别起预览：否则打开的是上一份产物，
+            # 看着「改了没生效」，其实是被校验挡在了前面。
+            print("[serve] 构建未通过，跳过本地预览")
     sys.exit(rc)

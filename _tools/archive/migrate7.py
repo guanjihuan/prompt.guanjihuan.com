@@ -5,6 +5,15 @@ migrate7.py — 把 <!-- n: 说明 --> 换成 <!-- s: 简洁表达 -->。
 简洁表达 = 同一件事的更短说法，保留原表达的全部指令力，
 去掉铺陈、修饰与解释；可直接粘贴使用。
 """
+# --- 归档脚本护栏 -----------------------------------------------------------
+# 这个脚本会改写 src/prompts/（可能重命名分类文件、改写 frontmatter 与条目）。
+# 它属于历史留档，默认不许直接运行：跑一次就可能把库改坏，而且不会报错。
+# 确需重跑时：PROMPT_LIB_ALLOW_ARCHIVE=1 python <脚本>
+import os as _os, sys as _sys
+if _os.environ.get("PROMPT_LIB_ALLOW_ARCHIVE") != "1":
+    _sys.exit("归档脚本会改写 src/prompts/，默认不运行。"
+              "确需运行时设 PROMPT_LIB_ALLOW_ARCHIVE=1 再跑。")
+# ---------------------------------------------------------------------------
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

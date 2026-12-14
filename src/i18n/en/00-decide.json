@@ -1,7 +1,7 @@
 {
   "category": {
     "name": "Breakdown and Decisions",
-    "desc": "Break vague big questions into smaller ones, move a rough idea to a deliverable, keep long tasks on goal, judge whether the work is worth doing, assess the current state and plan improvements, validate the direction with a minimum version, estimate the workload and build a schedule, and assess the impact of a requirement change"
+    "desc": "Think a vague or undecided problem through before acting: break it into smaller questions, judge the value, rank the improvements, estimate the effort, work out the impact of a change, and turn an unrealistic goal into a learning goal"
   },
   "prompts": {
     "p-d2bf0cf0d4b978cd": {
@@ -11,8 +11,8 @@
         "Questions",
         "Reasoning"
       ],
-      "short": "Break a vague, big question into several smaller questions that can each be answered clearly.",
-      "content": "Turn a vague, big question into a checklist of items that can be resolved one by one. Split the problem along boundaries that allow each part to be answered independently. For each smaller question, state what needs to be answered and where the supporting evidence will come from, and mark which questions must be answered first. Deliver the breakdown, the dependency order, and the items to answer first."
+      "short": "Break this unclear big question into smaller ones you can answer one by one.",
+      "content": "Turn this unclear question into several smaller ones you can answer separately. Split it along the boundaries, say what each smaller question needs to answer and where the evidence comes from, then mark which ones you must answer first. Deliver the split-up question list, the dependency order, and the first-to-answer items."
     },
     "p-850b4077e5692373": {
       "title": "Move a Vague Idea to a Deliverable",
@@ -21,18 +21,18 @@
         "Delivery",
         "Execution"
       ],
-      "short": "Move an idea that is only a rough outline to a deliverable state.",
-      "content": "Turn an idea that exists only as a rough outline into something that can be built on. Write down the problem to solve, the target users, and the criteria for deciding it is done, turn every part that is still undecided into a question that can be asked, and only then build it, checking each criterion at the end. Deliver the clarified requirements, the questions needing a decision, and the acceptance records."
+      "short": "Push an idea that is only a sketch to a state you can actually deliver.",
+      "content": "Take an idea that is still just a sketch and push it to a state you can really build on. Write down the problem to solve, who it is for, and what counts as done, then turn every undecided part into a question you can ask, and check the acceptance criteria you wrote down item by item. Deliver the settled requirements, the questions waiting on a decision, and the acceptance record."
     },
     "p-41964e7c5c9e9059": {
       "title": "Stay on Goal During Long Tasks",
       "tags": [
         "Long Tasks",
         "Alignment",
-        "Goals"
+        "Goal"
       ],
-      "short": "Check against the goal regularly during long tasks and correct course whenever the work drifts.",
-      "content": "Keep a long task from drifting farther and farther away. After each stage, check the work against the original goal and acceptance criteria. List the gaps between the current output and the goal, and address the deviations before moving on to the next stage. Deliver a stage-by-stage comparison, the deviations, and the corrective actions."
+      "short": "Check the goal at the end of every stage and pull the work back when it drifts.",
+      "content": "Keep a long task from drifting off course. After every stage, go back to the original goal and the acceptance criteria and compare, list the gap between what you have and where you want to get, then close that gap first. Deliver the stage-by-stage comparison, the gaps, and what you did to pull it back."
     },
     "p-d92ed91809c109d6": {
       "title": "Decide Whether This Is Worth Doing",
@@ -41,8 +41,8 @@
         "Trade-offs",
         "Decision-making"
       ],
-      "short": "Estimate the effort and payoff of this work, then decide whether to do it.",
-      "content": "Let work that is not worth doing be ruled out before it starts. List the headcount and time it will require, the concrete benefits it will deliver, and the consequences of not doing it. Give a conclusion and the least costly approach. Deliver a comparison of costs and benefits, the conclusion, and the basis for the judgment."
+      "short": "Work out the effort and the payoff before deciding whether to do it.",
+      "content": "Decide before you start whether this is worth doing at all. List the people and time it takes, the real payoff it brings, and what happens if you do nothing, then give the conclusion and the cheapest way to do it. Deliver the effort-versus-payoff comparison, the conclusion, and the rationale."
     },
     "p-1e9f12fef3b790dc": {
       "title": "Assess the Current State and Plan an Improvement Roadmap",
@@ -51,18 +51,18 @@
         "Planning",
         "Project"
       ],
-      "short": "Understand the project's current state, then prioritize improvements and lay out a phased roadmap.",
-      "content": "Give the improvements an order and stages instead of a bare list of problems. First work out how far the current state is from the goal, list the matching improvements, order them by how quickly they pay off and by how much effort they take, then cut the list into stages that can actually be delivered. Deliver a table comparing the gaps with the improvements, the priority order, and the staged roadmap, with the completion criteria for each stage."
+      "short": "See where the project stands first, then work out the order of the improvements.",
+      "content": "See where the project stands and settle the target state before starting, then decide what to change first. List the gaps and the matching improvements, rank them by how fast they pay off and how much they cost, cut them into stages you can actually do, and do not postpone a hard one just because it is hard. Deliver the gap-to-improvement table, the priority order, and the staged roadmap."
     },
     "p-4cd417f416483235": {
-      "title": "Validate the Direction with a Minimum Viable Version",
+      "title": "Verify the Direction with a Minimum Viable Version",
       "tags": [
         "Prototype",
-        "Validation",
+        "Verification",
         "Trade-offs"
       ],
-      "short": "Use the smallest working version to validate whether the direction is worth pursuing.",
-      "content": "Learn whether the direction is right as early as possible instead of discovering a wrong turn only after everything is built. First build the smallest working version using the least costly implementation, use it to test the key assumptions, and then decide whether to develop it further or change course. Deliver the minimum version, the validation conclusion, and the reasons for the subsequent trade-off."
+      "short": "Build the smallest running version and use it to test whether the direction is worth continuing.",
+      "content": "Find out whether the direction is right before you have built everything. Make the smallest runnable version with the least effort, use it to test the key assumptions, then decide whether to go deeper or change course. Deliver the minimum version, the verification conclusion, and the rationale behind the trade-off."
     },
     "p-f27fa970299af276": {
       "title": "Estimate the Workload and Build a Schedule",
@@ -71,8 +71,8 @@
         "Scheduling",
         "Estimation"
       ],
-      "short": "Estimate how much time and effort each piece needs, then order them into a schedule that can actually be delivered.",
-      "content": "Give the schedule a basis instead of a hunch. Split the work into items that can be estimated on their own, estimate the time each one needs along with its prerequisites and the parts that can run in parallel, and give both an optimistic and a conservative timeline. Deliver the effort estimate table, the dependency order, and the phased schedule."
+      "short": "Estimate the manpower and time each piece of work takes, then put them in an order you can work through.",
+      "content": "Give the schedule a basis instead of a guess. Break the work into pieces you can estimate on their own, estimate the time each one takes along with what has to come first and what can run in parallel, then give both an optimistic and a conservative timeline. Deliver the effort estimate table, the dependency order, and the phased schedule."
     },
     "p-f12138626809cfbe": {
       "title": "Assess the Impact of a Requirement Change Before Deciding",
@@ -81,8 +81,28 @@
         "Impact",
         "Decision-making"
       ],
-      "short": "When a requirement changes mid-flight, work out the impact first, then decide whether to accept it and how to adjust.",
-      "content": "Keep a change arriving midway from disrupting what is already planned. First establish what the new request is trying to achieve and whether it conflicts with the original goal, list the modules and connected areas it touches, and then recommend accepting, narrowing, or deferring it. Deliver the change impact list, the trade-off recommendation, and the adjusted plan."
+      "short": "When a requirement changes, work out the impact before deciding whether to take it.",
+      "content": "Work out what a requirement change will touch before deciding whether to take it on. Get clear on what the new request is trying to achieve, whether it clashes with the original goal, and list the modules it affects and everything that has to change with them. Deliver the change impact list, the trade-off recommendation, and the adjusted plan."
+    },
+    "p-f4cd49a90ca92521": {
+      "title": "Break a Goal into Measurable Indicators",
+      "tags": [
+        "Goal",
+        "Metrics",
+        "Planning"
+      ],
+      "short": "Break the goal into metrics you can actually measure, and set the definitions and the check rhythm for each.",
+      "content": "Make the goal something you can check rather than something you report on by feel. Write down the result you want and the deadline, then break it into metrics you can measure, fix the definitions, the data source, and the check frequency for each one, and say where two metrics pull against each other. Deliver the metric table, the definitions, and the check frequency."
+    },
+    "p-4229df5e1632c803": {
+      "title": "Swap an Over-Ambitious Goal for a Learning Goal",
+      "tags": [
+        "Goal",
+        "Risk",
+        "Learning"
+      ],
+      "short": "A target that is too aggressive invites shortcuts, so aim at finding a few workable strategies instead.",
+      "content": "Set the goal high without letting it go off track. A specific and challenging target usually works better than a vague promise to do your best, but a target set too high is what makes people take risks and cut corners. Where the task is achievable in principle but not yet within reach, set a learning goal instead and ask only for a few workable strategies. Deliver the goal you set, the substitute goal, and the risks."
     }
   }
 }

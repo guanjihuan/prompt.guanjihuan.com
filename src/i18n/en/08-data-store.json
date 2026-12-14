@@ -1,50 +1,56 @@
 {
   "category": {
     "name": "Data and Concurrency",
-    "desc": "Data modeling, indexes, migrations, concurrency consistency, asynchronous processing, and multi-tenant isolation"
+    "desc": "Storing and fetching the data: the model and the queries, the indexes, the migrations, the consistency under concurrency, the asynchronous jobs, the tenant isolation, and the safe writes"
   },
   "prompts": {
     "p066": {
       "title": "Data Modeling and Queries",
       "tags": ["Database", "Modeling", "Queries"],
-      "short": "Design table structures (primary keys, foreign keys, indexes, and constraints) and write common queries.",
-      "content": "Turn business entities into table structures and provide the queries they need. Define primary and foreign keys, indexes, unique constraints, and soft-delete semantics, and write common queries for lists, details, and related updates. Deliver the table structures, constraint explanations, and query implementations, along with verification results using execution plans and notes on slow queries."
+      "short": "Design the tables (primary keys, foreign keys, indexes, constraints) and write the common queries.",
+      "content": "Turn the business entities into table structures and give them the queries they need. Set out the primary and foreign keys, the indexes, the unique constraints, and what the soft delete means, and write the common queries for lists, details, and related updates. Deliver the table structures, the constraint explanations, and the query implementations, along with the verification results under the execution plan and the notes on slow queries."
     },
     "p067": {
       "title": "Find Bottlenecks and Add Indexes",
       "tags": ["Indexes", "Database", "Performance"],
-      "short": "Use execution plans to pinpoint slow-query bottlenecks and add indexes for speed without slowing writes.",
-      "content": "Speed up slow queries without slowing down writes. First use execution plans to locate bottlenecks and record data volume, filter conditions, and sorting, then determine index columns and composite-index order, weighing write overhead against index storage. Deliver evidence of the bottlenecks and the index changes, along with before-and-after timing comparisons and scenarios where the approach does not apply."
+      "short": "Use the execution plan to pinpoint the slow queries' bottleneck, add the indexes, and do not slow the writes down.",
+      "content": "Make the slow queries fast without slowing down the writes. Use the execution plan to locate the bottleneck and record the data volume, the filter conditions, and the sorting, then pick the index columns and the order of the composite index, weighing the write overhead against the index storage. Deliver the evidence of the bottleneck and the index changes, along with the before-and-after timings and the cases where this does not apply."
     },
     "p071": {
       "title": "Design Data Migrations",
-      "tags": ["Database", "Migrations", "Rollback"],
-      "short": "Design a schema migration: compatible reads and writes, batched writes, content validation, and rollback support.",
-      "content": "Design a rollback-capable migration plan for schema changes. Assess data volume and dependents, define the allowable interruption and recovery window, ensure old and new versions can read and write compatibly, and write large data volumes in batches. Deliver migration scripts and execution order, along with validation results and an actionable rollback plan."
+      "tags": ["Database", "Migration", "Rollback"],
+      "short": "Design a schema migration: compatible reads and writes, batched writes, checked content, and a rollback.",
+      "content": "Design a migration plan for the schema change that can be undone. Look at the data volume and who depends on it, decide how long an interruption is allowed and how much recovery time there is, keep the old and the new version reading and writing compatibly, and write the large data in batches. Deliver the migration scripts and the order to run them, along with the validation results and a rollback anyone can follow."
     },
     "p-3f05ff66bdf7c2da": {
       "title": "Ensure Data Consistency Under Concurrency",
       "tags": ["Database", "Transactions", "Concurrency"],
-      "short": "Keep business data consistent under concurrent writes, with recovery paths for conflicts and failures.",
-      "content": "Keep business operations consistent under concurrent writes. Review cross-table writes, concurrent updates, and external calls; define transaction boundaries and rollback conditions; and choose constraints or locking strategies based on conflict frequency. Deliver consistency rules and implementation changes, along with concurrency tests covering duplicate submissions, deadlocks, and recovery from partial failures."
+      "short": "Keep the business data consistent under concurrent writes, with a way back from the conflicts and the failures.",
+      "content": "Keep the business data consistent when writes come in at the same time. Go through the cross-table writes, the concurrent updates, and the external calls, set the transaction boundaries and the rollback conditions, and choose the constraints or the locking strategy based on how often the conflicts happen. Deliver the consistency rules and the implementation changes, along with the concurrency tests for the duplicate submissions, the deadlocks, and the recovery from a partial failure."
     },
     "p-b92b6803325d6afa": {
       "title": "Implement Asynchronous Task Processing",
       "tags": ["Asynchronous", "Task Queues", "Reliability"],
-      "short": "Implement asynchronous processing for time-consuming tasks, with status queries, bounded retries, and interruption recovery.",
-      "content": "Convert time-consuming tasks into recoverable asynchronous processing. Define enqueue parameters, task states, timeouts, and how results are queried; have consumers process messages idempotently; and distinguish retryable failures from permanent ones. Deliver the task flow, state definitions, configuration, and tests, verifying duplicate delivery and interruption recovery."
+      "short": "Handle the slow jobs asynchronously, with status queries, limited retries, and a way to pick up after an interruption.",
+      "content": "Turn the time-consuming tasks into asynchronous work that can be picked up again after an interruption. Make the enqueue parameters, the task states, the timeout, and the way the result is queried explicit, make sure handling the same message twice does not produce a duplicate result, and tell the retryable failures apart from the permanent ones. Deliver the task flow, the state definitions, the configuration, and the tests, verifying the duplicate delivery and the recovery from an interruption."
     },
     "p-accd891d4ea099d0": {
       "title": "Implement Multi-Tenant Data Isolation",
       "tags": ["Multi-Tenancy", "Data", "Isolation"],
-      "short": "Keep multi-tenant data invisible across tenants, with tenant boundaries on every query and write.",
-      "content": "Make data belonging to different tenants in the project invisible to one another. Determine the source and trustworthiness of tenant identifiers, carry tenant conditions through queries, writes, caches, and background jobs, and check where cross-tenant access is blocked. Deliver the isolation implementation, unauthorized-access test results, and a checklist for finding missed isolation points."
+      "short": "Keep the data of one tenant invisible to another, in the queries and in the writes.",
+      "content": "Make the data belonging to different tenants in the project invisible to one another. Work out where the tenant identifier comes from and how far you can trust it, carry the tenant condition through the queries, the writes, the caches, and the background jobs, and cross-check where the cross-tenant access gets blocked. Deliver the isolation implementation, the unauthorized-access test results, and a troubleshooting checklist for the places where the isolation was missed."
     },
     "p-e2710878b1901b7b": {
       "title": "Configure Connection Pooling and Read/Write Splitting",
       "tags": ["Database", "Connection Pool", "Performance"],
-      "short": "Configure connection pooling and read/write splitting for the service so connections are not exhausted under load testing.",
-      "content": "Prevent the service from being overwhelmed by connection exhaustion during concurrency peaks. Set connection-pool limits and timeouts, route writes to the primary database, distribute reads to read-only replicas according to consistency requirements, and avoid cross-database queries within transactions. Deliver connection-pool parameters, read/write configuration, and load-test results, flagging the risk of stale reads caused by replication lag."
+      "short": "Set up the connection pool and the read/write split so the connections do not run out under load.",
+      "content": "Keep the service from being overwhelmed by connection exhaustion during the concurrency peaks. Set the connection-pool limits and the timeouts, route the writes to the primary database, spread the reads over the read-only replicas according to the consistency requirements, and keep the queries inside a transaction from crossing databases. Deliver the connection-pool parameters, the read/write configuration, and the load-test results, flagging the risk of stale reads caused by replication lag."
+    },
+    "p-b10873fe5552849d": {
+      "title": "Protect User Data During Writes",
+      "tags": ["Data Safety", "Writes", "Loss Prevention"],
+      "short": "Do not lose user data on a write: write to a temporary file, replace atomically, keep the original on failure.",
+      "content": "Make every write of a user file lose nothing and stay recoverable. Write to a temporary file first and replace it atomically, check before saving whether somebody changed the file outside the app and say so, and on a failed write keep the original file and report the error. Deliver the write flow and the protection logic, with the results for a concurrent change and for a full disk."
     }
   }
 }

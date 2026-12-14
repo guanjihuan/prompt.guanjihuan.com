@@ -1,98 +1,98 @@
 {
   "category": {
     "name": "Lists and Search",
-    "desc": "Search, suggestions, full-text search, sorting, filtering, pagination, tags, recent items and favorites, batch selection, and export"
+    "desc": "Finding things among hundreds of entries: the search inside a list, the suggestions as you type, the full-text search across the files, the sorting and the filters, the pagination, the tags, the recently opened, the bulk actions, and the export"
   },
   "prompts": {
     "p103": {
       "title": "Implement Keyword Search for Lists",
       "tags": ["Search", "Lists", "Frontend"],
-      "short": "Add keyword search to the list page: search the title, body, and tags, highlight the matches, and debounce the input.",
-      "content": "Let users locate the right entry on a list page quickly with a keyword. First settle which fields to search (title, body, tags) and how to match, highlight the matched terms, and debounce the input at 300ms. Deliver the search component and the test record, verifying continuous typing and the empty-result case."
+      "short": "Add keyword search to the list page: highlight the hits and debounce the input at 300ms.",
+      "content": "Let users find the entry they want on a list page by typing a few characters. Settle which fields to search (title, body, tags) and how to match them, highlight what was hit, and debounce the input at 300ms. Deliver the search component and the test record, with the verification results for the continuous typing and the empty result."
     },
     "p-ce73bf6e817d3a42": {
-      "title": "Implement Search Suggestions and Input Recommendations",
-      "tags": ["Search", "Suggestions", "Recommendations"],
-      "short": "Add suggestions to the search box so typing a few characters produces candidates and highlighted snippets.",
-      "content": "Help users find their target after typing just a few characters, without waiting for a complete keyword. Define matching fields and ranking rules, provide a candidate list and highlighted snippets, throttle requests, and handle no results and overly long terms. Deliver the suggestion API and interaction documentation, with verification for continuous typing and cold-start scenarios."
+      "title": "Implement Search Autocomplete and Input Suggestions",
+      "tags": ["Search", "Autocomplete", "Suggestions"],
+      "short": "Give the search box suggestions, so a few characters bring up candidates and highlighted snippets.",
+      "content": "Let users get candidates after typing only a few characters, without waiting for the full keyword. Settle the matching fields and the ranking rules, hand back a candidate list with highlighted snippets, limit how often the requests are sent, and handle the no-result case and the overly long terms. Deliver the autocomplete API and the interaction notes, with the verification results for the continuous typing and the cold start."
     },
     "p-d0874b8a512cd750": {
       "title": "Implement Full-Text Search Across Files",
-      "tags": ["Full-Text Search", "Retrieval", "Efficiency"],
-      "short": "Search all content files, with a list of matches, context previews, and click-to-jump navigation.",
-      "content": "Let one search find keywords across all content files. Build a local full-text index that updates with the content; group results by file and show matching lines and context previews; and jump to the original location and highlight the match on click. Deliver the indexing and search implementation, with verification after content updates and for large collections and no-result scenarios."
+      "tags": ["Full-Text Search", "Search", "Efficiency"],
+      "short": "Search every content file at once, group the hits by file, and jump straight to the match.",
+      "content": "Let one search find the keyword across all the content files. Build a local full-text index and keep it in step with the content, group the results by file with the matching lines and a context preview, and jump to the original spot and highlight it on click. Deliver the index and the search implementation, with the verification results after the content updates, on a large collection, and with no results."
     },
     "p104": {
       "title": "Implement List Field Sorting",
       "tags": ["Sorting", "Lists", "Interaction"],
-      "short": "Add ascending and descending sorting to list fields, indicating the active column and default sorting rules.",
-      "content": "Allow every field on the list page to reorder entries in ascending or descending order. Use arrows to indicate the current column and direction, define the default sorting rules, and preserve the original order for equal values. Deliver the sorting rules and implementation, and test sorting with duplicate and empty values."
+      "short": "Add ascending and descending sorting to the list fields, showing the current column and the default rule.",
+      "content": "Let every field on the list page be sorted ascending or descending. Use an arrow to show which column is active and which direction it sorts, set the default sorting, and keep the original order for the entries with the same value. Deliver the sorting rules and the implementation, and test the sorting of the duplicate values and the empty values."
     },
     "p105": {
       "title": "Implement Combined List Filters",
       "tags": ["Filtering", "Lists", "Interaction"],
-      "short": "Add combined filters to lists, using AND between fields and OR for multiple selections within a field, with individual removal and clear-all support.",
-      "content": "Produce accurate results when multiple filter conditions are combined, and make it immediately clear which conditions have changed. Design combined filtering for the list page, using AND between fields and OR for multiple selections within the same field. Display selected options together and support removing them individually or clearing them all, with results and total counts updating in sync. Deliver the implementation and state documentation, and verify combined results and restoration after refresh."
+      "short": "Add combined filters to the list, AND across the fields and OR within one field.",
+      "content": "Make the results right when several conditions are stacked, and make it obvious which ones are in play. Combine the conditions with AND across the different fields and OR within the same field, show the chosen conditions together so they can be removed one by one or cleared at once, and update the results and the total count together. Deliver the filtering implementation and the state notes, and verify the combined results and the state after a refresh."
     },
     "p109": {
       "title": "Synchronize Search and Filter Conditions",
       "tags": ["Search", "Filtering", "State"],
-      "short": "Apply search and filters together, store their state in the URL, and restore it after refresh or sharing.",
-      "content": "Make search terms and filter conditions shareable and restorable. When either condition changes, write both into the URL so a shared link or refresh restores the same result set. Deliver the state mapping rules and implementation, and verify restoration after sharing."
+      "short": "Put the search and the filter state in the URL, so a shared link comes back the same.",
+      "content": "Make the search term and the filter conditions shareable and restorable. Whenever one of them changes, write the other into the URL too, so a shared link or a page refresh lands on the same set of results. Deliver the state mapping rules and the implementation, and verify that a shared link comes back."
     },
     "p106": {
       "title": "Implement Stable List Pagination",
       "tags": ["Pagination", "Lists", "Performance"],
-      "short": "Add pagination to lists, preserving filters and sorting across pages and using server-side pagination or cursors for large datasets.",
-      "content": "Keep list pagination stable, with consistent ordering and complete entries when data changes. Preserve search, filter, and sort conditions across pages, and use server-side pagination or cursors for large datasets. Deliver the pagination component and test records, with retest results for data changes, filter changes, and out-of-range paging."
+      "short": "Add pagination that keeps the filters and the sorting across the pages, with server-side paging for big data.",
+      "content": "Keep the list pagination steady, with the order intact and no entry lost when the data changes. Carry the search, the filters, and the sorting across the pages, and use the server-side paging or the cursors when the data is large. Deliver the pagination component and the test record, with the retests for the changed data, the changed conditions, and the paging past the end."
     },
     "p107": {
       "title": "Implement a Tag System",
       "tags": ["Tags", "Categories", "Data"],
-      "short": "Create a tag system for content with naming conventions, multiple tags per item, and filtering by tag.",
-      "content": "Sort the content into topics by tag so users can filter for the entries they want at any time. Define the naming rules and the create, update, and delete operations, let one piece of content carry several tags, and merge tags that mean the same thing. Deliver the data structure and the migration result, and verify it with duplicate-name and empty-tag cases."
+      "short": "Build a tag system: the naming rules, several tags per item, and filtering by tag.",
+      "content": "Sort the content into topics by tag, so users can filter the entries they want at any time. Set the naming rules and the create, read, update, and delete operations, let one item carry several tags, and fold the tags that mean the same thing into one. Deliver the data structure and the migration result, and accept it with the duplicate-name and the empty-tag cases."
     },
     "p-ae7537dde2524359": {
       "title": "Implement Recently Opened Items",
       "tags": ["History", "Recently Opened", "Interaction"],
-      "short": "Record recently opened content with the most recent first, with click-to-return navigation and clear-all support.",
-      "content": "Let users continue where they left off. Record recently opened content and timestamps in reverse chronological order; reopening an item only updates its timestamp. Support clicking to return and clearing history, and cap the number of entries. Deliver the history implementation and storage documentation, with verification for restoration after restart, deduplication, and clearing."
+      "short": "Keep a record of what was opened recently, with a way back and a way to clear it.",
+      "content": "Let the users carry on from where they left off. Record the recently opened items with the time, newest first, and only refresh the time when an item is opened again. Support clicking back to the item and clearing the list, and cap how many entries are kept. Deliver the history implementation and the storage notes, with the verification results for the recovery after a restart, the deduplication, and the clearing."
     },
     "p108": {
       "title": "Implement Content Favorites",
       "tags": ["Favorites", "Interaction", "Persistence"],
-      "short": "Implement favorites: prompt logged-out users to sign in, and persist favorites and synchronize counts for logged-in users.",
-      "content": "Let users favorite content with one click and find it again at any time. Allow users to favorite content and see favorite status and counts in lists. Prompt logged-out users to sign in; for logged-in users, persist favorites and synchronize favorite counts. Deliver the state conventions and implementation, and test concurrent clicks and network failures."
+      "short": "Add the favorites: ask signed-out users to sign in, then store them and keep the count in sync.",
+      "content": "Let the users keep the content they like with one click and find it again later. Show the favorite state and the count in the list, ask the logged-out users to sign in, and store the favorites and keep the count in step from then on. Deliver the state conventions and the implementation, and test the concurrent clicks and the network failures."
     },
     "p110": {
       "title": "Improve Long List Rendering Performance",
       "tags": ["Performance", "Lists", "Frontend"],
-      "short": "Use virtual scrolling and lazy image loading for long lists, split long tasks, and provide before-and-after timing comparisons.",
-      "content": "Keep long lists with large datasets scrolling smoothly. Use virtual scrolling and lazy image loading, and split long main-thread tasks to avoid dropped frames. Deliver the changed code and before-and-after comparison data, and verify that content is not lost during fast scrolling."
+      "short": "Use virtual scrolling and lazy image loading for the long lists, and split up the long tasks.",
+      "content": "Keep a long list smooth to scroll even with a lot of data behind it. Use the virtual scrolling and the lazy image loading, and split the long main-thread tasks so the page does not drop the frames. Deliver the changed code and the before-and-after numbers, and verify that nothing is lost during a fast scroll."
     },
     "p111": {
       "title": "Complete List Empty and Error States",
-      "tags": ["Lists", "Edge Cases", "Experience"],
-      "short": "Add empty-data, no-result, error, and loading states, each with a next action.",
-      "content": "Never leave users waiting without explanation or feeling confused, regardless of list state. Add empty-data, error, and loading states, each with a next action; distinguish initially empty data from no search results; and present network errors separately. Deliver state components and scenario tests, and check copy and buttons."
+      "tags": ["Lists", "Edge Cases", "User Experience"],
+      "short": "Fill in the empty, error, and loading states, each with a next action for the user.",
+      "content": "Never leave a user staring at a list with no idea what to do, whatever state it is in. Add the empty-data, the error, and the loading states, give each one a next action, keep the first-run empty data apart from a search with no results, and show the network errors on their own. Deliver the state components and the scenario tests, and check the wording and the buttons."
     },
     "p-3168d81d0a0ee015": {
       "title": "Implement Batch Selection and Actions for Lists",
       "tags": ["Lists", "Batch Operations", "Interaction"],
-      "short": "Add multi-select, select all, and batch actions to list pages, keeping the selection state across pages and verifying how failures behave.",
-      "content": "Let users process multiple records in a list in batches. Support multi-select, select all, and selection across pages, and display the selected count. Explain the scope of impact before executing a batch operation. Deliver selection state and implementation, and verify cancellation and partial failures."
+      "short": "Add the multi-select, the select all, and the batch actions to the list, keeping the selection across the pages.",
+      "content": "Let the users handle several records from a list at once. Support the multi-select, the select all, and the selection across pages, and show how many rows are picked. Say what a batch action will affect before running it. Deliver the selection state and the implementation, and verify the cancellation and the partial failures."
     },
     "p-7791d7c7b2adbd5e": {
       "title": "Implement Drag-and-Drop Sorting and Batch Adjustment",
       "tags": ["Drag and Drop", "Sorting", "Interaction"],
-      "short": "Let users sort and adjust items in batches by dragging, with saved order and undo support.",
-      "content": "Let users reorder by dragging instead of editing the numbers one by one, and let several selected rows move as one group. Define the draggable range and the disabled cases, handle auto-placement, moving across groups, and undo, and sync the order change to the server. Deliver the interaction implementation and the persistence approach, with test results for failed drags and concurrent changes."
+      "short": "Let users drag to reorder or move a whole selection, with the order saved and the change undoable.",
+      "content": "Let the users reorder by dragging instead of editing the numbers one by one, and move a whole selection as one group. Define what can be dragged and what cannot, handle the automatic placement, the move across the groups, and the undo, and send the new order back to the server. Deliver the interaction implementation and how the order is kept, with the test results for a failed drag and for a concurrent change."
     },
     "p-18e75c73c2c1921b": {
       "title": "Implement List Data Export",
       "tags": ["Export", "Lists", "Tables"],
-      "short": "Add data export to list pages, following filters and sorting and generating large datasets in the background.",
-      "content": "Let users export the data currently visible on the list page to a file. Exports follow the active filter and sort conditions, fields and headers are configurable, and large datasets are generated in batches or in the background with a download notification. Deliver the export functionality and a sample file, with verification for large datasets and special characters."
+      "short": "Add the export to the list page, following the filters and the sorting, running the big exports in the background.",
+      "content": "Let the users export the data they are looking at on the list page into a file. Follow the current filters and the sorting, let the fields and the headers be configured, and generate a big export in batches or in the background, then let the user know when it is ready. Deliver the export feature and a sample file, with the verification results for a large dataset and for the special characters."
     }
   }
 }

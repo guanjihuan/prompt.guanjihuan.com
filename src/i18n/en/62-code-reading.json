@@ -1,0 +1,38 @@
+{
+  "category": {
+    "name": "Code Reading and Onboarding",
+    "desc": "Read an unfamiliar codebase and make it readable for others: what each directory covers, where a feature lives, what the logic intends, and adding comments to the key logic. For the code review, see Code Quality Checks"
+  },
+  "prompts": {
+    "p-f22619276a2e1cf9": {
+      "title": "Take Over an Unfamiliar Codebase",
+      "tags": ["Codebase", "Onboarding", "Guide"],
+      "short": "Get me up to speed on this project: directory layout, run and test commands, and the key conventions.",
+      "content": "Get me to the point where I can take this project over and start work on my own. Explain how the directories are laid out and what each module is responsible for, give the commands for running it and running the tests, and flag the conventions that are easy to trip over plus the leftovers from earlier work. Deliver an onboarding guide and a to-do list, with the verification results from successful runs."
+    },
+    "p-17ae27df5308cc46": {
+      "title": "Locate a Feature's Implementation",
+      "tags": ["Tracing", "Code Navigation", "Onboarding"],
+      "short": "Show me where a feature is implemented: its entry point, the key code, and where the data lives and flows.",
+      "content": "Let me jump straight to the code I need to change. Say where the feature starts, which files and functions hold the important parts, where the interface text and the data live, and follow one operation through so the data flow is clear. Deliver a location list with paths and line numbers plus a flow diagram, and check that every path you listed really exists."
+    },
+    "p-ace6bd5d5df33afd": {
+      "title": "Explain What the Code Does",
+      "tags": ["Code", "Explanation", "Onboarding"],
+      "short": "Explain what this code does, why it is written that way, and where its boundaries are.",
+      "content": "Let a reader work out what this logic is for without guessing. Say what problem it solves, what goes in and what comes out, how the main branches and edge cases are handled, and then what it depends on in the code around it. Deliver a section-by-section explanation and a single description of the flow, marking the parts that need the author to confirm."
+    },
+    "p-e295235dc84823f5": {
+      "title": "Check It as a New Maintainer Would",
+      "tags": ["Newcomer", "Readability", "Documentation"],
+      "short": "Walk through it as a first-time maintainer and fill in whatever stops you from understanding it.",
+      "content": "Imagine you are taking this project over for the first time, and go from reading the docs to running it to changing one feature, noticing where you would get stuck and where something makes no sense. Fill in the explanation wherever the code blocks your progress. Deliver the steps where you got stuck, the explanation you wrote, and where it was written."
+    },
+    "p-b12c83610e513b18": {
+      "title": "Add Comments and Documentation for Key Logic",
+      "tags": ["Comments", "Documentation", "Readability"],
+      "short": "Comment the key logic so it explains why, not what.",
+      "content": "Save the next reader from guessing what the key logic is for. Add comments to the complicated branches, the boundary handling, and the temporary compromises, saying why it is written that way instead of repeating what the code does, and delete the comments that are out of date or carry no information. Deliver the list of comment changes and the places that still need documentation, marking what the author has to confirm."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "category": {
+    "name": "Hiring and Staffing",
+    "desc": "The employer's side: write the job description, screen the resumes against the conditions, design the interview questions and the score sheet, collect the interview feedback and give a conclusion, and verify the claims in a candidate's resume"
+  },
+  "prompts": {
+    "p-b23926b11d185326": {
+      "title": "Draft a Job Description",
+      "tags": ["Hiring", "Job Description"],
+      "short": "Turn the hiring need into a job description: duties, hard requirements, interview process.",
+      "content": "Make the job description say clearly who is wanted and what they will do. Break the hiring need into responsibilities, conditions that must be met, conditions that can be relaxed, and the state of the team, and state the salary range, work location, and interview arrangements. Deliver the full job description along with the items the hiring side still needs to confirm."
+    },
+    "p-a3e7663451c49c52": {
+      "title": "Screen Resumes Against Set Criteria",
+      "tags": ["Hiring", "Resume"],
+      "short": "Fix the must-meet conditions first, then screen resumes in bulk and sort them into pass, needs discussion, and no match.",
+      "content": "Make resume screening follow one agreed rule instead of an impression. Before starting, fix the conditions that must be met and the ones that can be relaxed, then check each resume against the résumé, the work experience and the timeline, and sort them into pass, needs discussion, and no match. Deliver the three lists, the basis for each judgment, and the points that remain in doubt."
+    },
+    "p-4c6b0adf615b074f": {
+      "title": "Design Interview Questions and a Scorecard",
+      "tags": ["Hiring", "Interview"],
+      "short": "Ask about the three abilities the job needs most, with what each question tests and a follow-up for each.",
+      "content": "Make the interview find out what someone can really do rather than just reading their history. Take the three abilities that matter most for the role and write the questions for them, and for each question set out what it is testing, the range of answers that would be acceptable and the follow-up to ask, and set the scoring bands the same for everyone. Deliver the questions, the score sheet and how long each question takes."
+    },
+    "p-30ead32c02c607aa": {
+      "title": "Summarize Interview Feedback into a Hiring Decision",
+      "tags": ["Hiring", "Interview", "Decision-making"],
+      "short": "Fix the hiring standard and the weight of each round, then pull the feedback together.",
+      "content": "Make the hiring decision something you can point back to. Before starting, fix the standard for hiring and the weight of each round, then pull together what each interviewer said, keeping the points of agreement and the points of disagreement apart, and go back to the original notes where they disagree. Deliver the recommendation, the reason behind each person's view and the information still missing."
+    },
+    "p-bb8476e47741454c": {
+      "title": "Verify the Claims on a Candidate's Resume",
+      "tags": ["Audit", "Resume", "Evidence"],
+      "short": "Set the rules for the check before you start, then check every claim and mark the ones you cannot explain.",
+      "content": "Make the claims on the resume hold up when they are checked: set the rules for the check before starting, go through the experience, the dates, the roles and the numbers one by one, see whether they add up and note which can be backed by material they can provide. Do not relax the acceptance criteria because they are in a hurry. Mark what cannot be explained as still to confirm. Deliver the item-by-item check and the material still to be asked for."
+    }
+  }
+}

@@ -1,1 +1,12 @@
 *.pyc
+__pycache__/
+.pytest_cache/
+
+# 审计脚本的自动产物（content_audit.txt / style_audit.txt 等），不进版本库
+_tools/*.txt
+
+# 临时草稿脚本（一次性排查用，不属于工具集）
+_tools/_tmp_*.py
+
+# 本机日志目录的路径（写的是本机绝对路径，不该进版本库）
+_tools/local_config.json

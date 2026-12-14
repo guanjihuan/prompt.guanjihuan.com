@@ -1,0 +1,74 @@
+{
+  "category": {
+    "name": "Statistical Methods and Experiment Design",
+    "desc": "Answering with statistics: choose the method, the tests and the effect sizes, the regression and the diagnostics, the robustness and the sensitivity, the reliability and the validity, the sample size and the statistical power, the questionnaire and scale, and the sampling, the meta-analysis and the controlled experiment, and the operationalization of the constructs"
+  },
+  "prompts": {
+    "p272": {
+      "title": "Choose Statistical Methods",
+      "tags": ["Data", "Statistics", "Significance"],
+      "short": "Pick the statistical method for the question and the data, and switch to an alternative when the assumptions fail.",
+      "content": "Choose a statistical method that fits the research question and the shape of the data. Say what you are comparing, what the variables are, whether they are independent, and how many observations you have, test the assumptions such as the distribution and the variance, and when an assumption fails fall back on an alternative model or a robust method. Deliver the analysis code, the assumption checks, and the results table."
+    },
+    "p-8c75913ac7b2efc9": {
+      "title": "Run the Test and Report the Effect Size",
+      "tags": ["Statistics", "Testing", "Effect Size"],
+      "short": "Pick the test that matches the question, report the effect size and the confidence interval, and check the assumptions.",
+      "content": "Make the statistical conclusion hold up. Pick the test that matches the question, report the effect size and the confidence interval rather than the p value alone, and check whether the assumptions hold and whether a non-parametric substitute is needed. Deliver the reason for the test, the full statistics, the assumption diagnostics, and the conclusion."
+    },
+    "p-0c72633b202621bb": {
+      "title": "Fit the Regression and Check the Diagnostics",
+      "tags": ["Statistics", "Regression", "Diagnosis"],
+      "short": "After fitting, check the collinearity, the residuals, the influential points, and the outliers, and change the model if needed.",
+      "content": "Make the conclusion of the model hold up. After fitting, go through the collinearity, the distribution of the residuals, the influential points, and the outliers one by one, and change the model or add the robust standard errors when the diagnostics call for it. Deliver the diagnostic results, the reason for any change to the model, and what each coefficient means."
+    },
+    "p-6fbf8b8ff3c64c5e": {
+      "title": "Test Whether the Conclusion Survives the Choices",
+      "tags": ["Statistics", "Robustness", "Sensitivity"],
+      "short": "Swap the assumptions, the sample, and the definitions, and rerun to see whether the conclusion moves in direction or size.",
+      "content": "Stop the conclusion resting on one particular setup. Replace the key assumptions, the sample range, and the definitions one at a time and rerun the main result, then see whether the direction and the size of the conclusion move. Deliver the result under each setup, the range over which it holds, and the places where it does not."
+    },
+    "p-ff9c105ef3452db8": {
+      "title": "Check the Reliability and Validity of the Scale",
+      "tags": ["Scale", "Reliability", "Validity"],
+      "short": "Compute the reliability coefficient, test the construct validity, and say which layer the scale measures.",
+      "content": "Keep the scale results inside what they can carry. Compute the reliability coefficient and test the construct and the convergent validity, then say which layer the scale really measures and where it cannot be generalized to. Deliver the reliability and validity results, the item diagnostics, and the statement of what it applies to."
+    },
+    "p-6ec68e3414e4a8c7": {
+      "title": "Estimate Sample Size and Statistical Power",
+      "tags": ["Sample Size", "Power", "Statistics"],
+      "short": "Work out the sample size from the main outcome and the target statistical power, and raise it for the dropouts.",
+      "content": "Decide how many people an observational or a survey study needs. Write down the primary outcome, the expected effect size, and the significance level, work out how many participants the target statistical power requires, then raise it for the dropouts and the invalid questionnaires. Deliver the sample size reasoning, the calculation, and a recruitment target you can act on."
+    },
+    "p-71d6d3db82c29d95": {
+      "title": "Design a Questionnaire or Scale and Pilot It",
+      "tags": ["Questionnaire", "Scale", "Pilot"],
+      "short": "Write the items, the options, and the scoring, then pilot it and fix what people misread.",
+      "content": "Make the questionnaire measure what it claims to measure. Write out every item, option, and scoring rule, check that the options are exhaustive and mutually exclusive, flag the leading items and the double negatives, and have a few target users fill it in while you record where they misunderstood. Deliver the questionnaire, the pilot record, and a table of the revisions."
+    },
+    "p-cae36e47335b2a0d": {
+      "title": "Plan Sampling and Sample Quotas",
+      "tags": ["Sampling", "Quota", "Sample"],
+      "short": "Set the population, the sampling method, and the quota for each group, and deliver an executable sampling plan.",
+      "content": "Make the sample represent the people you are studying. Set the population and the sampling method first, write down the basis for the quota of each stratum or group and the substitution rule, and say how the people you cannot reach or cover are handled. Deliver the sampling plan, the quota table, and the execution steps."
+    },
+    "p-cbf478e2984b1ef1": {
+      "title": "Pool Effect Sizes in a Meta-Analysis",
+      "tags": ["Meta-Analysis", "Effect Size", "Pooling"],
+      "short": "Convert the effect sizes to a common metric, pool them, and deliver the heterogeneity, forest plot, and bias tests.",
+      "content": "Turn the results of several studies into one estimate people can interpret. Convert the effect sizes to a common metric and align their direction , test the heterogeneity between the studies and say why you chose a fixed or a random-effects model, and run the subgroup analyses and the bias tests where it makes sense. Deliver the pooled estimate, the heterogeneity numbers, the forest plot, and the sensitivity results."
+    },
+    "p231": {
+      "title": "Design Controlled Experiments",
+      "tags": ["Experiment", "Controls", "Verification"],
+      "short": "Set up the control groups, the sample size and the repeat count, and register the acceptance criteria before the experiment.",
+      "content": "Give the research hypothesis a controlled experiment that can actually test it. Write down the independent and the dependent variables, register the decision criteria before the run, add a baseline and an ablation group if the question needs them, and work out the sample size and the number of repeats from the expected effect size and the statistical power. Deliver the group table and the analysis plan, and list the confounders you still cannot rule out."
+    },
+    "p-786026f8ec7d3aef": {
+      "title": "Operationalize Constructs into Measurable Variables",
+      "tags": ["Construct", "Variable", "Operationalization"],
+      "short": "Define the core constructs, give their observable measures, and deliver the table that maps them to the items.",
+      "content": "Make the abstract concepts testable against the data. For each core construct write down the definition and its boundaries, give the observable indicators and how they are measured, flag the duplicated or the vague items, and say where the data comes from and what error to expect. Deliver the construct-to-indicator table and the list of the constructs that cannot be operationalized."
+    }
+  }
+}

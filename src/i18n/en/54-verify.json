@@ -1,0 +1,56 @@
+{
+  "category": {
+    "name": "Independent Acceptance and Root Causes",
+    "desc": "Having someone who was not involved accept the result and explain the failures: accept the deliverable in an independent session, let the opposing view speak first, sample several times to see the pass rate, attribute one failure across five layers, test the change with a held-back task, recalibrate after changing the model or the tool, let an outsider run it once, and reproduce one conclusion from the raw data"
+  },
+  "prompts": {
+    "p-064ad326ebd2160b": {
+      "title": "Accept a Deliverable in a Separate Session",
+      "tags": ["Acceptance", "Independence", "Review"],
+      "short": "Have someone who did not write it check the deliverable against the acceptance criteria, without reading the writer's account.",
+      "content": "Give the deliverable one acceptance pass that the person who wrote it cannot influence. Find a session that took no part in writing it, give only the goal, the agreed acceptance criteria and the source material, let it judge each item first and only then compare the verdicts with what the writer concluded, and fix the acceptance criteria before you start instead of relaxing them once the results are in. A session from the same model family does not count as independent. Deliver the item-by-item verdicts and the evidence behind them."
+    },
+    "p-52e71c2e2196ddae": {
+      "title": "Let the Opposition Speak First",
+      "tags": ["Opposition", "Judgment", "Independence"],
+      "short": "List the three cases where the plan fails and the evidence to rule each out, then argue for it.",
+      "content": "Make the conclusion survive an opposition instead of following the lean of the question. Give only the phenomena and the background, hold back your own explanation, and list the three situations where the plan does not hold along with the evidence needed to rule each one out. Write the opposition and the case for as two separate parts, and put the leaning at the end. Deliver the opposition list, the evidence paths and the leaning."
+    },
+    "p-94b4ed2778d81cc3": {
+      "title": "Look at the Pass Rate over Many Runs",
+      "tags": ["Randomness", "Sampling", "Pass Rate"],
+      "short": "Fix the input and the version, agree the number of runs and the pass rate up front.",
+      "content": "Tell a single success apart from a reliable success. Fix the input, the tool and the version, agree the number of runs and the pass rate threshold before you start, and then judge the whole batch the same way. Do not lower the threshold once the results are in, and keep random noise apart from a systematic failure. Deliver the result of each run, the spread of failure types and the conclusion on whether it passes."
+    },
+    "p-37bf1632e62e88da": {
+      "title": "Attribute a Failure Across Five Layers",
+      "tags": ["Root Cause", "Failure", "Troubleshooting"],
+      "short": "Break one failure down along the five layers, from the brief to the acceptance criteria, and say what each shows.",
+      "content": "Give an unsatisfying result a clear place to fix. Collect the evidence separately for the five layers of the task brief, the context, the acceptance criteria, the limits of the model and the random variation, and for each one say yes, no or not enough evidence. Change none of the layers until the attribution is settled. Deliver the five conclusions, the layer to change and the order of the fixes."
+    },
+    "p-06bd7cbb0ebbb2c3": {
+      "title": "Test Changes with a Held-Out Task Set",
+      "tags": ["Held-Out Tasks", "Regression", "Authorization"],
+      "short": "Keep a set of tasks out of the debugging, and use them only to test the change.",
+      "content": "Make the acceptance results able to support a decision on authorization, not just show that this once can be handed over. Keep a separate set of held-back tasks that took no part in the debugging, covering similar difficulty and the risky cases, and use them only to test the change, then judge how far the work can be authorized with the record of the serious failures. Deliver the list of held-back tasks, the test results and the level of authorization."
+    },
+    "p-1cedec768712da66": {
+      "title": "Recalibrate After Changing the Model or the Tool",
+      "tags": ["Recalibration", "Regression", "Degradation"],
+      "short": "Rerun the regression set after changing the model, the tool or the data, and tell the two causes apart.",
+      "content": "Keep the old acceptance criteria trustworthy after the environment has changed. After swapping the model, the tool, the data or the interface, rerun the regression set and work out whether the new output is wrong or the environment moved. When an old baseline has really expired, a person re-confirms the golden sample, and new output never overwrites the old answers. Deliver the rerun results, the list of acceptance criteria that expired and the new baseline."
+    },
+    "p-b73f15de2b57d782": {
+      "title": "Have Someone New Run It Through",
+      "tags": ["Handoff", "Review", "Independence"],
+      "short": "Let someone outside the build run the same task from the repo and the docs, and complete the same acceptance.",
+      "content": "Make the workbench run without one particular person. Find someone who was not part of building it and give them only the repository and the project docs, and let them run the same task and do the same acceptance. It only counts as running through if the original author does not have to fill in gaps by talking to them. Deliver the run-through record, where it got stuck and the parts still held together by one person's experience."
+    },
+    "p-34479075c0471c4b": {
+      "title": "Reproduce a Conclusion from the Raw Data",
+      "tags": ["Reproduction", "Challenge", "Evidence"],
+      "short": "Recompute from the raw data, do not fudge the numbers, and if it fails give another explanation.",
+      "content": "Make the conclusion stand on something other than one side's word, and do not change it just because it is questioned. Fix the acceptance criteria and the tolerance before starting, recompute from the raw data and list the evidence, and if the reproduction holds, say how closely it matches. If it does not, point to where it differs and give another explanation. Deliver the method of recomputation, the evidence and the verdict."
+    }
+  }
+}

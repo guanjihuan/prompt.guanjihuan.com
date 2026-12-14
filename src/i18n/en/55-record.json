@@ -1,0 +1,80 @@
+{
+  "category": {
+    "name": "Records, Archives and Assets",
+    "desc": "Keeping the process and the assets: saving the prompt and the criteria once it works, failed samples and rejected paths, the methods record and the reproducible kit, restore drills and rollback points, and retiring stale assets; for academic computation pipelines, see Computation Pipelines and Reproducibility"
+  },
+  "prompts": {
+    "p-1e2ce239b3646f85": {
+      "title": "Archive the Prompt and the Acceptance Criteria as Soon as It Works",
+      "tags": ["Assets", "Archive", "Acceptance Criteria"],
+      "short": "Save the prompt, the acceptance criteria and the failure records on the spot, never from memory later.",
+      "content": "Keep the next project from starting from nothing. The moment something works, put the prompt template, the acceptance criteria, the regression set and the decision records into the project, and say where they live and how to find them. Filling them in from memory afterwards rarely matches the details, so write down which archive the next round starts from. Deliver the archive list, where it lives, and where the next round should start from."
+    },
+    "p-62048e24d49d21ae": {
+      "title": "Archive the Paths That Did Not Work Separately",
+      "tags": ["Assets", "Negative Result", "Archiving"],
+      "short": "Store failures and negative results in the same format as successes, separately, so positives do not bury them.",
+      "content": "Stop later people walking the same dead end. Keep the rejected paths and the negative results in a separate archive written in the same format as the successes, stating the hypothesis, the acceptance criteria, how far the run got, why it counts as negative and what it ruled out. Deliver the archive of negative results and where it is filed."
+    },
+    "p-950a7f2526da0160": {
+      "title": "Write a Methods Record",
+      "tags": ["Records", "Reproduction", "Versions"],
+      "short": "Write down the versions, the prompts, and who reviewed each step.",
+      "content": "Make it possible to see later where a conclusion came from. Write down which version of which tool was used, the key prompts, the points where a person reviewed and signed, and the paths that were tried and rejected. Keep the record with the code in version control so the changes show up as differences. Deliver the methods record and where it lives."
+    },
+    "p-6985f742b5a366fd": {
+      "title": "Package a Reproduction Kit That Can Be Rerun",
+      "tags": ["Reproduction", "Environment", "Command"],
+      "short": "Lock the environment and the seed, and give one command with the exit code to expect.",
+      "content": "Make it so someone else can rerun it as it is. Before starting, fix the environment versions, the random seed and the data snapshot, and also fix the baseline and the tolerance without relaxing them later. Then give one command to run and the exit code to expect, so it is clear whether the rerun finished properly. Deliver the reproduction kit and the command, and for any data that cannot be published give the version and how to get it."
+    },
+    "p-cb4b20e86411d47b": {
+      "title": "Say Which Level of Reproducibility You Reached",
+      "tags": ["Reproduction", "Assessment", "Levels"],
+      "short": "Name the level you reached: rerun in the same environment, rerun elsewhere, independent reimplementation, or reproduction on fresh data.",
+      "content": "Make the claim of reproducibility hold up. Before starting, fix the four acceptance criteria: a rerun in the same environment with the original data, a rerun on another machine with another version, an independent reimplementation, and the conclusion still holding on a fresh set of data. Do not relax them because of the result, and write down which level was reached and list what is missing for the levels not reached. Deliver the four verdicts and the note on the gaps."
+    },
+    "p-a2db8c792f9e9297": {
+      "title": "Mark Which Numbers Were Measured",
+      "tags": ["Data", "Lineage", "Trust"],
+      "short": "Mark each field as measured, calculated, or filled in after the fact.",
+      "content": "Let whoever comes next know which numbers can be trusted. Go field by field and mark where the value came from: measured, worked out by a formula, or filled in after something was missing. Mark the simulated comparisons and the imputed points separately, and keep the ones you cannot account for out of the trusted group. Deliver the data lineage note and the list of fields to review."
+    },
+    "p-4ff5dcb3f7cd2851": {
+      "title": "Keep the Acceptance Criteria and the Records Apart",
+      "tags": ["Acceptance Criteria", "Records", "Tampering"],
+      "short": "Keep the acceptance criteria and the answers where the agent cannot reach them.",
+      "content": "Keep the acceptance meaningful even if the records get rewritten. Store the scoring program, the test questions and the reference answers apart, where the agent cannot get at the acceptance criteria, and keep a second copy of the key records somewhere it cannot write, such as an append-only log. Deliver where the acceptance criteria are kept, how the side copy is made, and the result of one attempt to exceed its permissions."
+    },
+    "p-f40ee532fa4158e8": {
+      "title": "Treat the Human-Facing UI as an Attack Surface",
+      "tags": ["Records", "UI", "Security"],
+      "short": "Do not run the active content inside the screens that show the records.",
+      "content": "Stop the places where records are shown from being the weak point. The transcript viewer, the scoring UI and the dashboards must not run the scripts inside untrusted content, and they show it as plain text. The key acceptance criteria must not depend on a single screen, so there is another record to compare against if it is broken into. Deliver the safe handling of the viewing screens and the fallback record."
+    },
+    "p-70546e174208835c": {
+      "title": "Find the Rollback Point by the Verification Record",
+      "tags": ["Rollback", "Versions", "Tracing"],
+      "short": "Go back to the last commit that passed, not to the last one in time.",
+      "content": "Make it possible to pin down the change that caused the error. Work out what has happened first, then go back to the last commit or tag that passed verification and find the bad change from there. The previous tag is not necessarily the one that last passed. Deliver the rollback point, the change that was found and a note on preserving the state at the time of the error."
+    },
+    "p-a142cfd26c2273ec": {
+      "title": "Rehearse a Backup Restore",
+      "tags": ["Backup", "Recovery", "Rehearsal"],
+      "short": "Actually restore a throwaway branch now and then, or it does not count.",
+      "content": "Make the backups count for something. Every so often take a branch that does not matter and actually restore it, and check that the files, the dependencies and the version information are all there. A backup point that cannot be restored is either filled in or dropped from the list. Deliver the drill record, the result of the restore and the backup points that still need filling in."
+    },
+    "p-c95bd55f1f809b12": {
+      "title": "Review the Assets Once a Year and Retire the Stale Ones",
+      "tags": ["Assets", "Recheck", "Retirement"],
+      "short": "Go over the assets once a year: keep the reusable acceptance criteria and structure, not prompts tied to one version.",
+      "content": "Stop everything you have gathered from going stale together. Once a year, go over the assets and see what is left: the acceptance criteria that can be reused, the stable interfaces, the processes that can be traced, or just one more pile of prompts tied to a version. Retire whatever no longer survives being recalibrated and take it off the list. Deliver the review conclusion, the retired list and the updated asset table."
+    },
+    "p-011d05fa17d13f6b": {
+      "title": "Turn Every Failure into a Reproducible Sample",
+      "tags": ["Failure", "Regression", "Records"],
+      "short": "Leave each failure as a record that can be rerun, and run the regression set first.",
+      "content": "Stop the same mistake being paid for twice. Write the acceptance criteria down before starting: every failure leaves a record that can be rerun, with the input, what happened and the acceptance criteria at the time, and the acceptance criteria are not relaxed because of the result. Run the regression set before a task of that kind starts. Deliver the sample failure records, the regression set and the check results from each run."
+    }
+  }
+}

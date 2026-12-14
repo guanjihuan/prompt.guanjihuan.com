@@ -1,0 +1,62 @@
+{
+  "category": {
+    "name": "Requirements and Project Setup",
+    "desc": "Turn a rough idea into work that can start: the competitors, the requirements document, the priorities, the technology options, and the approach before the coding"
+  },
+  "prompts": {
+    "p-3df2e13ef4f801fe": {
+      "title": "Conduct Competitive Analysis",
+      "tags": ["Competitor", "Analysis", "Product"],
+      "short": "Look up the main competitors in this direction, compare their features, and list the differences and practices worth borrowing.",
+      "content": "Find out who the main competitors are in this direction, so feature trade-offs have something to point at. Pick a few representative products and compare who they serve, what their core features are, how they are priced, and how they feel to use. Deliver a competitor comparison table and conclusions, note where each fact came from, and mark anything you could not verify as pending."
+    },
+    "p004": {
+      "title": "Clarify Requirements and List Decisions",
+      "tags": ["Requirements", "Clarification"],
+      "short": "Clear up the requirements before starting and list the decisions that need an answer, with the deadline for each.",
+      "content": "Before anyone starts building, get the requirements clear and pull out the decisions that need making. Write down every ambiguous point and every piece of missing information, and for each decision give the options, what each one would affect, and which one you would pick. Deliver a list of open decisions, saying who needs to answer each one and by when."
+    },
+    "p-d53dad49cb52c0fe": {
+      "title": "Write a Product Requirements Document",
+      "tags": ["Requirements", "Product", "Planning"],
+      "short": "Write a requirements document that states the goal, the scope and the acceptance criteria.",
+      "content": "Give this feature a requirements document, so everyone who reads it agrees on the scope and the acceptance criteria. Say whose problem this solves, what the problem is, and how far this round goes, then spell out the rules of the feature and what happens in odd cases. Deliver the requirements document and a checklist of acceptance criteria, marking the rules and dependencies still missing."
+    },
+    "p-30df782566c067bc": {
+      "title": "Write User Stories and Acceptance Criteria",
+      "tags": ["User Stories", "Acceptance", "Product"],
+      "short": "Set the acceptance criteria before starting, then break the requirements into user stories.",
+      "content": "Get development and testing reading the same thing. Settle the acceptance criteria before work starts and do not relax them afterwards. Break the requirements into short stories from the user's point of view, each with a single goal, and list the edge cases and errors separately. Deliver the list of stories with a table mapping each one to its acceptance criteria, marking anything that belongs to a later version."
+    },
+    "p-6a2107cafd56071b": {
+      "title": "Define the Core and Supporting Features",
+      "tags": ["Project", "Core Feature", "Scope"],
+      "short": "Pick the one feature the project stands on, split the rest into supporting and optional.",
+      "content": "Make it obvious at a glance which one feature this project stands on. List all the features, mark which one is the core and which are supporting or optional, and give the reason for keeping each one and the cost of dropping it. Arrange the UI and the documentation around the core feature. Deliver the split between core and supporting features, the list of changes and a note on arranging the UI and the documentation around the core."
+    },
+    "p-9a072a449371eff8": {
+      "title": "Prioritize Features and Plan the Release Cadence",
+      "tags": ["Prioritization", "Scheduling", "Product"],
+      "short": "Order the features by value and cost, then release them in batches.",
+      "content": "Ship features in batches by value instead of holding everything back for one big release. Estimate each feature's value to users, what it costs to build, and what it depends on, then group them into batches against the milestones you are aiming for. Deliver a priority table and the batch split, saying what each batch must be accepted against and which dependencies must land first."
+    },
+    "p007": {
+      "title": "Compare Technology Options",
+      "tags": ["Selection", "Comparison"],
+      "short": "Compare 3 technical approaches for the work and recommend one, with the risks.",
+      "content": "Pick a technical approach for what you are building, and say which one you recommend. List 3 workable approaches and the assumptions each one needs, then compare how fast they are to build, how they perform, what it costs to maintain them, and how hard each one is to onboard. Deliver the comparison table with the reason for the recommendation, along with the risks and the migration cost."
+    },
+    "p002": {
+      "title": "Produce an Approach Before Starting",
+      "tags": ["Initiation", "Approach"],
+      "short": "Write the technical approach first for review, and touch no code until it is confirmed.",
+      "content": "Start this round with a technical approach that other people can review, and write only the approach: no code changes and no config changes. Explain how the architecture and modules are split, then how the data structures and interfaces are chosen, and flag the risks and the decisions still waiting on an answer. Deliver an approach down to the file level, saying how it will be accepted and what still needs confirming."
+    },
+    "p-c3fbb609a4b61b7c": {
+      "title": "Align on Direction Before Starting",
+      "tags": ["Initiation", "Direction", "Alignment"],
+      "short": "Before starting, restate the goal and your plan in your own words and wait for my confirmation.",
+      "content": "Before any work starts, let me check that you have understood the goal correctly. Say back in your own words what you think the goal is and how you plan to get there, and point out where that may differ from what I said, then start once I confirm the direction. You do not need to wait for a full plan from me. Deliver the direction confirmation and a list of the points you are unsure about."
+    }
+  }
+}

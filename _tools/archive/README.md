@@ -28,4 +28,23 @@
 **不要直接改 `src/prompts/` 里的条目来复用这些脚本**：它们按当时的条目编号和文本匹配，
 库里的条目已经重排、合并、改写过，再跑会改错内容。
 
+## 护栏：默认不许跑
+
+这些脚本会**改写 `src/prompts/`**——重命名分类文件、按当时的旧体系重写 frontmatter、
+批量重写条目正文，而且跑完通常还打印一句成功提示、退出码是 0，
+跑坏当场看不出来（有一次跑完 26 个分类文件被改名，`build.py --check` 直接红）。
+
+所以每个脚本开头都加了护栏，默认直接退出：
+
+```
+$ python _tools/archive/migrate.py
+归档脚本会改写 src/prompts/，默认不运行。确需运行时设 PROMPT_LIB_ALLOW_ARCHIVE=1 再跑。
+```
+
+确需重跑时才显式打开，并且**先备份 `src/prompts/`**：
+
+```bash
+PROMPT_LIB_ALLOW_ARCHIVE=1 python _tools/archive/migrate.py
+```
+
 现在的内容改动流程见 [docs/content.md](../../docs/content.md) 的「新增一条提示词」。

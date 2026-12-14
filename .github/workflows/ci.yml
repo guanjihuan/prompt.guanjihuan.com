@@ -1,0 +1,64 @@
+# 站点是纯静态的，CI 只做三件事：数据不许坏、测试不许红、产物不许过期。
+# 每一步失败都会让提交在 GitHub 上显示为红色，避免把坏数据合进 main。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 预览图要按真实条数重画，需要 Pillow；缺了它构建会用静态图顶替，
+      # 产物就与本地不一致，所以这里显式装上。
+      - name: 装依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pillow
+
+      - name: 数据校验
+        run: python build.py --check
+
+      - name: 回归测试
+        # tests/test_frontend.py 里的 Markdown 解析测试要用 node 跑 app.js 的真实现；
+        # ubuntu-latest 自带 node，没有时会自动跳过，不让 CI 因此变红。
+        run: python -m pytest tests/ -q
+
+      # 文案审计：查专名残留、结构硬伤、体例越界、中英不一致。
+      # 这些脚本查到问题就返回非 0，所以每一步失败都会红。
+      - name: 文案审计
+        run: |
+          python _tools/desensitize_scan.py
+          python _tools/style_audit.py
+          python _tools/content_audit.py
+          python _tools/quality_scan.py
+          python _tools/principle_audit.py
+          python _tools/i18n_audit.py
+          python _tools/i18n_deep.py
+
+      # 产物自检：提交的 dist 是不是这次构建出来的（忘了重建就查得出来）。
+      # 顺序不能反——构建会覆盖 dist/，过期产物被盖掉就查不出来了，
+      # 所以先把新构建输出到临时目录，再拿它和提交的那份逐文件比对。
+      - name: 产物自检
+        run: |
+          python build.py --out "$RUNNER_TEMP/dist_fresh"
+          python _tools/dist_check.py --fresh "$RUNNER_TEMP/dist_fresh"
+
+      - name: 构建
+        run: python build.py
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error

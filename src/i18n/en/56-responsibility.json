@@ -1,0 +1,92 @@
+{
+  "category": {
+    "name": "Responsibility, Roles and Judgment",
+    "desc": "Who does it, who reviews it, who signs it: the division of work and its owners, criteria and permissions with names attached, accounts split per person, judgments written down, limiting the projects in flight, authorization in tiers, investing in batches, and the annual self-check; for how the criteria themselves are set, see Acceptance Criteria and Independent Review"
+  },
+  "prompts": {
+    "p-255ebcc737e3aba9": {
+      "title": "Record Who Did, Who Reviewed and Who Signed",
+      "tags": ["Responsibility", "Contribution", "Sign-off"],
+      "short": "By stage, write down who did it, which part the agent did, and where a person reviewed and signed.",
+      "content": "Bring the responsibility down to a specific piece of work. Split it into topic and design, data collection and processing, analysis and implementation, and writing and review, and for each write who did it, which part the agent completed, and where a person reviewed it and signed. Write the contribution statement at the time, because recalling it afterwards is unreliable. Deliver the contribution and responsibility statement."
+    },
+    "p-46193038f32b6ab6": {
+      "title": "Named Owners for the Acceptance Criteria, Permissions and Assets",
+      "tags": ["Responsibility", "Acceptance Criteria", "Assets"],
+      "short": "Name an owner for each of the five: acceptance criteria, assets, permissions, review and sign-off.",
+      "content": "Make the things the team shares actually owned. Before starting, settle who changes the acceptance criteria, who maintains the templates and the regression set, who approves widening the permissions, who reviews an error and who signs the final delivery. Do not relax the acceptance criteria because the result is disappointing, since a step written as handled by the agent is a step nobody owns. Deliver the division of responsibility table and the named owner for each step."
+    },
+    "p-c868dc9315600bc5": {
+      "title": "Set One Set of Acceptance Criteria for the Whole Team",
+      "tags": ["Team", "Acceptance Criteria", "Permission"],
+      "short": "Give everyone and every agent the same acceptance criteria, permissions, assets and owners.",
+      "content": "Get everyone and every agent to work from the same definitions instead of each side going its own way. Before starting, fix the acceptance criteria everyone shares, the scope of the permissions, the assets that may be used and who owns each step. Do not relax the acceptance criteria because the result is disappointing, and the accounts themselves can still be separate. Deliver the shared list, the permission matrix and the table of who owns what."
+    },
+    "p-0c6e0c3851813dde": {
+      "title": "Give Each Person Their Own Account and Credentials",
+      "tags": ["Account", "Credentials", "Audit"],
+      "short": "Give each person their own account and credentials, recording who acted, when and the action scope in the approval record.",
+      "content": "Make it possible to find the person when something goes wrong. Give each person their own account and credentials and keep them apart by project as well, never share the default credentials, and keep the person who acted, the time and the scope of the action in the approval record. Give only the narrowest permissions that will do, and spot-check the approval records at regular intervals to see whether they are complete. Deliver the account and permission table, the format of the approval record and the way to check it."
+    },
+    "p-c70f116c6e50d353": {
+      "title": "Write Down the Reasoning Behind the Judgments",
+      "tags": ["Judgment", "Records", "Handoff"],
+      "short": "Keep the reasoning in the project, so it does not stop when you leave.",
+      "content": "Keep the project from stalling when the key person is not around. Write the basis of the important judgments, the options at the time and the reason the other options were not chosen, and put all of it in the project so the person taking over can go on deciding from it. Deliver the record of the basis, where it lives and the result of the person taking over checking it."
+    },
+    "p-581dd9f306187c19": {
+      "title": "Test Your Own Judgment",
+      "tags": ["Judgment", "Sampling", "Acceptance Criteria"],
+      "short": "Look only at the raw material and the acceptance criteria, not at what the agent says.",
+      "content": "Make your own judgment something that can be tested. Take a batch of real tasks, mix in some with faults, look only at the raw material and the agreed acceptance criteria and not at what the agent says, mark what is wrong and say which step it went wrong at, and if nothing can be picked out then this item gives no information. Deliver the sample of tasks, the verdicts and the gaps in judgment they exposed."
+    },
+    "p-31372ea5a4ee7279": {
+      "title": "Keep a Share of the Work in Your Own Hands",
+      "tags": ["Roles", "Instinct", "Judgment"],
+      "short": "Keep a share of the work that needs your own judgment, and do it yourself.",
+      "content": "Keep your own feel for the work. Pick out the jobs that will need judgment by feel later, or that you will be taking over later, keep a share of them to do yourself, hand the rest over, and still hold the handed-over part to the acceptance criteria. Deliver the part you have kept and the reason for keeping it."
+    },
+    "p-9170c68e0c4f67b3": {
+      "title": "Check Whether the Division of Work Still Leaves Acceptance Within Reach",
+      "tags": ["Roles", "Acceptance", "Scale"],
+      "short": "Check that the acceptance still keeps up with every new piece of work you hand out.",
+      "content": "Keep the parallel windows from turning into a team out of control, fixing the acceptance criteria before starting and asking, each time a piece of work is handed out, whether the acceptance can still be finished and whether someone can pick up the problems. Do not relax the acceptance criteria because the schedule is pressing. If either one fails, stop at the size you are at. Deliver the list of who does what, the estimate of the acceptance load and the line for growing further."
+    },
+    "p-aab84f18a4f290e7": {
+      "title": "Build a Set of Acceptance Criteria for Your Field",
+      "tags": ["Acceptance Criteria", "Evaluation Set", "Reuse"],
+      "short": "Build the evaluation set, the baseline, the data format and the reproduction protocol.",
+      "content": "Make the acceptance criteria serve more than this one delivery, by building the evaluation set, the baseline, the data format and the reproduction protocol for the field you work in. Fix the acceptance criteria before starting and do not relax them because the result is disappointing. Get it working on a small scale first, and hand it over to be inherited only after an independent review and a sign-off. Deliver the acceptance criteria, the record of the trial run and the maintainer."
+    },
+    "p-74a080f8e18cfae3": {
+      "title": "Limit How Many Projects Are in Delivery at Once",
+      "tags": ["Project", "Parallel", "Acceptance"],
+      "short": "Keep only one or two projects in delivery at a time, the rest on side branches.",
+      "content": "Keep the effort from being spread too thin. Keep only one or two projects in the delivery stage at a time, and before opening a third check that the first two have been through acceptance. The exploration stage can have several branches open at once, each writing down what it is looking for and when to stop, and at the end one of them is picked by value to move into delivery. Deliver the list of projects in delivery and what happened to the exploration branches."
+    },
+    "p-9adb562acee6d9c2": {
+      "title": "Grant Authority in Revocable Tiers",
+      "tags": ["Authorization", "Trust", "Revocation"],
+      "short": "Start at the low-risk end, move up only after passing, and step back when it fails.",
+      "content": "Make the authorization something that can be justified and taken back. Fix the authorization acceptance criteria before starting, set the levels by the ability that has been shown, begin with the low-risk tasks, and move up once the acceptance criteria are met, on the acceptance criteria alone, keeping the acceptance criteria from being relaxed and never moving up on a feeling. Repeated rework on the same kind of task, a clear drop after changing tools or a case of overstepping sends it back a level. Deliver the table of levels and the conditions for taking them back."
+    },
+    "p-55ac79d5e21ca796": {
+      "title": "Spend in Batches and Let Each Batch Earn the Next",
+      "tags": ["Budget", "Batches", "Acceptance"],
+      "short": "Spend the budget in batches, and add more only after the work passes the acceptance criteria written beforehand.",
+      "content": "Keep the money and the time following progress that has been checked. Give the budget out in batches, and after each batch check it against the acceptance criteria written down in advance before deciding to add more or change course, and do not relax the acceptance criteria because of the result. Write one total for the whole budget, and decide whether to set a hard cap on top of it by whether the damage can be undone. Deliver the budget in batches, the acceptance criteria for each batch and the record of what was added."
+    },
+    "p-45789d078730cbd8": {
+      "title": "Ask Once a Year What Was Left Behind That Can Be Reused",
+      "tags": ["Self-Check", "Assets", "Direction"],
+      "short": "Ask three questions each year: does anyone want it, can you hold the acceptance criteria, and is anything reusable left.",
+      "content": "Make the direction of the effort something that can be checked regularly. Ask three questions each year: does anyone want this, can you hold the acceptance criteria, and is anything reusable left. Holding the acceptance criteria means the work is verifiable, the acceptance criteria can be held on to and reusable assets are left behind, so write down the repair for whatever you cannot answer. Deliver the answers to the three questions and the list of repairs."
+    },
+    "p-c185ad0a376fe0aa": {
+      "title": "Falsify Before You Plan",
+      "tags": ["Falsification", "Prototype", "Plan"],
+      "short": "Use a prototype only to knock the key assumption down, then commit the effort to one place.",
+      "content": "Spend less when the direction turns out to be wrong, running a prototype first, only to see whether the key assumption can be knocked down. If it falls, do not put any more in, and if it stands, put the effort in one place and run it through. Write the conclusion of the prototype into the plan whether it worked or not. Deliver the prototype, the falsification verdict and the one place the effort went."
+    }
+  }
+}

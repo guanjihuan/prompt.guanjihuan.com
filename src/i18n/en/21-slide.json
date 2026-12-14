@@ -1,56 +1,62 @@
 {
   "category": {
     "name": "Presentations and Slides",
-    "desc": "Slide generation, style, text-to-visual balance and script adjustments, multiple versions, video scripts, and academic posters"
+    "desc": "Create the presentation material from scratch: the full deck, the style and the balance of text and images, the speaker notes, the presentation and the archive versions, the video script, and the academic poster. For editing an existing PowerPoint file, see PPT Slide Editing"
   },
   "prompts": {
     "p163": {
       "title": "Create a Complete Slide Deck",
       "tags": ["PPT", "Slides"],
-      "short": "Create a slide deck for your audience based on your topic and planned duration, with details in the speaker notes.",
-      "content": "The audience should remember the key points afterward, and the presenter should not have to read the slides aloud. Create slides around the topic and duration, setting the narrative arc and slide count according to the presentation goal. Give each content slide one core message and put details in the speaker notes. Deliver an openable file, slide-by-slide titles and a speaker script, and check for text overflow and layout consistency."
+      "short": "Build a deck for a given topic and duration, one point per slide, details in the notes.",
+      "content": "Make sure the audience remembers the key points and the presenter never has to read the slides out loud. Build the deck around the given topic and duration, set the story arc and slide count from the presentation goal, give each content slide one core point, and put the details in the speaker notes. Deliver an openable file, slide-by-slide titles, and the speaker script, and check for text overflow and layout consistency."
     },
     "p164": {
       "title": "Restyle a Slide Deck",
       "tags": ["PPT", "Style", "Multiple Versions"],
-      "short": "Restyle the entire slide deck and produce several distinct versions.",
-      "content": "Give the existing slide deck the target visual style and provide several versions for comparison. Preserve the content scope, slide order, and information hierarchy; vary only the layout structures, font combinations, and color schemes. Deliver openable files, side-by-side comparisons of key slides, and style notes."
+      "short": "Restyle the whole deck to the target style, and deliver a few different versions to compare.",
+      "content": "Make the whole deck look like the target style, and deliver several versions I can compare side by side. Keep the content, the slide order, and the information hierarchy as they are, and let the differences live in the layout, the font pairing, and the colors. Deliver the openable files, side-by-side shots of the key slides, and a note on the styling."
     },
     "p166": {
       "title": "Revise Content and the Text-to-Visual Balance",
-      "tags": ["PPT", "Layout", "Content"],
-      "short": "Review the argument slide by slide, turn long passages into key points, and move details into the notes.",
-      "content": "Make every slide something the presenter can speak to rather than read aloud. Review the flow of the argument slide by slide, distill long passages into speakable key points, and move necessary details into the notes. Add diagrams, data charts, or short phrases as appropriate to the content. Deliver the revised deck and a slide-by-slide list of changes, marking where slides were merged or content was moved into notes."
+      "tags": ["PPT", "Typography", "Content"],
+      "short": "Sort the argument per slide, turn long text into key points, move the details into the notes, and add charts.",
+      "content": "Make every slide something the presenter can talk through instead of read out. Sort out the flow of the argument slide by slide, squeeze long passages into points worth speaking, push the details into the notes, and add a diagram or data chart that fits what is on the slide so the text and visuals sit in a sensible balance. Deliver the revised deck and a slide-by-slide list of what changed, marking where slides were merged and what moved into the notes."
     },
     "p167": {
       "title": "Turn Content Slide Titles into Claims",
-      "tags": ["PPT", "Titles", "Narrative"],
-      "short": "Turn content slide titles into evidence-backed claim sentences that match the evidence on each slide.",
-      "content": "A quick scan of the titles should reveal the conclusion of every slide. Check whether each title expresses its slide's conclusion, and replace topic-only titles with complete sentences that make a clear claim and correspond directly to the evidence on the slide. Keep the original titles on the cover, agenda, and section-divider slides. Deliver a comparison of old and new titles and the revised file, listing any slides that require source verification."
+      "tags": ["PPT", "Title", "Narrative"],
+      "short": "Turn content slide titles into claim sentences that the evidence on the slide backs up.",
+      "content": "A quick scan of the titles should tell you what each slide concludes, so go slide by slide and check whether the title states the conclusion. Turn topic-only titles into complete sentences that make a claim and match the evidence right there on the slide. Leave the cover, agenda, and divider slides alone. Deliver an old-versus-new title list and the updated file, listing the slides that need to be rechecked."
     },
     "p168": {
       "title": "Add Speaker Scripts and Notes",
       "tags": ["PPT", "Speaker Script", "Notes"],
-      "short": "Add speaker notes to the entire deck, with 2–3 sentences per slide, plus likely questions and answers.",
-      "content": "Enable the presenter to deliver the entire talk without memorizing a script. Add a speaker script to every slide, with 2–3 sentences per slide. Identify information that should be explained aloud rather than crowded onto the slide, and prepare evidence-based answers to likely audience follow-up questions. Deliver the file with notes added and a Q&A list, flagging any data inconsistencies."
+      "short": "Add speaker notes to every slide, 2–3 sentences each, plus the questions you might get.",
+      "content": "Make sure the person on stage can give the whole talk without memorizing a script. Write 2–3 sentences of speaker notes for each slide, mark what should be said out loud rather than piled onto the slide, and prepare answers backed by evidence for the questions the audience is likely to ask. Deliver the file with the notes in place and a Q&A list, flagging any numbers that do not match."
     },
     "p169": {
       "title": "Create Presentation and Archival Versions",
       "tags": ["PPT", "Presentation", "Archiving"],
-      "short": "Create two versions: a concise version for live presentations and a complete version for the archive.",
-      "content": "The live version should be easy to present, and the archived version should remain useful for later reference. Create separate live-presentation and archival slide decks that share the same core conclusions and figure numbers. Streamline the text in the presentation version and ensure each slide makes one point; retain the full data and methods in the archival version. Deliver both files, a table of version differences, and timing recommendations."
+      "short": "Deliver two versions: a lean one for the live talk, a complete one for the archive.",
+      "content": "The live version has to be presentable and the archived version has to still make sense afterwards. Build two decks, a live-presentation version and an archival one, sharing the same core conclusions and figure numbers. Keep the live one lean with one point per slide, and keep the full data and methods in the archived one. Deliver both files, a table of what differs between them, and a suggestion for timing."
     },
     "p-0b40c8ac358d8e0e": {
       "title": "Write a Video Script and Storyboard",
-      "tags": ["Video", "Script", "Storyboard"],
-      "short": "Write a script and storyboard for a video, specifying visuals and voiceover.",
-      "content": "Create a script that can actually be filmed. Organize the sections according to the goal and duration, specifying the visuals, voiceover, and on-screen text for each section, and identify the required assets and filming approach. Deliver a storyboard table and voiceover script, marking any sections that exceed the time limit."
+      "tags": ["Video", "Scripts", "Storyboard"],
+      "short": "Write the script and the shot list, with the visuals and the voiceover marked.",
+      "content": "Give the video a script someone can actually shoot. Lay out the sections by goal and duration, write down what each section shows, what is said, and what text appears on screen, and note which assets you need and how to film each part. Deliver the shot list and the voiceover script, and flag the sections that run over the time limit."
     },
     "p-4100a70f49e249f2": {
       "title": "Create an Academic Poster",
       "tags": ["Poster", "Academic", "Conference"],
-      "short": "Create a poster for an academic conference that explains the problem, methods, and results at a glance.",
-      "content": "Turn a paper or research project into an academic poster suitable for display and discussion. Organize it around the problem, methods, results, and conclusions, prioritizing figures and keeping text concise. Use type sizes that remain legible from a distance. Deliver the poster file and talking points, and verify the target conference's size and layout requirements."
+      "short": "Make a conference poster that explains the problem, the method, and the result at a glance.",
+      "content": "Turn the paper or the research into a poster you can put up and talk people through. Lay it out as problem, method, results, and conclusion, make the figures the main content and keep the text short, and use type sizes that stay readable from two or three meters away. Deliver the poster file and the talking points, and check the size and layout rules for the target conference."
+    },
+    "p-1c071c8f3e1e2a48": {
+      "title": "Build Reporting Slides",
+      "tags": ["PPT", "Slides", "Reporting"],
+      "short": "Build reporting slides: the conclusion on the cover, one point per slide, the details in the notes.",
+      "content": "Build a set of reporting slides you can present straight away, so the audience follows without reading from a script. Put the conclusion and the key figures on the cover, give each slide a single point with one picture that explains it, and move the details and the metric definitions into the notes. Deliver the slide file, the notes for the talk, and where each figure came from."
     }
   }
 }

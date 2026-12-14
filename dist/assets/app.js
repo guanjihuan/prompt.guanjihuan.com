@@ -8,7 +8,7 @@
   var DATA = JSON.parse(document.getElementById('prompt-data').textContent);
   var LS = {
     fav: 'plib.fav.v1', used: 'plib.used.v1', custom: 'plib.custom.v1',
-    opts: 'plib.opts.v1', theme: 'plib.theme.v1', sort: 'plib.sort.v1', lang: 'plib.lang.v1'
+    opts: 'plib.opts.v1', theme: 'plib.theme.v1', sort: 'plib.sort.v1'
   };
   var PAGE_SIZE = 24;
 
@@ -26,6 +26,44 @@
     return !!value && typeof value === 'object' && !Array.isArray(value);
   }
 
+  /* 自定义条目存在本机 localStorage 里，可能被手改坏（缺字段、写成 null、
+     甚至塞进一个数组）。这些条目在各处都被直接取字段用，
+     一条坏数据就能让「新建」按钮抛错、弹窗打不开。
+     读进来时先筛一遍：形状不对的直接丢掉，其余的补齐缺的字段。 */
+  function sanitizeCustom(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (c) {
+      if (!isRecord(c)) return;
+      if (typeof c.id !== 'string' || !c.id) return;
+      if (typeof c.title !== 'string' || !c.title.trim()) return;
+      if (typeof c.content !== 'string' || !c.content.trim()) return;
+      out.push({
+        id: c.id,
+        title: c.title,
+        content: c.content,
+        short: typeof c.short === 'string' ? c.short : '',
+        note: typeof c.note === 'string' ? c.note : '',
+        category: typeof c.category === 'string' ? c.category : '',
+        tags: Array.isArray(c.tags) ? c.tags.filter(function (t) { return typeof t === 'string'; }) : []
+      });
+    });
+    return out;
+  }
+
+  /* 以 id 为键的表一律用无原型的对象：
+     普通对象自带 constructor / toString / valueOf 这些键，
+     取 state.fav['constructor'] 会拿到函数（真值），
+     于是一条根本没被收藏过的提示词会被算进收藏数，
+     导入时 id 恰是 'constructor' 的条目也会被当成重复而丢掉。 */
+  function plainMap(value) {
+    var out = Object.create(null);
+    if (isRecord(value)) {
+      Object.keys(value).forEach(function (k) { out[k] = value[k]; });
+    }
+    return out;
+  }
+
   var savedSort = store.get(LS.sort, 'default');
   var savedCustom = store.get(LS.custom, []);
   var savedFav = store.get(LS.fav, {});
@@ -36,15 +74,16 @@
   /* 多选版曾存 blocks 数组：回退单选时取第一个勾选的块，自定义文本不受影响 */
   var savedBlock = typeof savedOpts.block === 'string' ? savedOpts.block
     : (Array.isArray(savedOpts.blocks) && typeof savedOpts.blocks[0] === 'string' ? savedOpts.blocks[0] : '');
-  var savedLanguage = store.get(LS.lang, 'zh');
   var state = {
     cat: 'all',
     q: '',
-    lang: savedLanguage === 'en' ? 'en' : 'zh',
+    prevCat: '',   /* 搜索接管范围之前所在的那一档：清空搜索时还回去 */
+    tag: '',   /* 标签筛选：与范围（分类 / 收藏 / 自定义）叠加的一层，单选 */
+    lang: currentLang(),
     usedSort: savedSort === 'used',
-    fav: isRecord(savedFav) ? savedFav : {},
-    used: isRecord(savedUsed) ? savedUsed : {},
-    custom: Array.isArray(savedCustom) ? savedCustom : [],
+    fav: plainMap(savedFav),
+    used: plainMap(savedUsed),
+    custom: sanitizeCustom(savedCustom),
     opts: {
       prefix: savedPrefix,
       block: savedBlock,
@@ -74,7 +113,7 @@
   var elFilterBar = $('#filter-bar');
   var elTop = $('#btn-top');
 
-  var index = {};
+  var index = Object.create(null);
   var categories = [];
   var blockList = [];
   var lastFocused = null;
@@ -82,10 +121,88 @@
   var toastTimer;
   var searchTimer;
 
-  /* 中文是源文案；英文界面从独立字典取值，参数统一用 {name} 替换。 */
-  function t(key, vars) {
+  /* ---------- 文案 ---------- */
+  /* 三档语言：zh 中文、both 中英并列（中文在前，英文在后）、en 英文。
+     循环顺序与站点另一处一致：中文 → 中英对照 → 英文 → 中文。 */
+  var LANGS = ['zh', 'both', 'en'];
+  var LANG_LABEL = {
+    zh: { full: '中文', short: '中文', title: '中文: Switch to Chinese' },
+    both: { full: '中文/EN', short: '中英', title: '中文/EN: 中英对照 · Bilingual' },
+    en: { full: 'EN', short: 'EN', title: 'EN: Switch to English' }
+  };
+  /* 各档的目录（相对站点根）：中文在根目录，另两档各在子目录里。 */
+  var LANG_DIR = { zh: '', both: 'zh-en/', en: 'en/' };
+
+  function isBoth() { return state.lang === 'both'; }
+
+  function nextLang() {
+    return LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length];
+  }
+
+  /* 当前档位由文档自带（构建时按页面写入 data-lang）：地址即状态，
+     不另存本机记忆，也不怕刷新后与地址栏对不上。 */
+  function currentLang() {
+    var v = document.documentElement.getAttribute('data-lang');
+    return (v === 'en' || v === 'both') ? v : 'zh';
+  }
+
+  /* 语言钮指向的下一档：地址按当前页所在目录算（中文页在根目录，
+     另两档在子目录里），离线打开（file://）要补上 index.html。 */
+  function langHref(lang) {
+    var base = state.lang === 'zh' ? '' : '../';
+    return base + LANG_DIR[lang] + (location.protocol === 'file:' ? 'index.html' : '');
+  }
+
+  /* 语言钮：写的是「点下去是哪一版」，用对方的语言写（中文 / 中文/EN / EN）。
+     窄屏放不下「中文/EN」时换成短称「中英」，title 与 aria-label 始终是全称。 */
+  function applyLangToggle() {
+    var btn = $('#btn-language');
+    if (!btn) return;
+    var next = nextLang();
+    var label = LANG_LABEL[next];
+    btn.setAttribute('href', langHref(next));
+    btn.setAttribute('lang', next === 'en' ? 'en' : 'zh-Hans');
+    btn.setAttribute('title', label.title);
+    btn.setAttribute('aria-label', label.title);
+    var full = btn.querySelector('.lg-full');
+    var short = btn.querySelector('.lg-short');
+    if (full) full.textContent = label.full;
+    if (short) short.textContent = label.short;
+  }
+
+  /* 换语言是整页跳转，读到哪一屏要接得上：跳转前把滚动位置存一下，
+     新页面画完再放回去。sessionStorage 只在本标签页活着，
+     并且只认 30 秒内的那一次（免得别的标签页复制过来后误恢复）。 */
+  function saveScrollForLangSwitch() {
+    try {
+      sessionStorage.setItem('plib.scroll', JSON.stringify({ y: window.scrollY, t: Date.now() }));
+    } catch (e) { /* 隐私模式写不了就算了 */ }
+  }
+
+  function restoreScrollAfterLangSwitch() {
+    try {
+      var raw = sessionStorage.getItem('plib.scroll');
+      sessionStorage.removeItem('plib.scroll');
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || Date.now() - data.t > 30000) return;
+      if (data.y > 0) window.scrollTo(0, data.y);
+    } catch (e) { /* 读不到就算了 */ }
+  }
+
+  /* 标题类文案：双语档中英并列（对照页的标题是双语并排的），
+     单语档只出一种语言。 */
+  function titleText(key) {
+    if (state.lang !== 'both') return t(key);
+    var zh = tIn('zh', key), en = tIn('en', key);
+    return en && en !== zh ? zh + ' ' + en : zh;
+  }
+
+  /* 取某个档位的纯文本：中文是源文案，英文从独立字典取值，缺键回退中文，
+     参数统一用 {name} 替换。 */
+  function tIn(lang, key, vars) {
     var table = window.PLIB_I18N || {};
-    var value = state.lang === 'en' && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key;
+    var value = lang === 'en' && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key;
     if (vars) Object.keys(vars).forEach(function (name) {
       /* 用函数形式替换：字符串形式的替换里 $&、$`、$' 有特殊含义，
          分类名里出现这些符号会被吞掉或错位。 */
@@ -94,23 +211,134 @@
     return value;
   }
 
+  /* 当前档位的纯文本：双语档以中文为主，英文另摆一段（见 tb / biValue）。 */
+  function t(key, vars) {
+    return tIn(state.lang === 'en' ? 'en' : 'zh', key, vars);
+  }
+
+  /* 转义文案模板并填变量：模板本身转义；变量是字符串就转义，
+     {html: '…'} 原样插入（自己拼的标记，如 <b>），{zh, en} 按档位取值。 */
+  function escTemplate(tpl, vars, lang) {
+    if (!vars) return esc(tpl);
+    var names = [];
+    var text = tpl;
+    Object.keys(vars).forEach(function (name) {
+      var token = '\u0001' + names.length + '\u0001';
+      names.push(name);
+      text = text.split('{' + name + '}').join(token);
+    });
+    return esc(text).replace(/\u0001(\d+)\u0001/g, function (m, i) {
+      var v = vars[names[+i]];
+      if (v && typeof v === 'object') {
+        if (typeof v.html === 'string') return v.html;
+        if (typeof v.zh === 'string') return esc(String(lang === 'en' && v.en != null ? v.en : v.zh));
+      }
+      return esc(String(v));
+    });
+  }
+
+  /* 字典文案在当前档位下的 HTML：双语档中文在前、英文在后。 */
+  function tb(key, vars) {
+    var table = window.PLIB_I18N || {};
+    var hasEn = Object.prototype.hasOwnProperty.call(table, key);
+    if (state.lang !== 'both') {
+      return escTemplate(state.lang === 'en' && hasEn ? table[key] : key, vars, state.lang);
+    }
+    var zh = escTemplate(key, vars, 'zh');
+    var en = hasEn ? escTemplate(table[key], vars, 'en') : '';
+    if (!en || en === zh) return zh;
+    return '<span class="bi-zh">' + zh + '</span><span class="bi-en" lang="en">' + en + '</span>';
+  }
+
+  /* 属性（aria-label / title）里的文案：双语档写成「中文 / English」。 */
+  function ta(key, vars) {
+    if (state.lang !== 'both') return t(key, vars);
+    var zh = tIn('zh', key, vars);
+    var en = tIn('en', key, vars);
+    return en && en !== zh ? zh + ' / ' + en : zh;
+  }
+
+  /* 纯文本的双语并列：<option>、状态行这类放不下标记的地方用。 */
+  function biPlain(zh, en) {
+    if (state.lang === 'en') return en || zh;
+    if (state.lang === 'both' && en && en !== zh) return zh + ' / ' + en;
+    return zh;
+  }
+
+  /* 库内文字在当前档位下的 HTML：单语档只出一种，双语档中文在前英文在后。 */
+  function biValue(zh, en) {
+    if (state.lang === 'en') return esc(en || zh);
+    if (state.lang === 'both' && en && en !== zh) {
+      return '<span class="bi-zh">' + esc(zh) + '</span><span class="bi-en" lang="en">' + esc(en) + '</span>';
+    }
+    return esc(zh);
+  }
+
+  /* 字典键在当前档位下的 HTML：中文是键本身，英文取自字典。 */
+  function biKey(key) {
+    return biValue(key, tIn('en', key));
+  }
+
+  /* 带搜索高亮的库内文字：中文在前，英文在后（block 为真时英文另起一段）。 */
+  function biHl(zh, en, terms, block) {
+    if (state.lang === 'en') return hl(en || zh, terms);
+    var out = hl(zh, terms);
+    if (state.lang === 'both' && en && en !== zh) {
+      out += '<span class="bi-en' + (block ? ' bi-en-block' : '') + '" lang="en">' + hl(en, terms) + '</span>';
+    }
+    return out;
+  }
+
+  /* 卡片上的备注：英文档有英文译文就显示译文（没有就退回原文），
+     中英对照档两版都摆出来。 */
+  function cardNoteHtml(p, terms) {
+    var zh = p.note || '';
+    var en = pTextEn(p, 'note');
+    if (!zh && !en) return '';
+    var text;
+    if (state.lang === 'en') {
+      text = hl(en || zh, terms);
+    } else if (state.lang === 'both') {
+      text = zh ? '<span class="bi-zh">' + hl(zh, terms) + '</span>' : '';
+      if (en) text += '<span class="bi-en" lang="en">' + hl(en, terms) + '</span>';
+    } else {
+      text = hl(zh, terms);
+    }
+    return text ? '<p class="card-note">' + tb('备注：') + text + '</p>' : '';
+  }
+
   function pText(p, key) {
     var translated = state.lang === 'en' && p.en && p.en[key];
     return typeof translated === 'string' ? translated : (p[key] || '');
+  }
+
+  /* 英文版：没有译文时留空，并列显示时不重复摆一遍中文。 */
+  function pTextEn(p, key) {
+    var en = p.en && p.en[key];
+    return typeof en === 'string' && en.trim() ? en : '';
   }
 
   function pTags(p) {
     return state.lang === 'en' && p.en && Array.isArray(p.en.tags) ? p.en.tags : (p.tags || []);
   }
 
-  function catText(c, key) {
-    var translated = state.lang === 'en' && c.en && c.en[key];
-    return typeof translated === 'string' ? translated : (c.customCategory && key === 'desc' ? t(c[key]) : (c[key] || ''));
+  function pTagsEn(p) {
+    return p.en && Array.isArray(p.en.tags) ? p.en.tags : [];
   }
 
-  function sectionText(name) {
+  function catTextEn(c, key) {
+    var en = c.en && c.en[key];
+    if (typeof en === 'string' && en.trim()) return en;
+    /* 自建分类没有自己的英文名与英文说明，说明走界面字典 */
+    if (c.customCategory && key === 'desc') return tIn('en', c.desc || '');
+    return '';
+  }
+
+  function sectionTextEn(name) {
     var sections = DATA.en && DATA.en.sections;
-    return state.lang === 'en' && sections && sections[name] ? sections[name] : t(name);
+    if (sections && sections[name]) return sections[name];
+    /* 「我的分类」这类自建分区不在 sections.json 里，英文走界面字典 */
+    return tIn('en', name);
   }
 
   function icon(name) {
@@ -122,6 +350,7 @@
 
   /* ---------- 数据模型 ---------- */
   function buildModel() {
+    haystackCache = Object.create(null);   /* 条目改了（新增、编辑、导入）搜索文本要重算 */
     categories = DATA.categories.map(function (c) {
       var en = DATA.en && DATA.en.categories && DATA.en.categories[c.id];
       return Object.assign({}, c, { en: en || null, prompts: c.prompts.slice() });
@@ -140,7 +369,11 @@
          官方那条在列表里凭空消失，自建那条还会在两个分类里各出现一次。
          正常路径（新建与导入）都会拦掉这种 id，这里兜住手改过的旧数据。 */
       if (isLibraryId(raw.id)) return;
-      var catName = typeof raw.category === 'string' && raw.category.trim() ? raw.category.trim() : '我的自定义';
+      /* 读路径也要过一遍 safeCustomCategory：新建与导入时都拦过与库内分类
+         同名的自建分类，手改过的旧数据（localStorage）却能绕过，
+         结果自建条目被并进官方分类——它会出现在那个分类页与全库目录里，
+         还占着官方的条目数。 */
+      var catName = safeCustomCategory(raw.category);
       var target = catName === '我的自定义' ? internal :
         categories.filter(function (c) { return c.name === catName; })[0];
       if (!target) {
@@ -161,15 +394,17 @@
     /* 兜底分类只作数据归属（进搜索、收藏、计数与「自定义」页），不进侧栏分类列表 */
     if (internal.prompts.length) categories.push(internal);
 
-    index = {};
+    index = Object.create(null);
     categories.forEach(function (c) {
       c.prompts.forEach(function (p) {
         /* 同一个 id 只留一条：库内条目先建索引，后来的自建条目不再覆盖它 */
         if (index[p.id]) return;
         /* 兜底分类的条目在卡片徽标上就写「自定义」，与侧栏「自定义」入口一致 */
-        var badge = c.internal ? t('自定义') : catText(c, 'name');
+        var zhName = c.internal ? '自定义' : (c.name || '');
+        var enName = c.internal ? tIn('en', '自定义') : catTextEn(c, 'name');
+        var badge = state.lang === 'en' ? (enName || zhName) : zhName;
         var en = DATA.en && DATA.en.prompts && DATA.en.prompts[p.id];
-        index[p.id] = Object.assign({}, p, { en: en || null, catId: c.id, catName: badge });
+        index[p.id] = Object.assign({}, p, { en: en || null, catId: c.id, catName: badge, catNameEn: enName });
       });
     });
 
@@ -206,12 +441,13 @@
   }
 
   /* ---------- 分类导航 ---------- */
+  /* name 传 HTML（双语档里是「中文 + 英文」两段），desc 传纯文本（悬停提示）。 */
   function navLink(id, symbol, name, count, desc) {
     var on = state.cat === id;
     return '<button type="button" class="cat-link' + (on ? ' is-on' : '') + '" data-cat="' + esc(id) + '"' +
       (on ? ' aria-current="page"' : '') + (desc ? ' title="' + esc(desc) + '"' : '') + '>' +
       (symbol ? '<span class="ci" aria-hidden="true">' + esc(symbol) + '</span>' : '') +
-      '<span class="cn">' + esc(name) + '</span><span class="cc">' + count + '</span></button>';
+      '<span class="cn">' + name + '</span><span class="cc">' + count + '</span></button>';
   }
 
   function renderNav() {
@@ -227,9 +463,9 @@
     var favCount = prompts.filter(function (p) { return state.fav[p.id]; }).length;
     var customCount = prompts.filter(function (p) { return p.custom; }).length;
     var html = '<div class="cat-group cat-group-primary">';
-    html += navLink('all', SIDEBAR_ICONS.all, t('全部提示词'), prompts.length, t('浏览所有分类'));
-    html += navLink('fav', SIDEBAR_ICONS.fav, t('我的收藏'), favCount, t('仅显示已收藏的提示词'));
-    html += navLink('custom', SIDEBAR_ICONS.custom, t('自定义'), customCount, t('仅显示你自己创建的提示词'));
+    html += navLink('all', SIDEBAR_ICONS.all, biKey('全部提示词'), prompts.length, ta('浏览所有分类'));
+    html += navLink('fav', SIDEBAR_ICONS.fav, biKey('我的收藏'), favCount, ta('仅显示已收藏的提示词'));
+    html += navLink('custom', SIDEBAR_ICONS.custom, biKey('自定义'), customCount, ta('仅显示你自己创建的提示词'));
     html += '</div>';
 
     var byId = {};
@@ -240,9 +476,9 @@
     });
     if (extra.length) {
       var extraTotal = extra.reduce(function (n, c) { return n + (counts[c.id] || 0); }, 0);
-      html += '<section class="cat-group"><h2 class="cat-head">' + t('我的分类') + '<span class="sec-n">' + extraTotal + '</span></h2>';
+      html += '<section class="cat-group"><h2 class="cat-head">' + biKey('我的分类') + '<span class="sec-n">' + extraTotal + '</span></h2>';
       extra.forEach(function (c) {
-        html += navLink(c.id, '', catText(c, 'name'), counts[c.id] || 0, catText(c, 'desc'));
+        html += navLink(c.id, '', biValue(c.name || '', catTextEn(c, 'name')), counts[c.id] || 0, biPlain(c.desc || '', catTextEn(c, 'desc')));
       });
       html += '</section>';
     }
@@ -251,11 +487,11 @@
       var ids = sec.categories || [];
       if (!ids.length) return;
       var total = ids.reduce(function (n, id) { return n + (counts[id] || 0); }, 0);
-      html += '<section class="cat-group"><h2 class="cat-head">' + esc(sectionText(sec.name)) +
+      html += '<section class="cat-group"><h2 class="cat-head">' + biValue(sec.name, sectionTextEn(sec.name)) +
         '<span class="sec-n">' + total + '</span></h2>';
       ids.forEach(function (id) {
         var c = byId[id];
-        if (c) html += navLink(c.id, '', catText(c, 'name'), counts[c.id] || 0, catText(c, 'desc'));
+        if (c) html += navLink(c.id, '', biValue(c.name || '', catTextEn(c, 'name')), counts[c.id] || 0, biPlain(c.desc || '', catTextEn(c, 'desc')));
       });
       html += '</section>';
     });
@@ -272,8 +508,40 @@
     });
     var favActive = state.cat === 'fav';
     $('#btn-fav').setAttribute('aria-pressed', favActive ? 'true' : 'false');
-    $('#btn-fav').setAttribute('aria-label', t(favActive ? '返回全部提示词' : '查看我的收藏'));
-    $('#btn-fav').title = t(favActive ? '返回全部提示词' : '查看我的收藏');
+    $('#btn-fav').setAttribute('aria-label', ta(favActive ? '返回全部提示词' : '查看我的收藏'));
+    $('#btn-fav').title = ta(favActive ? '返回全部提示词' : '查看我的收藏');
+  }
+
+  /* 搜索用的正文：双语档里中英文都进搜索，英文词也能搜到条目。 */
+  function pSearchText(p) {
+    var parts = [pText(p, 'title'), pText(p, 'content'), pText(p, 'short')];
+    if (isBoth()) {
+      parts.push(pTextEn(p, 'title'), pTextEn(p, 'content'), pTextEn(p, 'short'));
+    }
+    return parts.join(' ');
+  }
+
+  function pSearchTags(p) {
+    var tags = pTags(p).slice();
+    if (isBoth()) {
+      pTagsEn(p).forEach(function (tag) { if (tags.indexOf(tag) < 0) tags.push(tag); });
+    }
+    return tags;
+  }
+
+  /* 搜索用的整条文本：标题、正文、简洁表达、标签、分类名与备注都拼进去。
+     每次输入都要对全库 715 条各扫一遍，字符串不缓存就是重复劳动；
+     缓存键带上语言档位，换档时自然失效。 */
+  var haystackCache = Object.create(null);
+  function searchHaystack(p) {
+    var key = p.id + '|' + state.lang;
+    var hit = haystackCache[key];
+    if (hit === undefined) {
+      hit = (pSearchText(p) + ' ' +
+        pSearchTags(p).join(' ') + ' ' + p.catName + ' ' + (p.catNameEn || '') + ' ' + (p.note || '')).toLowerCase();
+      haystackCache[key] = hit;
+    }
+    return hit;
   }
 
   /* ---------- 搜索、排序与渲染 ---------- */
@@ -281,16 +549,19 @@
     /* 关键词也可能是 constructor、toString 等对象原型字段名；
        普通对象会把它们误判为「已经见过」，导致整个搜索词被吞掉。 */
     var seen = Object.create(null);
+    /* 不截断：早先只取前 12 个词，第 13 个词既不参与匹配也不高亮，
+       结果与输入框里写的字对不上，像搜索坏了。
+       词数由输入框自身的 maxlength 兜着（见 src/index.html），不靠这里悄悄丢。 */
     return state.q.trim().toLowerCase().split(/\s+/).filter(function (t) {
       if (!t || seen[t]) return false;
       seen[t] = true;
       return true;
-    }).slice(0, 12);
+    });
   }
 
   function relevance(p, terms) {
     var title = pText(p, 'title').toLowerCase();
-    var tags = pTags(p).join(' ').toLowerCase();
+    var tags = pSearchTags(p).join(' ').toLowerCase();
     var short = pText(p, 'short').toLowerCase();
     var content = pText(p, 'content').toLowerCase();
     var cat = p.catName.toLowerCase();
@@ -321,10 +592,16 @@
 
     if (terms.length) {
       list = list.filter(function (p) {
-        var haystack = (pText(p, 'title') + ' ' + pText(p, 'content') + ' ' + pText(p, 'short') + ' ' +
-          pTags(p).join(' ') + ' ' + p.catName + ' ' + (p.note || '')).toLowerCase();
+        var haystack = searchHaystack(p);
         return terms.every(function (t) { return haystack.indexOf(t) >= 0; });
       });
+    }
+
+    /* 标签是独立的一层筛选：跟当前范围（分类 / 收藏 / 自定义）叠加，
+       搜索时也照常生效。点标签不再等同于搜索——搜索是全局的，
+       用搜索词顶掉范围，点了标签就等于把分类范围丢了。 */
+    if (state.tag) {
+      list = list.filter(function (p) { return pTags(p).indexOf(state.tag) >= 0; });
     }
 
     if (terms.length) {
@@ -362,12 +639,12 @@
   }
 
   function contextName() {
-    if (state.q.trim()) return t('搜索结果');
-    if (state.cat === 'fav') return t('我的收藏');
-    if (state.cat === 'custom') return t('自定义提示词');
-    if (state.cat === 'all') return t('全部提示词');
+    if (state.q.trim()) return biPlain('搜索结果', tIn('en', '搜索结果'));
+    if (state.cat === 'fav') return biPlain('我的收藏', tIn('en', '我的收藏'));
+    if (state.cat === 'custom') return biPlain('自定义提示词', tIn('en', '自定义提示词'));
+    if (state.cat === 'all') return biPlain('全部提示词', tIn('en', '全部提示词'));
     var c = getCategory(state.cat);
-    return c ? catText(c, 'name') : t('全部提示词');
+    return c ? biPlain(c.name || '', catTextEn(c, 'name')) : biPlain('全部提示词', tIn('en', '全部提示词'));
   }
 
   /* 当前生效的筛选条件：把「搜了什么 / 在哪个分类」直接摆在结果上方，
@@ -380,63 +657,84 @@
     var mark = $('#empty .empty-mark use');
     if (mark) mark.setAttribute('href', state.cat === 'fav' ? '#i-star' : (state.cat === 'custom' ? '#i-edit' : '#i-search'));
     if (queryTerms().length) {
-      title.textContent = t('没有找到相关提示词');
-      desc.textContent = t('在全部提示词里没搜到相关内容，换个关键词试试。');
-      reset.textContent = t('清空搜索与筛选');
+      title.innerHTML = tb('没有找到相关提示词');
+      desc.innerHTML = tb('在全部提示词里没搜到相关内容，换个关键词试试。');
+      reset.innerHTML = tb('清空搜索与筛选');
+    } else if (state.tag) {
+      title.innerHTML = tb('这个标签下没有提示词');
+      desc.innerHTML = tb('当前范围里没有带这个标签的条目，换个标签或换个范围看看。');
+      reset.innerHTML = tb('清空标签筛选');
     } else if (state.cat === 'fav') {
-      title.textContent = t('还没有收藏任何提示词');
-      desc.textContent = t('在卡片右上角点星标即可收藏；收藏只保存在当前浏览器。');
-      reset.textContent = t('去看全部提示词');
+      title.innerHTML = tb('还没有收藏任何提示词');
+      desc.innerHTML = tb('在卡片右上角点星标即可收藏；收藏只保存在当前浏览器。');
+      reset.innerHTML = tb('去看全部提示词');
     } else if (state.cat === 'custom') {
-      title.textContent = t('还没有自定义提示词');
-      desc.textContent = t('点右上角「新建」写下一条自己的提示词，保存后只留在当前浏览器。');
-      reset.textContent = t('去看全部提示词');
+      title.innerHTML = tb('还没有自定义提示词');
+      desc.innerHTML = tb('点右上角「新建」写下一条自己的提示词，保存后只留在当前浏览器。');
+      reset.innerHTML = tb('去看全部提示词');
     } else if (state.cat === 'all') {
       /* 全部提示词有内容，正常情况下不会落到这里；仅防兜底误报 */
-      title.textContent = t('没有找到相关提示词');
-      desc.textContent = t('换个关键词，或清空分类与搜索条件后再试试。');
-      reset.textContent = t('清空搜索与筛选');
+      title.innerHTML = tb('没有找到相关提示词');
+      desc.innerHTML = tb('换个关键词，或清空分类与搜索条件后再试试。');
+      reset.innerHTML = tb('清空搜索与筛选');
     } else {
-      title.textContent = t('这个分类暂时是空的');
-      desc.textContent = t('换个分类看看，或者新建一条属于自己的提示词。');
-      reset.textContent = t('查看全部提示词');
+      title.innerHTML = tb('这个分类暂时是空的');
+      desc.innerHTML = tb('换个分类看看，或者新建一条属于自己的提示词。');
+      reset.innerHTML = tb('查看全部提示词');
     }
   }
 
+  /* 顶部筛选条：范围是一组单选（全部 / 收藏 / 自定义 / 当前分类），
+     关键词与标签是可以逐条撤掉的条件。
+     这一条不再只摆「当前生效的那一颗」——只剩一颗 chip 时，
+     点它等于把整条筛选清掉，想换别的筛选只能退回别处再点。 */
   function renderFilterBar() {
-    var chips = [];
+    var html = '<span class="filter-label" aria-hidden="true"><svg><use href="#i-filter"></use></svg>' + tb('当前筛选') + '</span>';
+    html += '<span class="filter-group" role="group" aria-label="' + esc(ta('切换范围')) + '">';
+    var scopes = [
+      { id: 'all', name: biKey('全部提示词'), on: state.cat === 'all' },
+      { id: 'fav', name: biKey('我的收藏'), on: state.cat === 'fav' },
+      { id: 'custom', name: biKey('自定义'), on: state.cat === 'custom' }
+    ];
+    /* 当前所在的分类也摆进这一组，标成选中：范围始终是一组单选，
+       站在哪个分类一眼看得见，也能从这里直接换走。 */
+    var cur = getCategory(state.cat);
+    if (cur) scopes.push({ id: cur.id, name: biValue(cur.name || '', catTextEn(cur, 'name')), on: true });
+    scopes.forEach(function (s) {
+      html += '<button type="button" class="filter-chip filter-scope' + (s.on ? ' is-on' : '') +
+        '" data-scope="' + esc(s.id) + '" aria-pressed="' + (s.on ? 'true' : 'false') + '">' +
+        s.name + '</button>';
+    });
+    html += '</span>';
+    var conds = [];
     var q = state.q.trim();
-    if (q) chips.push({ key: 'q', label: t('关键词'), value: q });
-    if (state.cat === 'fav') chips.push({ key: 'fav', label: t('范围'), value: t('我的收藏') });
-    else if (state.cat === 'custom') chips.push({ key: 'custom', label: t('范围'), value: t('自定义提示词') });
-    else if (state.cat !== 'all') {
-      var c = getCategory(state.cat);
-      if (c) chips.push({ key: 'cat', label: t('分类'), value: catText(c, 'name') });
-    }
-    if (!chips.length) {
-      elFilterBar.hidden = true;
-      elFilterBar.innerHTML = '';
-      return;
-    }
-    var html = '<span class="filter-label" aria-hidden="true"><svg><use href="#i-filter"></use></svg>' + t('当前筛选') + '</span>';
-    chips.forEach(function (chip) {
-      html += '<button type="button" class="filter-chip" data-clear="' + chip.key + '" title="' + t('移除此条件') + '">' +
+    if (q) conds.push({ key: 'q', label: biPlain('关键词', tIn('en', '关键词')), value: q });
+    if (state.tag) conds.push({ key: 'tag', label: biPlain('标签', tIn('en', '标签')), value: state.tag });
+    conds.forEach(function (chip) {
+      html += '<button type="button" class="filter-chip" data-clear="' + chip.key + '" title="' + esc(ta('移除此条件')) + '">' +
         '<span class="fk">' + esc(chip.label) + '</span><span class="fv">' + esc(chip.value) + '</span>' +
         '<svg class="fx" aria-hidden="true"><use href="#i-close"></use></svg>' +
-        '<span class="sr-only">' + t('移除') + '</span></button>';
+        '<span class="sr-only">' + tb('移除') + '</span></button>';
     });
-    /* 一次只会有一条筛选：搜索是全局的，一有搜索词分类范围就退掉了，
-       两个 chip 永远凑不到一起，「清除全部」也就没有出场的场合。 */
     elFilterBar.hidden = false;
     elFilterBar.innerHTML = html;
+  }
+
+  /* 换范围：点一下就切走，不用先撤掉别的条件。
+     搜索是全局的（有搜索词时分类范围不参与），所以换范围顺手清掉搜索词，
+     否则点了看着像没反应。 */
+  function switchScope(id) {
+    if (id === state.cat) return;
+    chooseCategory(id);
   }
 
   function clearFilter(key) {
     if (key === 'q') {
       clearTimeout(searchTimer);
+      state.prevCat = '';   /* 全局清空：范围回到「全部提示词」，不还旧档 */
       setSearch('', true);
-    } else if (key === 'cat' || key === 'fav' || key === 'custom') {
-      state.cat = 'all';
+    } else if (key === 'tag') {
+      state.tag = '';
       resetView();
       render();
     }
@@ -462,18 +760,24 @@
     if (!browse && !terms.length) {
       var cat = getCategory(state.cat);
       if (cat && !cat.internal && cat.desc) {
-        lead = '<p class="cat-lead"><span class="cat-lead-label">' + t('这一类覆盖') + '</span>' +
-          esc(catText(cat, 'desc')) + '</p>';
+        lead = '<p class="cat-lead"><span class="cat-lead-label">' + tb('这一类覆盖') + '</span>' +
+          biValue(cat.desc, catTextEn(cat, 'desc')) + '</p>';
       }
     }
 
-    elGrid.innerHTML = lead + (browse ? allMapHTML() + randomBarHTML() : '') + gridHTML(shown, terms);
+    /* 目录每页都摆全份：选中什么分类，其余分类照旧显示，
+       想换去哪个直接点，不必退回「全部提示词」再点一次。
+       目录与分类说明放在结果外面：没有结果时也留着，
+       空状态不会把可选的分类一并带走。 */
+    elGrid.innerHTML = lead + allMapHTML() +
+      '<div class="grid-body"' + (list.length ? '' : ' hidden') + '>' +
+      (browse ? randomBarHTML() : '') + gridHTML(shown, terms) + '</div>';
     var shownCount = shown.length;
-    elStat.innerHTML = t(terms.length ? '找到 {n} 条' : '共 {n} 条', { n: '<b>' + list.length + '</b>' }) +
-      (shownCount < list.length ? t(' · 已显示 {n}', { n: shownCount }) : '');
+    elStat.innerHTML = tb(terms.length ? '找到 {n} 条' : '共 {n} 条', { n: { html: '<b>' + list.length + '</b>' } }) +
+      (shownCount < list.length ? tb(' · 已显示 {n}', { n: shownCount }) : '');
 
     elEmpty.hidden = list.length > 0;
-    elGrid.hidden = list.length === 0;
+    elGrid.hidden = false;   /* 外壳留着：目录与分类说明不因没结果而消失 */
     renderFilterBar();
     renderEmptyState(list.length);
     updateExportNote();
@@ -490,12 +794,18 @@
        读屏念出的名字里若没有「按复制次数排列」，语音控制用户按字面说
        「按复制次数排列」就找不到这个按钮。所以解释一律接在可见文字后面。 */
     if (terms.length) {
-      usedSortLabel = t('按复制次数排列：搜索时按相关度排序，此开关在无搜索词时生效') +
-        (state.usedSort ? t('（当前已开启）') : '');
+      usedSortLabel = biPlain(
+        tIn('zh', '按复制次数排列：搜索时按相关度排序，此开关在无搜索词时生效') +
+          (state.usedSort ? tIn('zh', '（当前已开启）') : ''),
+        tIn('en', '按复制次数排列：搜索时按相关度排序，此开关在无搜索词时生效') +
+          (state.usedSort ? tIn('en', '（当前已开启）') : ''));
     } else {
+      var tailKey = state.cat === 'all' ? '随机顺序' : '原有顺序';
       usedSortLabel = state.usedSort
-        ? t('按复制次数排列：关闭后恢复') + t(state.cat === 'all' ? '随机顺序' : '原有顺序')
-        : t('按复制次数排列：把当前列表按复制次数从多到少排列');
+        ? biPlain(tIn('zh', '按复制次数排列：关闭后恢复') + tIn('zh', tailKey),
+          tIn('en', '按复制次数排列：关闭后恢复') + tIn('en', tailKey))
+        : biPlain(tIn('zh', '按复制次数排列：把当前列表按复制次数从多到少排列'),
+          tIn('en', '按复制次数排列：把当前列表按复制次数从多到少排列'));
     }
     usedSortBtn.title = usedSortLabel;
     usedSortBtn.setAttribute('aria-label', usedSortLabel);
@@ -503,8 +813,8 @@
     var remaining = Math.max(0, list.length - shownCount);
     elLoadMore.hidden = remaining === 0;
     if (remaining) {
-      $('#btn-load-more').innerHTML = '<span>' + t('再显示 {n} 条', { n: Math.min(PAGE_SIZE, remaining) }) + '</span>' + icon('chevron');
-      $('#load-more-count').textContent = t('还有 {n} 条未显示', { n: remaining });
+      $('#btn-load-more').innerHTML = '<span>' + tb('再显示 {n} 条', { n: Math.min(PAGE_SIZE, remaining) }) + '</span>' + icon('chevron');
+      $('#load-more-count').innerHTML = tb('还有 {n} 条未显示', { n: remaining });
     }
     /* 重绘后卡片都是新节点，原先持有焦点的元素已被销毁，选中态随之清空 */
     state.focusIndex = -1;
@@ -551,18 +861,22 @@
     return groups;
   }
 
-  /* 「全部提示词」页首的全库目录：所有分区与分类一览，点分类直达对应页。
-     没有它，每个分类的入口只出现在侧栏里，不开侧栏就看不到、点不到。 */
+  /* 分类目录：所有分区与分类一览，点分类直达对应页。
+     哪一页都摆同一份完整的：选中一个分类后，其余分类照旧显示，
+     当前的标成选中——想换去哪个直接点，不必退回重来。 */
   function allMapHTML() {
-    var html = '<nav class="all-map" aria-label="' + t('全部分类目录') + '">';
+    var html = '<nav class="all-map" aria-label="' + esc(ta('全部分类目录')) + '">';
     sectionCats().forEach(function (g) {
       var chips = g.cats.map(function (c) {
-        return '<button type="button" class="map-chip" data-cat="' + esc(c.id) + '"' +
-          (catText(c, 'desc') ? ' title="' + esc(catText(c, 'desc')) + '"' : '') + '>' +
-          esc(catText(c, 'name')) + '<span class="cc">' + c.prompts.length + '</span></button>';
+        var on = c.id === state.cat;
+        var desc = biPlain(c.desc || '', catTextEn(c, 'desc'));
+        return '<button type="button" class="map-chip' + (on ? ' is-on' : '') + '" data-cat="' + esc(c.id) + '"' +
+          (on ? ' aria-current="page"' : '') +
+          (desc ? ' title="' + esc(desc) + '"' : '') + '>' +
+          biValue(c.name || '', catTextEn(c, 'name')) + '<span class="cc">' + c.prompts.length + '</span></button>';
       }).join('');
       html += '<div class="all-map-row" data-section="' + esc(g.name) + '">' +
-        '<span class="all-map-sec">' + esc(sectionText(g.name)) + '</span>' +
+        '<span class="all-map-sec">' + biValue(g.name, sectionTextEn(g.name)) + '</span>' +
         '<div class="all-map-chips">' + chips + '</div></div>';
     });
     return html + '</nav>';
@@ -574,10 +888,10 @@
      要写明是「全部条目」按次数排，否则会被当成只重排眼前这批随机卡片。 */
   function randomBarHTML() {
     var note = state.usedSort
-      ? t('全部提示词按复制次数从多到少排列')
-      : t('下面是随机顺序的提示词');
+      ? tb('全部提示词按复制次数从多到少排列')
+      : tb('下面是随机顺序的提示词');
     var btn = state.usedSort ? '' :
-      '<button type="button" class="text-btn" data-act="reshuffle">' + t('换一批') + '</button>';
+      '<button type="button" class="text-btn" data-act="reshuffle">' + tb('换一批') + '</button>';
     return '<div class="all-random"><span class="all-random-note">' + note + '</span>' + btn + '</div>';
   }
 
@@ -588,38 +902,49 @@
 
   function cardHTML(p, terms) {
     var used = state.used[p.id] || 0;
-    var tags = pTags(p).map(function (tag) {
-      return '<button type="button" class="tag" data-tag="' + esc(tag) + '" title="' + t('搜索标签：') + esc(tag) + '">' + hl(tag, terms) + '</button>';
+    /* 双语档里中英标签一一对应：中文在前，英文在后 */
+    var zhTags = p.tags || [];
+    var enTags = pTagsEn(p);
+    var tagList = state.lang === 'en' ? (enTags.length ? enTags : zhTags) : zhTags;
+    var tags = tagList.map(function (tag, i) {
+      /* 标签是一层筛选：单选，点一个就按这个标签收窄，
+         再点同一个取消，点别的直接换过去。 */
+      var on = state.tag === tag;
+      var tagTitle = state.lang === 'en' ? 'Filter by tag: ' + tag
+        : biPlain('按标签筛选：' + tag, 'Filter by tag: ' + (enTags[i] || tag));
+      return '<button type="button" class="tag' + (on ? ' is-on' : '') + '" data-tag="' + esc(tag) + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tagTitle) + '">' +
+        biHl(tag, enTags[i] || '', terms) + '</button>';
     }).join('');
     var safeId = esc(p.id);
     var fav = !!state.fav[p.id];
     var variants = hasShort(p) ?
       '<section class="variant variant-short"><div class="variant-head">' +
-      '<span class="variant-label">' + t('简洁表达') + '</span>' +
-      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy-short" aria-label="' + t('复制简洁表达') + '">' + icon('copy') + '<span>' + t('复制') + '</span></button></div></div>' +
-      '<div class="variant-body">' + hl(pText(p, 'short'), terms) + '</div></section>' +
+      '<span class="variant-label">' + tb('简洁表达') + '</span>' +
+      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy-short" aria-label="' + esc(ta('复制简洁表达')) + '">' + icon('copy') + '<span>' + tb('复制') + '</span></button></div></div>' +
+      '<div class="variant-body">' + biHl(pText(p, 'short'), pTextEn(p, 'short'), terms, true) + '</div></section>' +
       '<section class="variant variant-full"><div class="variant-head">' +
-      '<span class="variant-label">' + t('详细表达') + '</span>' +
-      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy" aria-label="' + t('复制详细表达') + '">' + icon('copy') + '<span>' + t('复制') + '</span></button></div></div>' +
-      '<div class="variant-body">' + hl(pText(p, 'content'), terms) + '</div></section>' :
+      '<span class="variant-label">' + tb('详细表达') + '</span>' +
+      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy" aria-label="' + esc(ta('复制详细表达')) + '">' + icon('copy') + '<span>' + tb('复制') + '</span></button></div></div>' +
+      '<div class="variant-body">' + biHl(pText(p, 'content'), pTextEn(p, 'content'), terms, true) + '</div></section>' :
       '<section class="variant variant-single"><div class="variant-head">' +
-      '<span class="variant-label">' + t('提示词正文') + '</span>' +
-      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy" aria-label="' + t('复制提示词') + '">' + icon('copy') + '<span>' + t('复制') + '</span></button></div></div>' +
-      '<div class="variant-body">' + hl(pText(p, 'content'), terms) + '</div></section>';
+      '<span class="variant-label">' + tb('提示词正文') + '</span>' +
+      '<div class="variant-actions"><button class="copy-btn" type="button" data-act="copy" aria-label="' + esc(ta('复制提示词')) + '">' + icon('copy') + '<span>' + tb('复制') + '</span></button></div></div>' +
+      '<div class="variant-body">' + biHl(pText(p, 'content'), pTextEn(p, 'content'), terms, true) + '</div></section>';
 
     return '<article class="card" data-id="' + safeId + '" tabindex="-1" aria-labelledby="title-' + safeId + '">' +
-      '<div class="card-top"><span class="card-category"><span class="category-name">' + esc(p.catName) + '</span></span><div class="card-tools">' +
-      '<button class="card-tool" type="button" data-act="share" title="' + t('复制这条提示词的链接') + '" aria-label="' + t('复制链接') + '">' + icon('link') + '</button>' +
-      '<button class="card-tool fav-btn' + (fav ? ' is-on' : '') + '" type="button" data-act="fav" title="' + t(fav ? '取消收藏' : '收藏') + '" aria-label="' + t(fav ? '取消收藏' : '收藏') + '" aria-pressed="' + fav + '">' + icon('star') + '</button>' +
+      '<div class="card-top"><span class="card-category"><span class="category-name">' + biValue(p.catName, p.catNameEn) + '</span></span><div class="card-tools">' +
+      '<button class="card-tool" type="button" data-act="share" title="' + esc(ta('复制这条提示词的链接')) + '" aria-label="' + esc(ta('复制链接')) + '">' + icon('link') + '</button>' +
+      '<button class="card-tool fav-btn' + (fav ? ' is-on' : '') + '" type="button" data-act="fav" title="' + esc(ta(fav ? '取消收藏' : '收藏')) + '" aria-label="' + esc(ta(fav ? '取消收藏' : '收藏')) + '" aria-pressed="' + fav + '">' + icon('star') + '</button>' +
       '</div></div>' +
-      '<h3 class="card-title" id="title-' + safeId + '">' + hl(pText(p, 'title'), terms) + '</h3>' +
+      '<h3 class="card-title" id="title-' + safeId + '">' + biHl(pText(p, 'title'), pTextEn(p, 'title'), terms) + '</h3>' +
       (tags ? '<div class="tags">' + tags + '</div>' : '') +
-      (p.note ? '<p class="card-note">' + t('备注：') + hl(p.note, terms) + '</p>' : '') +
+      cardNoteHtml(p, terms) +
       variants +
       '<div class="card-foot' + (p.custom || used ? '' : ' is-empty') + '">' +
-      (p.custom ? '<button class="copy-btn edit-btn" type="button" data-act="edit">' + icon('edit') + t('编辑') + '</button>' +
-        '<button class="copy-btn delete-btn" type="button" data-act="del">' + icon('trash') + t('删除') + '</button>' : '') +
-      '<span class="used">' + (used ? t('已复制 {n} 次', { n: used }) : '') + '</span></div></article>';
+      (p.custom ? '<button class="copy-btn edit-btn" type="button" data-act="edit">' + icon('edit') + tb('编辑') + '</button>' +
+        '<button class="copy-btn delete-btn" type="button" data-act="del">' + icon('trash') + tb('删除') + '</button>' : '') +
+      '<span class="used">' + (used ? copiedCountText(used) : '') + '</span></div></article>';
   }
 
   function resetView() {
@@ -732,6 +1057,16 @@
     if (window.scrollY > mainTop + 120) scrollToContent();
   }
 
+  /* 标签筛选：单选一层。点一个标签把结果收窄到这个标签，再点同一个取消；
+     点别的标签直接换过去。范围（分类 / 收藏 / 自定义）不受影响——
+     标签是叠在范围上的一层，不拿它顶掉范围。 */
+  function toggleTag(name) {
+    state.tag = state.tag === name ? '' : name;
+    resetView();
+    render(true);
+    ensureContentVisible();
+  }
+
   function chooseCategory(id) {
     var drawerOpen = elSidebar.classList.contains('is-open');
     /* 点分类=离开搜索模式：搜索是全局的，不随分类收窄，
@@ -744,6 +1079,10 @@
       if (elSearchKbd) elSearchKbd.hidden = false;
     }
     state.cat = id;
+    /* 点分类就是换范围：搜索前那一档的记号在这里作废。
+       否则「A 分类→搜索→点 B 分类→再搜索→清空」会还回 A 而不是 B
+       （搜索只在 prevCat 为空时才记新值，旧的还挂着就不会被覆盖）。 */
+    state.prevCat = '';
     resetView();
     closeSidebar(false);
     render();
@@ -761,7 +1100,7 @@
   function activeBlocks() {
     var parts = [];
     var b = blockList.filter(function (x) { return x.id === state.opts.block; })[0];
-    if (b) parts.push(pText(b, 'content'));
+    if (b) parts.push(bilingualBody(pText(b, 'content'), pTextEn(b, 'content')));
     return parts;
   }
 
@@ -770,8 +1109,24 @@
     return state.opts.customBlock.trim();
   }
 
+  /* 复制次数的说法：英文里 1 次是单数（Copied once），其余用复数，
+     一律写成 "Copied 1 times" 不通。 */
+  function copiedCountText(n) {
+    return n === 1 ? tb('已复制 1 次') : tb('已复制 {n} 次', { n: n });
+  }
+
+  /* 一段正文在复制时的样子：双语档里中英两版都带上，中文在前、英文在后，
+     中间空一行分开。英文缺译文时只带中文，不留空段。 */
+  function bilingualBody(zh, en) {
+    if (!isBoth()) return zh;
+    if (!en || en === zh) return zh;
+    return zh + '\n\n' + en;
+  }
+
   function buildText(p, variant) {
     var body = variant === 'short' && hasShort(p) ? pText(p, 'short') : pText(p, 'content');
+    var en = variant === 'short' && hasShort(p) ? pTextEn(p, 'short') : pTextEn(p, 'content');
+    body = bilingualBody(body, en);
     var blocks = activeBlocks();
     var custom = activeCustomBlock();
     if (custom) blocks.push(custom);
@@ -785,23 +1140,23 @@
       state.used[p.id] = (Number(state.used[p.id]) || 0) + 1;
       store.set(LS.used, state.used);
       var copiedLabel = hasShort(p) ? (variant === 'short' ? '简洁表达' : '详细表达') : '提示词';
-      toast(t('已复制' + copiedLabel));
+      toast(tb('已复制' + copiedLabel));
       var btn = card && card.querySelector(variant === 'short' ? '[data-act="copy-short"]' : '[data-act="copy"]');
       if (btn) {
         clearTimeout(btn._copyTimer);
-        btn.innerHTML = icon('check') + '<span>' + t('已复制') + '</span>';
+        btn.innerHTML = icon('check') + '<span>' + tb('已复制') + '</span>';
         btn.classList.add('is-done');
         btn._copyTimer = setTimeout(function () {
-          btn.innerHTML = icon('copy') + '<span>' + t('复制') + '</span>';
+          btn.innerHTML = icon('copy') + '<span>' + tb('复制') + '</span>';
           btn.classList.remove('is-done');
         }, 1500);
       }
       var used = card && card.querySelector('.used');
       if (used) {
-        used.textContent = t('已复制 {n} 次', { n: state.used[p.id] });
+        used.innerHTML = copiedCountText(state.used[p.id]);
         used.parentElement.classList.remove('is-empty');
       }
-    }, function () { toast(t('复制失败，请手动选中文本复制')); });
+    }, function () { toast(tb('复制失败，请手动选中文本复制')); });
   }
 
   function legacyCopy(text) {
@@ -832,7 +1187,7 @@
 
   function sharePrompt(p) {
     var url = location.href.split('#')[0] + '#' + encodeURIComponent(p.id);
-    copyText(url).then(function () { toast(t('链接已复制，可直达这条提示词')); }, function () { toast(t('链接复制失败')); });
+    copyText(url).then(function () { toast(tb('链接已复制，可直达这条提示词')); }, function () { toast(tb('链接复制失败')); });
   }
 
   /* ---------- 导出为文件 ---------- */
@@ -868,19 +1223,19 @@
       '- ' + t('导出时间') + (state.lang === 'en' ? ': ' : '：') + new Date().toLocaleString(state.lang === 'en' ? 'en-US' : 'zh-CN'),
       '- ' + t('条目数') + (state.lang === 'en' ? ': ' : '：') + list.length, ''];
     list.forEach(function (p) {
-      out.push('## ' + pText(p, 'title'));
+      out.push('## ' + pText(p, 'title').replace(/[\r\n]+/g, ' '));
       out.push('');
       out.push('- ' + t('分类') + (state.lang === 'en' ? ': ' : '：') + exportCategory(p));
       if (pTags(p).length) out.push('- ' + t('标签') + (state.lang === 'en' ? ': ' : '：') + pTags(p).join(state.lang === 'en' ? ', ' : '、'));
       if (p.id) out.push('- id' + (state.lang === 'en' ? ': ' : '：') + p.id);
       if (p.note) out.push('- ' + t('备注') + (state.lang === 'en' ? ': ' : '：') + p.note);
       out.push('');
-      out.push(pText(p, 'content'));
+      out.push(mdEscapeBody(pText(p, 'content')));
       if (hasShort(p)) {
         out.push('');
         /* 简洁表达允许换行；每一行都写成引用行，导入时才能与正文分清。
            单行条目的导出格式保持不变。 */
-        out.push('> ' + t('简洁表达') + (state.lang === 'en' ? ': ' : '：') + pText(p, 'short').replace(/\r\n?|\n/g, '\n> '));
+        out.push('> ' + t('简洁表达') + (state.lang === 'en' ? ': ' : '：') + mdEscapeBody(pText(p, 'short')).replace(/\r\n?|\n/g, '\n> '));
       }
       out.push('');
       out.push('---');
@@ -912,14 +1267,14 @@
   /* 导出只覆盖两类内容：我的收藏、我的自定义。 */
   function exportFav(format) {
     var list = allPrompts().filter(function (p) { return state.fav[p.id]; });
-    if (!list.length) { toast(t('还没有收藏任何提示词')); return; }
+    if (!list.length) { toast(tb('还没有收藏任何提示词')); return; }
     var name = 'prompt-library-fav-' + exportStamp();
     if (format === 'json') {
       downloadFile(name + '.json', promptsToJSON(list), 'application/json');
     } else {
       downloadFile(name + '.md', promptsToMarkdown(list), 'text/markdown');
     }
-    toast(t('已导出 {n} 条收藏', { n: list.length }));
+    toast(tb('已导出 {n} 条收藏', { n: list.length }));
   }
 
   function updateExportNote() {
@@ -927,7 +1282,7 @@
     var customCount = state.custom.length;
     var note = $('#export-note');
     if (note) {
-      note.textContent = t('我的收藏 {fav} 条、自定义 {custom} 条；导出的是原始正文，不含复制设置里的任务命令与指令块。', {
+      note.innerHTML = tb('我的收藏 {fav} 条、自定义 {custom} 条；导出的是原始正文，不含复制设置里的任务命令与指令块。', {
         fav: favCount, custom: customCount
       });
     }
@@ -939,14 +1294,35 @@
     return b ? pText(b, 'title').replace(/指令块$/, '').replace(/\s+Instruction Block$/i, '') : '';
   }
 
+  /* 指令块标题的中英两版：英文版去掉结尾的 Instruction Block。 */
+  function selectedBlockTitleEn() {
+    if (state.opts.block === '__custom') return '';
+    var b = blockList.filter(function (x) { return x.id === state.opts.block; })[0];
+    return b ? pTextEn(b, 'title').replace(/\s+Instruction Block$/i, '') : '';
+  }
+
+  /* 复制设置摘要：中文一版、英文一版，各自成句，双语档里并排列出。 */
   function optionSummary() {
-    var parts = [];
     var prefix = activePrefix();
-    if (prefix) parts.push((state.opts.prefix === '__custom' ? t('自定义任务命令') + ' ' + prefix : prefix + ' ' + t('任务命令')));
     var title = selectedBlockTitle();
-    if (title) parts.push(t('指令块「{title}」', { title: title }));
-    if (activeCustomBlock()) parts.push(t('自定义指令'));
-    return parts.length ? t('复制时将添加：{items}。', { items: parts.join(t('、')) }) : t('当前为原始复制，不加命令或指令块。');
+    var titleEn = selectedBlockTitleEn();
+    function parts(lang) {
+      var list = [];
+      if (prefix) {
+        var cmd = tIn(lang, state.opts.prefix === '__custom' ? '自定义任务命令' : '任务命令');
+        list.push(state.opts.prefix === '__custom' ? cmd + ' ' + prefix : prefix + ' ' + cmd);
+      }
+      if (title) list.push(tIn(lang, '指令块「{title}」', { title: lang === 'en' ? (titleEn || title) : title }));
+      if (activeCustomBlock()) list.push(tIn(lang, '自定义指令'));
+      return list;
+    }
+    var zh = parts('zh'), en = parts('en');
+    if (!zh.length) {
+      return biValue(tIn('zh', '当前为原始复制，不加命令或指令块。'), tIn('en', '当前为原始复制，不加命令或指令块。'));
+    }
+    return biValue(
+      tIn('zh', '复制时将添加：{items}。', { items: zh.join(tIn('zh', '、')) }),
+      tIn('en', '复制时将添加：{items}。', { items: en.join(tIn('en', '、')) }));
   }
 
   function updateOptionSummary() {
@@ -954,14 +1330,19 @@
     var customPrefix = state.opts.prefix === '__custom';
     var prefix = activePrefix();
     $('#command-preview').hidden = !prefix;
-    $('#command-description').textContent = customPrefix
-      ? (prefix ? t('将使用自定义任务命令：') + prefix : '')
-      : (command && prefix ? command.dataset.desc : '');
+    /* 命令说明：data-desc 存中文原文，英文从界面字典取 */
+    var descZh = customPrefix
+      ? (prefix ? tIn('zh', '将使用自定义任务命令：') + prefix : '')
+      : (command && prefix ? (command.dataset.desc || '') : '');
+    var descEn = customPrefix
+      ? (prefix ? tIn('en', '将使用自定义任务命令：') + prefix : '')
+      : (command && prefix ? tIn('en', command.dataset.desc || '') : '');
+    $('#command-description').innerHTML = biValue(descZh, descEn);
     var blocks = activeBlocks();
     var custom = activeCustomBlock();
     $('#block-preview').hidden = !(blocks.length || custom);
     $('#block-preview-content').textContent = blocks.concat(custom ? [custom] : []).join('\n\n');
-    $('#copy-mode').textContent = optionSummary();
+    $('#copy-mode').innerHTML = optionSummary();
     $('#copy-options-dot').hidden = !(prefix || blocks.length || custom);
   }
 
@@ -986,17 +1367,17 @@
     elBlock.innerHTML = '';
     var empty = document.createElement('option');
     empty.value = '';
-    empty.textContent = t('不附加');
+    empty.textContent = biPlain('不附加', tIn('en', '不附加'));
     elBlock.appendChild(empty);
     blockList.forEach(function (b) {
       var option = document.createElement('option');
       option.value = b.id;
-      option.textContent = pText(b, 'title');
+      option.textContent = biPlain(pText(b, 'title'), pTextEn(b, 'title'));
       elBlock.appendChild(option);
     });
     var custom = document.createElement('option');
     custom.value = '__custom';
-    custom.textContent = t('自定义…');
+    custom.textContent = biPlain('自定义…', tIn('en', '自定义…'));
     elBlock.appendChild(custom);
     elBlock.value = state.opts.block === '__custom' || blockList.some(function (b) { return b.id === state.opts.block; })
       ? state.opts.block : '';
@@ -1018,11 +1399,11 @@
       if (btn) {
         btn.classList.toggle('is-on', willFav);
         btn.setAttribute('aria-pressed', willFav ? 'true' : 'false');
-        btn.setAttribute('aria-label', t(willFav ? '取消收藏' : '收藏'));
-        btn.title = t(willFav ? '取消收藏' : '收藏');
+        btn.setAttribute('aria-label', ta(willFav ? '取消收藏' : '收藏'));
+        btn.title = ta(willFav ? '取消收藏' : '收藏');
       }
     }
-    toast(t(willFav ? '已加入收藏' : '已取消收藏'));
+    toast(tb(willFav ? '已加入收藏' : '已取消收藏'));
   }
 
   /* ---------- 自定义提示词 ---------- */
@@ -1046,6 +1427,7 @@
   function customCategoryNames() {
     var names = [];
     state.custom.forEach(function (c) {
+      if (!c || typeof c !== 'object') return;
       var n = typeof c.category === 'string' ? c.category.trim() : '';
       if (n && n !== '我的自定义' && names.indexOf(n) < 0) names.push(n);
     });
@@ -1066,8 +1448,8 @@
         return '<option value="' + esc(n) + '"></option>';
       }).join('');
     }
-    $('#modal-title').textContent = t(editing ? '编辑提示词' : '新建提示词');
-    $('#cm-save').textContent = t(editing ? '保存修改' : '保存提示词');
+    $('#modal-title').innerHTML = tb(editing ? '编辑提示词' : '新建提示词');
+    $('#cm-save').innerHTML = tb(editing ? '保存修改' : '保存提示词');
     renderCustomList();
     if (elModal.hidden) openOverlay(elModal);
     setTimeout(function () { $('#cm-title').focus(); }, 30);
@@ -1077,7 +1459,7 @@
     if (ev) ev.preventDefault();
     var title = $('#cm-title').value.trim();
     var body = $('#cm-body').value.trim();
-    if (!title || !body) { toast(t('请填写标题和提示词正文')); return; }
+    if (!title || !body) { toast(tb('请填写标题和提示词正文')); return; }
     var id = state.editing || uniqueCustomId();
     var short = $('#cm-short').value.trim();
     if (short === body) short = '';
@@ -1101,11 +1483,11 @@
     closeOverlay(elModal);
     rebuild();
     revealPrompt(item.id);
-    toast(item.category === '我的自定义' ? t('已保存到「自定义」') : t('已保存到「{category}」', { category: item.category }));
+    toast(item.category === '我的自定义' ? tb('已保存到「自定义」') : tb('已保存到「{category}」', { category: item.category }));
   }
 
   function removeCustom(p) {
-    if (!confirm(t('删除这条自定义提示词？此操作无法撤销。'))) return;
+    if (!confirm(ta('删除这条自定义提示词？此操作无法撤销。'))) return;
     state.custom = state.custom.filter(function (c) { return c.id !== p.id; });
     delete state.fav[p.id];
     delete state.used[p.id];
@@ -1116,20 +1498,20 @@
     if (pendingRevealId === p.id) pendingRevealId = null;
     rebuild();
     if (!elModal.hidden) renderCustomList();
-    toast(t('已删除'));
+    toast(tb('已删除'));
   }
 
   function renderCustomList() {
     var box = $('#cm-list');
     $('#cm-count').textContent = state.custom.length;
     if (!state.custom.length) {
-      box.innerHTML = '<p class="empty-note">' + t('还没有自定义提示词，保存后会显示在这里。') + '</p>';
+      box.innerHTML = '<p class="empty-note">' + tb('还没有自定义提示词，保存后会显示在这里。') + '</p>';
       return;
     }
     box.innerHTML = state.custom.map(function (c) {
       return '<div class="row"><span class="nm">' + esc(c.title) + '</span>' +
-        '<button class="copy-btn" type="button" data-edit="' + esc(c.id) + '">' + t('编辑') + '</button>' +
-        '<button class="copy-btn delete" type="button" data-del="' + esc(c.id) + '">' + t('删除') + '</button></div>';
+        '<button class="copy-btn" type="button" data-edit="' + esc(c.id) + '">' + tb('编辑') + '</button>' +
+        '<button class="copy-btn delete" type="button" data-del="' + esc(c.id) + '">' + tb('删除') + '</button></div>';
     }).join('');
     $$('[data-edit]', box).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1146,19 +1528,19 @@
   }
 
   function exportCustom() {
-    if (!state.custom.length) { toast(t('还没有自定义提示词')); return; }
+    if (!state.custom.length) { toast(tb('还没有自定义提示词')); return; }
     var payload = { version: 1, exported_at: new Date().toISOString(), custom: state.custom };
     downloadFile('prompt-library-custom-' + exportStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json');
-    toast(t('已导出 {n} 条自定义提示词', { n: state.custom.length }));
+    toast(tb('已导出 {n} 条自定义提示词', { n: state.custom.length }));
   }
 
   function exportCustomMd() {
-    if (!state.custom.length) { toast(t('还没有自定义提示词')); return; }
+    if (!state.custom.length) { toast(tb('还没有自定义提示词')); return; }
     var list = state.custom.map(function (c) {
       return Object.assign({}, c, { catName: c.category || '我的自定义' });
     });
     downloadFile('prompt-library-custom-' + exportStamp() + '.md', promptsToMarkdown(list), 'text/markdown');
-    toast(t('已导出 {n} 条自定义提示词', { n: list.length }));
+    toast(tb('已导出 {n} 条自定义提示词', { n: list.length }));
   }
 
   /* ---------- 导入 ---------- */
@@ -1194,14 +1576,16 @@
       else if (r === 'duplicate') dup++;
     });
     if (!added) {
-      toast(t(dup ? '这些条目已经导入过，没有新增' : '文件中没有可导入的有效条目'));
+      toast(tb(dup ? '这些条目已经导入过，没有新增' : '文件中没有可导入的有效条目'));
       return;
     }
     store.set(LS.custom, state.custom);
     rebuild();
     renderCustomList();
     revealPrompt(state.custom[state.custom.length - added].id);
-    toast(t('已导入 {n} 条提示词', { n: added }) + (dup ? t('，跳过 {n} 条已存在的', { n: dup }) : ''));
+    toast(biValue(
+      tIn('zh', '已导入 {n} 条提示词', { n: added }) + (dup ? tIn('zh', '，跳过 {n} 条已存在的', { n: dup }) : ''),
+      tIn('en', '已导入 {n} 条提示词', { n: added }) + (dup ? tIn('en', '，跳过 {n} 条已存在的', { n: dup }) : '')));
   }
 
   /* 导入「收藏导出」格式的 JSON：id 在库内的恢复收藏（id 是稳定身份，标题可能已被库更新），
@@ -1227,15 +1611,18 @@
       }
     });
     if (!restored && !added) {
-      toast(t(dup ? '这些条目已经导入过，没有新增' : '文件中没有可导入的有效条目'));
+      toast(tb(dup ? '这些条目已经导入过，没有新增' : '文件中没有可导入的有效条目'));
       return;
     }
     store.set(LS.fav, state.fav);
     if (added) store.set(LS.custom, state.custom);
     rebuild();
     renderCustomList();
-    toast(t('已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
-      (dup ? t('，跳过 {n} 条已存在的', { n: dup }) : ''));
+    toast(biValue(
+      tIn('zh', '已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
+        (dup ? tIn('zh', '，跳过 {n} 条已存在的', { n: dup }) : ''),
+      tIn('en', '已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
+        (dup ? tIn('en', '，跳过 {n} 条已存在的', { n: dup }) : '')));
   }
 
   function isShortTrailer(lines, index) {
@@ -1251,6 +1638,35 @@
       return false;
     }
     return true;
+  }
+
+  /* 元信息块以空行收尾：往后看，先遇到的非空行要么还是元信息行，
+     要么就是正文。正文直接跟在元信息样式的行后面（中间没有空行）时，
+     那一行是用户写的正文，不能当元信息吃掉——正文第一行写成
+     「- 分类：…」并不罕见，吃掉就等于删了用户的字。
+     文件末尾也没有空行收尾，同样当作正文处理，宁可多留一行。 */
+  var META_LINE_RE = /^[-*]\s*(分类|类别|Category|标签|Tags|id|备注|Note)\s*[：:]/i;
+  function metadataBlockCloses(lines, index) {
+    for (var i = index + 1; i < lines.length; i++) {
+      if (/^\s*$/.test(lines[i])) return true;          /* 空行：元信息块到此为止 */
+      if (META_LINE_RE.test(lines[i])) continue;        /* 下一行还是元信息 */
+      return false;                                    /* 正文：元信息块没收尾 */
+    }
+    return false;
+  }
+
+  /* 导出到 Markdown 时，行首的 # 要转义：导入按「## 开头就是新条目」切分，
+     正文里真有一行以 ## 开头时，导出会被切成两条，导入就变成两条了。 */
+  function mdEscapeBody(text) {
+    return String(text).split(/\r\n?|\n/).map(function (line) {
+      return /^#/.test(line) ? '\\' + line : line;
+    }).join('\n');
+  }
+
+  /* 与 mdEscapeBody 对应：把转义过的行首 # 还原回来。
+     顺带也把用户自己写的 \# 还原成 #，与 Markdown 本身的转义规则一致。 */
+  function mdUnescapeBody(text) {
+    return String(text).replace(/^\\#/gm, '#');
   }
 
   /* 解析本站导出的 Markdown（promptsToMarkdown 的格式）：
@@ -1300,7 +1716,7 @@
       if (!metadataDone && !cur.content && sawMetadata && /^\s*$/.test(line)) metadataDone = true;
       /* 分类、标签等元信息只可能位于正文之前。正文一旦开始，同形行都是原文，
          不能再静默改写分类、标签、id，或把这些行从正文里删掉。 */
-      if (!metadataDone && !cur.content) {
+      if (!metadataDone && !cur.content && metadataBlockCloses(lines, lineIndex)) {
         if ((m = line.match(/^[-*]\s*(分类|类别|Category)\s*[：:]\s*(.+)$/i))) {
           sawMetadata = true; cur.category = m[2].trim(); return;
         }
@@ -1330,8 +1746,8 @@
     });
     if (cur && cur.title.trim() && cur.content.trim()) entries.push(cur);
     return entries.map(function (e) {
-      e.content = e.content.trim();
-      e.short = e.short.trim();
+      e.content = mdUnescapeBody(e.content.trim());
+      e.short = mdUnescapeBody(e.short.trim());
       return e;
     }).filter(function (e) { return !!e.content; });
   }
@@ -1340,14 +1756,14 @@
     var added = 0, restored = 0, dup = 0;
     var entries = parseMarkdownPrompts(text);
     if (!entries.length) {
-      toast(t('导入失败：{name} 里没有可识别的提示词条目', { name: name }));
+      toast(tb('导入失败：{name} 里没有可识别的提示词条目', { name: name }));
       return;
     }
     /* 收藏导出与自定义导出的 Markdown 长一个样（都是 promptsToMarkdown 的格式），
        差别只在条目出处：含库内 id 的是收藏导出。custom 模式遇到库内 id 的条目，
        说明拿错了文件——库内条目收进自定义会顶掉官方条目，直接拦下提示换按钮。 */
     if (mode === 'custom' && entries.some(function (e) { return e.id && isLibraryId(e.id); })) {
-      toast(t('这像是收藏导出文件，请用「导入收藏」按钮'));
+      toast(tb('这像是收藏导出文件，请用「导入收藏」按钮'));
       return;
     }
     entries.forEach(function (e, i) {
@@ -1367,7 +1783,7 @@
       }
     });
     if (!restored && !added) {
-      toast(t(dup ? '这些条目已经导入过，没有新增' : '文件中没有可识别的提示词条目'));
+      toast(tb(dup ? '这些条目已经导入过，没有新增' : '文件中没有可识别的提示词条目'));
       return;
     }
     if (mode !== 'custom') store.set(LS.fav, state.fav);
@@ -1379,17 +1795,22 @@
       revealPrompt(state.custom[state.custom.length - added].id);
     }
     if (mode === 'custom') {
-      toast(t('已导入 {n} 条提示词', { n: added }) + (dup ? t('，跳过 {n} 条已存在的', { n: dup }) : ''));
+      toast(biValue(
+      tIn('zh', '已导入 {n} 条提示词', { n: added }) + (dup ? tIn('zh', '，跳过 {n} 条已存在的', { n: dup }) : ''),
+      tIn('en', '已导入 {n} 条提示词', { n: added }) + (dup ? tIn('en', '，跳过 {n} 条已存在的', { n: dup }) : '')));
     } else {
-      toast(t('已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
-        (dup ? t('，跳过 {n} 条已存在的', { n: dup }) : ''));
+      toast(biValue(
+        tIn('zh', '已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
+          (dup ? tIn('zh', '，跳过 {n} 条已存在的', { n: dup }) : ''),
+        tIn('en', '已恢复 {restored} 条收藏，新增 {added} 条自定义', { restored: restored, added: added }) +
+          (dup ? tIn('en', '，跳过 {n} 条已存在的', { n: dup }) : '')));
     }
   }
 
   /* 统一导入入口：按扩展名与内容分发到收藏或自定义。
      mode 是 'fav' 或 'custom'，两个导入按钮各认各的文件，选错会提示而不是静默混收。 */
   function importAny(file, mode) {
-    if (file.size > 5 * 1024 * 1024) { toast(t('文件超过 5 MB，请选择较小的文件')); return; }
+    if (file.size > 5 * 1024 * 1024) { toast(tb('文件超过 5 MB，请选择较小的文件')); return; }
     var isJSON = /\.json$/i.test(file.name) || file.type === 'application/json';
     var reader = new FileReader();
     reader.onload = function () {
@@ -1405,12 +1826,12 @@
         } catch (e) { /* 不是 JSON，按 Markdown 处理 */ }
       } else {
         try { data = JSON.parse(text); }
-        catch (e) { toast(t('导入失败：文件格式不正确')); return; }
+        catch (e) { toast(tb('导入失败：文件格式不正确')); return; }
       }
       if (data !== null) { routeJSON(data, mode, file.name); return; }
       importMarkdown(text, mode, file.name);
     };
-    reader.onerror = function () { toast(t('读取文件失败，请重试')); };
+    reader.onerror = function () { toast(tb('读取文件失败，请重试')); };
     reader.readAsText(file);
   }
 
@@ -1421,12 +1842,12 @@
     var isFavShape = Array.isArray(data) || (isRecord(data) && Array.isArray(data.prompts));
     var isCustomShape = isRecord(data) && Array.isArray(data.custom);
     if (mode === 'custom') {
-      if (isFavShape) { toast(t('这是收藏导出文件，请用「导入收藏」按钮')); return; }
-      if (!isCustomShape) { toast(t('导入失败：{name} 不是自定义导出文件', { name: name })); return; }
+      if (isFavShape) { toast(tb('这是收藏导出文件，请用「导入收藏」按钮')); return; }
+      if (!isCustomShape) { toast(tb('导入失败：{name} 不是自定义导出文件', { name: name })); return; }
       importCustomJSON(data);
     } else {
-      if (isCustomShape) { toast(t('这是自定义导出文件，请用「导入自定义」按钮')); return; }
-      if (!isFavShape) { toast(t('导入失败：{name} 不是收藏导出文件', { name: name })); return; }
+      if (isCustomShape) { toast(tb('这是自定义导出文件，请用「导入自定义」按钮')); return; }
+      if (!isFavShape) { toast(tb('导入失败：{name} 不是收藏导出文件', { name: name })); return; }
       importFavJSON(data);
     }
   }
@@ -1454,6 +1875,11 @@
     elSearch.value = '';
     elSearchClear.hidden = true;
     if (elSearchKbd) elSearchKbd.hidden = false;
+    /* 标签筛选也要一起清掉：定位某一条时若还挂着标签筛选，
+       这条会被 filtered() 过滤掉，定位失败后弹「链接可能已失效」，
+       而这条其实就在库里。 */
+    state.tag = '';
+    state.prevCat = '';
     /* 未分类的自定义条目（internal 兜底分类）落在「自定义」页显示 */
     var targetCat = prompt.catId && prompt.catId !== 'all' && prompt.catId !== 'fav'
       ? (getCategory(prompt.catId) && getCategory(prompt.catId).internal ? 'custom' : prompt.catId)
@@ -1541,7 +1967,10 @@
     /* 主题按钮的文案走界面字典：三段拼起来，中文是「切换到深色主题」，
        英文是 'Switch to ' + 'dark' + ' theme'。原来这里写死两种语言，
        字典里的对应条目就成了没人用的死键。 */
-    var label = t('切换到') + t(theme === 'light' ? '深色' : '浅色') + t('主题');
+    var colorKey = theme === 'light' ? '深色' : '浅色';
+    var label = biPlain(
+      tIn('zh', '切换到') + tIn('zh', colorKey) + tIn('zh', '主题'),
+      tIn('en', '切换到') + tIn('en', colorKey) + tIn('en', '主题'));
     button.setAttribute('aria-label', label);
     button.title = label;
     button.querySelector('use').setAttribute('href', theme === 'light' ? '#i-moon' : '#i-sun');
@@ -1549,19 +1978,22 @@
 
   function applyStaticLanguage() {
     $$('[data-i18n]').forEach(function (node) {
-      node.textContent = t(node.getAttribute('data-i18n'));
+      /* <option> 只按纯文字渲染：塞进去的标记会被抹平，中英之间得自己留分隔 */
+      if (node.tagName === 'OPTION') node.textContent = ta(node.getAttribute('data-i18n'));
+      else node.innerHTML = tb(node.getAttribute('data-i18n'));
     });
     ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
       $$('[data-i18n-' + attr + ']').forEach(function (node) {
-        node.setAttribute(attr, t(node.getAttribute('data-i18n-' + attr)));
+        node.setAttribute(attr, ta(node.getAttribute('data-i18n-' + attr)));
       });
     });
     $$('[data-i18n-desc]').forEach(function (node) {
-      node.setAttribute('data-desc', t(node.getAttribute('data-i18n-desc')));
+      /* data-desc 存中文原文：英文从界面字典现取，两种档位都能对照 */
+      node.setAttribute('data-desc', tIn('zh', node.getAttribute('data-i18n-desc')));
     });
 
     var titleKey = 'GUAN 提示词库 · 按场景分类的常用提示词';
-    document.title = t(titleKey);
+    document.title = titleText(titleKey);
     var descriptions = {
       'meta[name="description"]': '个人整理的提示词库：从工程实现到学术写作，反复验证过的提示词按场景分类，支持多关键词搜索、一键复制、收藏与自定义，无需登录。',
       'meta[property="og:title"]': titleKey,
@@ -1572,7 +2004,11 @@
     };
     Object.keys(descriptions).forEach(function (selector) {
       var node = $(selector);
-      if (node) node.setAttribute('content', t(descriptions[selector]));
+      if (!node) return;
+      var key = descriptions[selector];
+      /* 标题类中英并列（对照页的标题是双语并排的），描述与图片说明留中文 */
+      var isTitle = selector === 'meta[property="og:title"]' || selector === 'meta[name="twitter:title"]';
+      node.setAttribute('content', isTitle ? titleText(key) : t(key));
     });
     var locale = $('meta[property="og:locale"]');
     if (locale) locale.setAttribute('content', state.lang === 'en' ? 'en_US' : 'zh_CN');
@@ -1582,18 +2018,16 @@
       : '提示词,prompt,AI,智能体,Claude,分类,复制');
   }
 
-  function applyLanguage(lang, persist) {
-    state.lang = lang === 'en' ? 'en' : 'zh';
-    if (persist) store.set(LS.lang, state.lang);
+  function applyLanguage(lang) {
+    state.lang = (lang === 'en' || lang === 'both') ? lang : 'zh';
+    /* 标签中英各一套，换语言后旧的标签名对不上条目，标签筛选要跟着清掉 */
+    state.tag = '';
+    state.prevCat = '';   /* 旧档位的分类名换了语言也不作数，别再还回去 */
     document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-Hans');
+    /* 当前档位也记在根元素上：样式按档位微调（如双语档下侧栏允许折行） */
+    document.documentElement.setAttribute('data-lang', state.lang);
     applyStaticLanguage();
-
-    var button = $('#btn-language');
-    var action = state.lang === 'en' ? '中文: ' + t('切换到中文') : 'EN: Switch to English';
-    button.textContent = state.lang === 'en' ? '中文' : 'EN';
-    button.setAttribute('lang', state.lang === 'en' ? 'zh-Hans' : 'en');
-    button.setAttribute('aria-label', action);
-    button.title = action;
+    applyLangToggle();
 
     applyTheme(document.documentElement.getAttribute('data-theme'), false);
     buildModel();
@@ -1603,8 +2037,8 @@
     updateOptionSummary();
     if (!elModal.hidden) {
       var editing = !!state.editing;
-      $('#modal-title').textContent = t(editing ? '编辑提示词' : '新建提示词');
-      $('#cm-save').textContent = t(editing ? '保存修改' : '保存提示词');
+      $('#modal-title').innerHTML = tb(editing ? '编辑提示词' : '新建提示词');
+      $('#cm-save').innerHTML = tb(editing ? '保存修改' : '保存提示词');
       renderCustomList();
     }
   }
@@ -1633,8 +2067,9 @@
     return out + esc(text.slice(last));
   }
 
+  /* 提示条：内容是 HTML（双语档里中英并列），用 innerHTML 写进去。 */
   function toast(msg) {
-    elToast.querySelector('span').textContent = msg;
+    elToast.querySelector('span').innerHTML = msg;
     elToast.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { elToast.classList.remove('is-on'); }, 2000);
@@ -1816,6 +2251,12 @@
 
   function clearSearch() {
     clearTimeout(searchTimer);
+    /* 清空搜索回到搜索前的那一档（分类／收藏／自定义）：
+       搜索是临时接管范围，清完就该还回去，否则用户得自己再点一次侧栏。 */
+    if (state.prevCat) {
+      state.cat = state.prevCat;
+      state.prevCat = '';
+    }
     setSearch('', false);
   }
 
@@ -1826,8 +2267,11 @@
       elSearchClear.hidden = !state.q;
       if (elSearchKbd) elSearchKbd.hidden = !!state.q;
       /* 搜索默认全局：一开始输入就退出分类/收藏/自定义范围，在全部条目里搜；
-         清空搜索后停在「全部提示词」，需要再看某个分类时点侧栏即可。 */
-      if (state.q.trim()) state.cat = 'all';
+         退之前把当前这一档记下来，清空搜索时好还回去。 */
+      if (state.q.trim()) {
+        if (state.cat !== 'all' && !state.prevCat) state.prevCat = state.cat;
+        state.cat = 'all';
+      }
       resetView();
       clearTimeout(searchTimer);
       searchTimer = setTimeout(function () {
@@ -1838,6 +2282,11 @@
     elSearchClear.addEventListener('click', function () { clearSearch(); elSearch.focus(); });
     $('#empty-reset').addEventListener('click', function () {
       state.cat = 'all';
+      state.tag = '';
+      /* 先把「搜索前那一档」的记号作废：clearSearch() 会把范围还回去，
+         不清掉的话点这个按钮停在原来的分类（我的收藏等），范围根本没清。
+         docs/site.md 写的也是「清空搜索后停在全部提示词」。 */
+      state.prevCat = '';
       clearSearch();
     });
 
@@ -1850,6 +2299,9 @@
     });
 
     elFilterBar.addEventListener('click', function (ev) {
+      /* 范围一组单选：点一下直接切过去 */
+      var scope = ev.target.closest('[data-scope]');
+      if (scope) { switchScope(scope.dataset.scope); return; }
       var btn = ev.target.closest('[data-clear]');
       if (btn) clearFilter(btn.dataset.clear);
     });
@@ -1884,7 +2336,10 @@
         clearInterval(bottomTimer);
         return;
       }
-      bottomFallback();
+      /* 这里不再直接推进：scroll 事件来得比补页快，一次快速滚动能出几十个
+         事件，每翻一页就把整个网格重画一遍，页面会凭空长出几百张卡片。
+         推进交给下面的轮询——它每轮重新量「距底」，补完一批用户就离底远了，
+         自然收住。 */
       var tries = 0;
       clearInterval(bottomTimer);
       bottomTimer = setInterval(function () {
@@ -1911,8 +2366,8 @@
     });
 
     elGrid.addEventListener('click', function (ev) {
-      /* 页首目录的分类 chips：点进对应分类页（与侧栏点分类同一路径） */
-      var chip = ev.target.closest('.map-chip[data-cat]');
+      /* 目录的分类 chips：点进对应分类页（与侧栏点分类同一路径） */
+      var chip = ev.target.closest('.all-map [data-cat]');
       if (chip) { chooseCategory(chip.dataset.cat); return; }
       /* 「换一批」：换一副随机顺序，卡片整体重排 */
       var re = ev.target.closest('[data-act="reshuffle"]');
@@ -1929,8 +2384,7 @@
       if (!p) return;
       var tag = ev.target.closest('[data-tag]');
       if (tag) {
-        setSearch(tag.dataset.tag, true);
-        scrollToContent();
+        toggleTag(tag.dataset.tag);
         return;
       }
       var btn = ev.target.closest('[data-act]');
@@ -1989,7 +2443,7 @@
       state.opts.customBlock = '';
       saveOptions();
       syncCustomInputs();
-      toast(t('已恢复默认复制方式'));
+      toast(tb('已恢复默认复制方式'));
     });
 
     /* 导出面板与复制设置面板互斥，避免两个面板同时占据注意力 */
@@ -2035,7 +2489,10 @@
     });
 
     $('#btn-language').addEventListener('click', function () {
-      applyLanguage(state.lang === 'en' ? 'zh' : 'en', true);
+      /* 语言钮是个真链接：点下去就是一次整页跳转（每个地址只带自己那种语言的数据，
+         页面不必同时揣着两种语言的正文）。跳转前把滚动位置存一下，
+         新页面画完再放回去，免得读到一半换语言要重新滚。 */
+      saveScrollForLangSwitch();
     });
     $('#btn-theme').addEventListener('click', function () {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
@@ -2136,7 +2593,7 @@
     if (id === 'main') return;
     /* 分享链接里的 id 找不到（条目被删、链接过期、抄错了）要说一声，
        否则页面停在首页，用户以为链接没生效。 */
-    if (!revealPrompt(id)) toast(t('没有找到这条提示词，链接可能已失效'));
+    if (!revealPrompt(id)) toast(tb('没有找到这条提示词，链接可能已失效'));
   }
 
   /* ---------- 初始化 ---------- */
@@ -2164,10 +2621,12 @@
 
     /* 引导区的数字由 renderNav 按库里的真实条数写，这里不再重复设置 */
 
-    applyLanguage(state.lang, false);
+    applyLanguage(state.lang);
     syncSidebarAccessibility();
     bind();
     openHash();
+    /* 换语言整页跳转过来时，把跳转前的滚动位置放回去 */
+    restoreScrollAfterLangSwitch();
   }
 
   init();

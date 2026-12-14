@@ -1,0 +1,56 @@
+{
+  "category": {
+    "name": "Acceptance Criteria and Independent Review",
+    "desc": "Setting the acceptance criteria before the work starts: the list of criteria, the three tiers, the pass criteria and the good criteria, the review by consequence, the two independent opinions, the right to call it off, and who wins when the evidence conflicts. See Independent Acceptance and Root Causes for the acceptance and the root-cause analysis after the work."
+  },
+  "prompts": {
+    "p-6402aa9145d1c3c9": {
+      "title": "Set the Acceptance Criteria Before Letting Go",
+      "tags": ["Acceptance Criteria", "Goal", "Boundary"],
+      "short": "Set the goal, boundary, delivery format and acceptance criteria first, and do not relax them once you see the result.",
+      "content": "Make the work verifiable in one pass by writing the acceptance criteria down first. Before starting, state the goal, the boundary, the delivery format and the acceptance criteria, and leave only the implementation path open. Do not relax the acceptance criteria once you see the result, and do not swap the checking method halfway. Deliver the acceptance criteria fixed before the work started, marking the items that still need a person's decision."
+    },
+    "p-6929d3eeaf11dc9f": {
+      "title": "Set the Acceptance Criteria in Three Tiers",
+      "tags": ["Acceptance Criteria", "Acceptance", "Testing"],
+      "short": "Set the three tiers of acceptance criteria before starting and do not soften them because the result disappoints.",
+      "content": "Match the strength of the acceptance criteria to the way it gets checked, and before starting fix the three tiers: write what can be an assertion into a test, and for what cannot, gather a set of golden samples a person has certified as correct and regression-test against them. For what can only be judged by eye, set a sampling ratio and a list of items. Do not relax the acceptance criteria because the result is disappointing. Deliver the tier table and the comparison result."
+    },
+    "p-16f0ab68d3f1e749": {
+      "title": "Set a Bar for Correct and Another for Good",
+      "tags": ["Acceptance Criteria", "Standards", "Quality"],
+      "short": "Set a bar for correct and another for good, with samples people can point to.",
+      "content": "Separate finishing from doing it well: set the acceptance criteria that guard correctness and the lower bound first, then set a separate bar for good, saying what being simpler, easier to follow, or holding up on another set of data means. Do not relax the acceptance criteria because the result is disappointing. Where no sample can be written, use a version everyone agrees is good as the reference. Deliver the two sets of standards and the examples."
+    },
+    "p-dd59b56c0d033a06": {
+      "title": "Arrange the Review by Consequence",
+      "tags": ["Review", "Consequences", "Tiers"],
+      "short": "Check drafts with scripts, sample internal deliveries, and check signed work item by item.",
+      "content": "Put the reviewing effort where the consequences are instead of spreading it evenly. Let scripted acceptance criteria cover the drafts and intermediate artifacts, sample internal deliveries at the ratio agreed beforehand, and check every item of anything signed externally or feeding a decision. Do not change the sampling ratio because of the result. Deliver the tiered review table, the sampling ratio for each tier, and the results of each tier."
+    },
+    "p-2d00b7c35d524dc7": {
+      "title": "Get Two Independent Answers on the Key Calls",
+      "tags": ["Judgment", "Independence", "Cross-Check"],
+      "short": "Ask again in a session that shares no context, then compare the two answers side by side.",
+      "content": "Keep the key trade-offs from resting on a single source. For an important judgment, open a new session that shares no context or ask a different model family the same question, then lay the two answers out side by side. Agreement counts as one more piece of evidence, not as mutual confirmation. Deliver the two answers, the points where they differ, and the reasoning behind each."
+    },
+    "p-a43e260174a42985": {
+      "title": "Give the Acceptor the Material and the Authority to Stop",
+      "tags": ["Acceptance", "Qualifications", "Independence"],
+      "short": "Set the acceptor's qualifications before starting and narrow the scope where something is missing.",
+      "content": "Make the human acceptance actually count. Before starting, set what the acceptor has to be: they know the field, can reach the source material, have the time to go through each item, and can still call a halt, and narrow that part of the delegation for now wherever something is missing. If only a summary is given and not the source material, the numbers cannot be recomputed, so the acceptance criteria are not relaxed either. Deliver the check on the acceptor's qualifications and the narrowed scope."
+    },
+    "p-0e7f82a771c4c393": {
+      "title": "Stop and Confirm When Two Sources Disagree",
+      "tags": ["Acceptance Criteria", "Rationale", "Conflict"],
+      "short": "Code for implementations, schema for interfaces, and ask which one still holds when they clash.",
+      "content": "Give every kind of fact one current authority. Set what each kind of fact is judged against: implementations against the code in the repository, interfaces against the current schema, numbers against the raw data, and rules against the formal documentation. When two sources disagree, stop and confirm which one still holds rather than picking by age or by how strongly it is worded. Deliver the table of authorities and the items still to be confirmed."
+    },
+    "p-2109154d08ab5215": {
+      "title": "Locate the Boundary with Two Comparisons",
+      "tags": ["Boundary", "Comparison", "Prompt"],
+      "short": "Change one thing at a time, then compare the two runs to see where the boundary belongs.",
+      "content": "Put the boundary where it earns its place instead of adding it by feel. Change one thing at a time: first open the implementation path and look at the output, then tighten a single boundary and see whether the output gets better or worse. The difference between the two tells you where that boundary belongs. Deliver the difference in output between the two runs and where the boundary should sit."
+    }
+  }
+}

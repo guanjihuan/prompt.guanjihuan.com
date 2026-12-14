@@ -1,0 +1,74 @@
+{
+  "category": {
+    "name": "Interface Details and Readability",
+    "desc": "The visible details of the interface: the copy and the tone, the naming, the redundant text, the readability, the long content, the local display defects, the accessibility, the icons, and the simplification"
+  },
+  "prompts": {
+    "p-8d74a5d0a0454c93": {
+      "title": "Standardize UI Copy and Message Tone",
+      "tags": ["Copy", "Tone", "Consistency"],
+      "short": "Make all the interface copy sound the same.",
+      "content": "Make the interface copy and the messages share one voice, and say what to do next whenever the user has to act. Collect the buttons, headings, empty states and error messages page by page, rewrite them with the same wording and tone, and drop the sentences that describe a problem without offering a way out. Deliver the rewrite list and a single set of shared terms, marking the wording that still needs product sign-off."
+    },
+    "p-e414a2221f50a363": {
+      "title": "Check Whether the Messages Point the Way",
+      "tags": ["Copy", "Messages", "UI"],
+      "short": "Go through every message and rewrite the vague ones into something you can act on.",
+      "content": "Make every message the user sees point the way. Read the messages, error notices and empty states, check whether they say what happened and what to do next, and rewrite the vague ones into something the reader can act on. Deliver the before-and-after text comparison and the places you covered."
+    },
+    "p-545e4ac985bd0ae6": {
+      "title": "Name the Same Object the Same Way Everywhere",
+      "tags": ["UI", "Naming", "Consistency"],
+      "short": "Call the same thing by the same name everywhere it appears.",
+      "content": "Make people recognize the same thing wherever they meet it. Collect the object names used across the interface, in list items, detail panels, sidebar titles and hints, and unify them against one name table, keeping the language versions lined up with each other. Deliver the name table and the list of places you changed, marking the old names kept for now."
+    },
+    "p-ad49fde269a5370d": {
+      "title": "Remove Redundant Interface Text",
+      "tags": ["Copy", "Concision", "UI"],
+      "short": "Cut the extra explanations, made-up codes and labels, and repeated hints from the interface.",
+      "content": "Make the text on screen short and accurate. Go through and remove the explanations users already get, the implementation details, the repeated hints and the invented codes and labels, keeping the version that one sentence can carry, and leave every functional entry point alone. Deliver the deletion list and a before-and-after comparison, with a whitespace check after walking the main pages."
+    },
+    "p-190231abc58b3c8e": {
+      "title": "Improve Interface Readability",
+      "tags": ["UI", "Readability", "Density"],
+      "short": "Even out the font sizes, weights and contrast so everything reads clearly.",
+      "content": "Make the text and controls on screen clear at a glance. Check font size, weight and text darkness area by area, mute the secondary information but keep it readable, and keep the sizes consistent. Deliver the adjustment comparison and the parameter table, with checks on the main pages at different zoom levels."
+    },
+    "p-2126b575719d316c": {
+      "title": "Fine-Tune Interface Details",
+      "tags": ["UI", "Details", "Fine-Tuning"],
+      "short": "Adjust only spacing and alignment, and leave sizes, layout and features alone.",
+      "content": "Line the details up without touching the layout or the features. Go through the spacing, the whitespace and the alignment, keep the overall style consistent, and take before-and-after screenshots. Deliver the list of adjustments and the comparison images, with a display check on the main pages afterwards."
+    },
+    "p-675821adecda256c": {
+      "title": "Handle Long Content Overflow",
+      "tags": ["Overflow", "Ellipsis", "Long Content"],
+      "short": "Wrap long content when it can, and shorten it at both ends when it cannot.",
+      "content": "Give long file names, long paths and long text one set of rules. Wrap whatever can be wrapped, and when a single line will not fit, cut it off but keep the head and the tail, letting hover or a click show the whole thing. Use the same rule everywhere in the product. Deliver the overflow rules and the list of changes, with checks on the longest content and on narrow screens."
+    },
+    "p092": {
+      "title": "Fix Local Display Issues",
+      "tags": ["UI", "Fixes", "Display"],
+      "short": "Fix the panels, dialogs and tables that overflow or cover things.",
+      "content": "Make panels, dialogs and tables neither overflow nor cover anything at any size. Reproduce the problem and record the size that triggers it, the content length and the styles involved, find the layout or rendering cause and fix it, and keep dialogs layered above the page content. Deliver where you fixed it and before-and-after images, with retests at different sizes and with long content."
+    },
+    "p093": {
+      "title": "Check and Fix Accessibility Issues",
+      "tags": ["UI", "Accessibility", "Usability"],
+      "short": "Check the accessibility rules and fix what breaks keyboard and screen reader use.",
+      "content": "Make sure the accessibility problems are fixed one by one, so keyboard and screen reader users can finish every task. Check keyboard reachability, visible focus, semantic labels and form names against the rules, then look at alternative text, contrast and the size of the click targets. Deliver the issue list, the rule behind each one and the fixes, with a record of retesting by keyboard and screen reader."
+    },
+    "p-d326efc58c856875": {
+      "title": "Simplify a Complex Interface",
+      "tags": ["Simplification", "Usability", "Information Density"],
+      "short": "Simplify a crowded interface: put the common actions up front and gather the like with the like.",
+      "content": "Bring an interface that drowned in the features back to something anyone can pick up at a glance. Group the features by how often they get used, put the common ones where they can be reached, drop the duplicate entries and the wordy explanations, and gather the similar actions under the one entry. Deliver the list of what stays and what goes and the simplified interface, with the item-by-item check of the new users finishing the core tasks."
+    },
+    "p-aedd244d38331da6": {
+      "title": "Configure Application and Site Icons",
+      "tags": ["Icons", "Favicon", "Branding"],
+      "short": "Make the app icon, the favicon, and the share card from one icon file.",
+      "content": "Give the app or the website the same icon everywhere they appear. Generate the desktop app icon, the browser tab favicon, and the share card image from one icon source file, and fill in the sizes and the specs from the platform checklist. Deliver the icon asset folder and the reference changes, with the display checked after installation and in the browser."
+    }
+  }
+}

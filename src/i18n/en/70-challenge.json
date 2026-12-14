@@ -1,0 +1,68 @@
+{
+  "category": {
+    "name": "Challenges and Breakthroughs",
+    "desc": "Lift the goal to a place out of reach, then take it back step by step: stretch the target, find the lever that moves everything, benchmark against the best in the field, redo the design under tighter constraints, redo it from scratch, shore up the weakest link, probe the ceiling, and write back from ten years out; for finding and fixing problems, see Project Audit and Fixes"
+  },
+  "prompts": {
+    "p-bca838d04b9a012b": {
+      "title": "Set a Target That Is Out of Reach",
+      "tags": ["Goal", "Stretch", "Gap"],
+      "short": "Set a target that is out of reach today, then break it into steps that close in on it.",
+      "content": "Set a target that is out of reach today, turn the gap into numbers that can be measured, and work out which parts have to change. Write the target down first, say how you will tell whether the target has been reached, and do not loosen that number once the results come in. Deliver the target, the gap expressed in measurable numbers, and the path that closes in on it."
+    },
+    "p-ad5e3304d4d26949": {
+      "title": "Find the One Change That Moves Everything",
+      "tags": ["Leverage", "Focus", "Breakthrough"],
+      "short": "Find the one change that moves everything and put all the effort there.",
+      "content": "Find the one change that moves everything and put all the effort there. List every part that can be touched, rank them by how much they affect the rest and what they cost to change, do only the one at the top and leave the others alone for now. Deliver the list of parts, the reasons for the ranking, and what that one change produced."
+    },
+    "p-eaacdf82ae82690f": {
+      "title": "Measure Yourself Against the Best in the Field",
+      "tags": ["Benchmarking", "Best in Class", "Gap"],
+      "short": "Measure yourself against the best practices in this field and see where you fall short.",
+      "content": "Measure yourself against the best practices in this field and see where you fall short. Find leading projects or products that are publicly documented, record how they do it using the same definitions, and list the gaps you have to close. Deliver the comparison table, the list of gaps, and the one worth closing first."
+    },
+    "p-492ebc1265b1cf3d": {
+      "title": "Redo the Design Under Tighter Constraints",
+      "tags": ["Constraints", "Design", "Limit"],
+      "short": "Squeeze time, memory or people to the limit and see what the design still holds.",
+      "content": "Squeeze time, memory or people to the limit and see what the design still holds. Write down the constraints as they stand, then tighten them one step at a time and redo the design. Whatever no longer works under the tighter limits is the part that was not pulling its weight. Deliver the constraints before and after, and the parts that were cut."
+    },
+    "p-969ca235fd9b86c3": {
+      "title": "Suppose You Redid It From Scratch",
+      "tags": ["Hypothetical", "Start Over", "Comparison"],
+      "short": "Imagine rewriting it from scratch and compare that version with the one you have.",
+      "content": "Imagine redoing this project from scratch and compare that version with the one you have. Design a fresh version against the same requirements, note where it is stronger and where it is still behind, and carry over the stronger parts. Deliver the redo plan, the point-by-point comparison, and the parts to replace."
+    },
+    "p-e70c60b48a8463a8": {
+      "title": "Bring the Weakest Part Up to the Strength of the Rest",
+      "tags": ["Weakest Link", "Completion", "Trade-offs"],
+      "short": "Find the weakest part of the whole and bring it up to the strength of the rest.",
+      "content": "Find the weakest part of the whole and bring it up to the strength of the rest. List what each part is at today, point at the one that holds the rest back, and put the extra effort only there while the others wait. Deliver the comparison of the parts, the location of the weakest link, and what closing it changed."
+    },
+    "p-8a14fc64fc3c62ec": {
+      "title": "Find the Part Nobody Can Copy",
+      "tags": ["Distinctive", "Accumulated", "Difference"],
+      "short": "Find the part nobody else can copy, go deep on it, and keep it off the generic features.",
+      "content": "Find the part nobody else can copy, go deep on it, and keep it off the generic features. List what this project has that only comes from years of work, from its own data, or from its relationships, judge each one for whether it can be copied, and join up the ones that cannot. Deliver the judgment on copyability, the parts worth going deep on, and the reasons."
+    },
+    "p-c9fff91029a8cddd": {
+      "title": "Work Backwards from the Hardest Part",
+      "tags": ["Hard Part", "Backwards", "Breakthrough"],
+      "short": "Attack the hardest part first and let it force out the pieces the plan is missing.",
+      "content": "Attack the hardest part first and let it force out the pieces the plan is missing. Find the item in the list that is hardest and least certain, get that one working on its own, then go back and see what it asks of the other parts. Deliver how the hardest item was done, the changes it forced out, and what it means for the whole."
+    },
+    "p-f7135e5d2c1ee0e1": {
+      "title": "Probe How Far This Can Go",
+      "tags": ["Ceiling", "Trial", "Limit"],
+      "short": "Run one trial pushed to the limit and find out how far this can actually go.",
+      "content": "Run one trial pushed to the limit and find out how far this can actually go. Push the scale or the conditions to the edge and run it, record which part breaks first and which part comes under the most strain, and use the result to work out what to strengthen first. Deliver the record of the trial, the conclusion about the ceiling, and the order in which to strengthen things."
+    },
+    "p-fad78a24cd73cd06": {
+      "title": "Write Down Ten Years From Now and Work Backwards",
+      "tags": ["Long View", "Backwards", "Long Term"],
+      "short": "Write down what it should look like ten years from now, then work back to today's next step.",
+      "content": "Write down what it should look like ten years from now, then work back to today's next step. Describe the target state concretely, say how you will know it was reached, and work backward from that mark into the steps in between. Deliver the ten-year picture, the sign of completion, and the steps that lead to it."
+    }
+  }
+}

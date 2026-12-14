@@ -1,78 +1,88 @@
 {
   "category": {
-    "name": "Reporting and Presentation Materials",
-    "desc": "Write weekly reports that lead with the conclusion, turn project progress into a report, build reporting slides, prepare promotion and review materials, anticipate questions, extract the key points, write requests and applications, escalate risks, and prepare the data behind a report"
+    "name": "Reporting and Work Review",
+    "desc": "Reporting upwards: the weekly and the monthly report with the conclusion first, the progress report, the work-review material, the answers to the likely questions, the requests and the risks, the recommendation, the actions, and the retrospective"
   },
   "prompts": {
-    "p-b18293a4b5c6d7e": {
+    "p-db838e336dc3c7c5": {
       "title": "Write a Weekly Report That Leads with the Conclusion",
       "tags": [
         "Weekly Report",
         "Conclusion",
         "Reporting"
       ],
-      "short": "Write a weekly report: the conclusion and the decisions needed first, then progress, risks, and next week's plan.",
-      "content": "Write a weekly report that a manager can read in three minutes, with the point standing out instead of a running account. Give this week's conclusion and the items that need the reader to decide or to support, then the key progress, the plan for next week, and the risks, attaching checkable figures or facts to each. Deliver the report text and the source of each figure."
+      "short": "Write a weekly report: the conclusion and the decisions needed first, then progress, risks, and next week, with the sources.",
+      "content": "Write a weekly report a manager can read in three minutes, with the point standing out instead of a running account. Give this week's conclusion and the things that need the reader to decide or to back you up, then the key progress, the plan for next week, and the risks, and attach a checkable figure or fact to each. Deliver the report and where each figure came from."
     },
-    "p-c293a4b5c6d7e8f": {
-      "title": "Turn Project Progress into a Report",
+    "p-3b09aea4b4d39097": {
+      "title": "Write a Monthly Operating Report",
+      "tags": [
+        "Monthly Report",
+        "Reporting",
+        "Summary"
+      ],
+      "short": "Turn the month of work into a monthly report that can go out as it is.",
+      "content": "Turn the work of this month into a monthly report that can be sent as it is. Build it around the progress, the next steps, the risks, and the support you need, put a number or a checkable result against each accomplishment, and match the tone to whoever reads it. Deliver the monthly report and mark the statements that still need confirming."
+    },
+    "p-b539c9059a4d5c43": {
+      "title": "Turn Project Progress into a Cross-Department Report",
       "tags": [
         "Progress",
         "Reporting",
         "Gap"
       ],
-      "short": "Organize project progress into a report: where it stands, the gap, the reasons, and what needs deciding.",
-      "content": "Turn the progress made on a project over a period into material that can be presented to a group. Say first where the work now stands and how far it is from the goal, then the reasons for the gap and the measures already taken, and finally the items that need a decision or coordination. Deliver the outline of the report, the key figures, and the notes for the talk."
+      "short": "Turn project progress into a cross-department report: where it stands, the gap, the reasons, and what needs deciding.",
+      "content": "Turn the progress made on a project over a stretch of time into material you can present to other departments or outside parties. Say where the work stands now and how far it is from the goal, then the reasons for the gap and the measures already taken, and end with the things that need a decision or some coordination. Deliver the outline, the key figures, and the notes for the talk."
     },
-    "p-d3a4b5c6d7e8f90": {
-      "title": "Build Reporting Slides",
+    "p155": {
+      "title": "Write a Progress Report for the Team",
       "tags": [
-        "PPT",
-        "Slides",
-        "Reporting"
+        "Reporting",
+        "Progress",
+        "Summary"
       ],
-      "short": "Build reporting slides with the conclusion on the cover, one argument per slide, and the details in the notes.",
-      "content": "Build a set of reporting slides that can be presented directly, so the audience understands them without reading from a script. Put the conclusion and the key figures on the cover, give each slide a single argument with one picture that explains it, and move the details and the counting rules into the notes. Deliver the slide file, the notes for the talk, and the source of each figure."
+      "short": "Report the progress inside the team: done, under way, and not started, plus the risks and what needs a decision.",
+      "content": "Report where the work stands inside the team, sorting it into done, under way, and not started from the actual files, the execution logs, and the verification records. Attach a result that can be checked to each finished item, write the impact and the response for each risk, and list the blockers on their own with the cause and how far they reach. Deliver the progress report, and list the decisions separately with the options and the date by which each must be confirmed."
     },
-    "p-e4b5c6d7e8f9001": {
-      "title": "Prepare Promotion and Review Materials",
+    "p-824e4b5610a8b376": {
+      "title": "Prepare Work-Reporting Materials",
       "tags": [
-        "Promotion",
+        "Work Review",
         "Materials",
         "Evidence"
       ],
-      "short": "Prepare review materials that state the results, the contributions, the method, and the gaps, backed by evidence.",
-      "content": "Prepare review materials that stand up to follow-up questions, presenting both the results and the gaps. Match each job responsibility to concrete outputs and checkable figures, distinguish the parts you led from the parts done in collaboration, and describe the working method, the remaining weaknesses, and how they will be improved. Deliver the review materials, the evidence list, and the questions to expect."
+      "short": "Prepare work reporting materials that show the results, the contribution, the method, and the shortcomings, with the evidence behind them.",
+      "content": "Prepare work reporting materials that stand up to follow-up questions, showing the results and the shortcomings. Match each job responsibility to real outputs and figures that can be checked, say which parts you led and which were done with others, and describe how you worked, what is still weak, and how you plan to fix it. Deliver the work reporting materials, the list of evidence, and the questions to expect."
     },
-    "p-f5c6d7e8f900112": {
-      "title": "Prepare the Wording for Questions and Answers",
+    "p-b31b7d1e81ff18f2": {
+      "title": "Prepare the Answers to the Likely Questions",
       "tags": [
         "Questions",
-        "Wording",
+        "Definitions",
         "Preparation"
       ],
-      "short": "Prepare the answers for a presentation: give an answer for the likely questions and state the boundary for the ones you cannot.",
-      "content": "Prepare the questions that may be asked during a presentation and the wording of the answers, so that nothing stalls on the spot. Sort the likely questions into data, progress, resources, and risks, give each a one-sentence answer with the basis that supports it, and for the ones that cannot be answered, state the current boundary and when the gap will be filled. Deliver the question-and-answer list and the source of each basis."
+      "short": "Prepare the answers: a short answer for each likely question, and the boundary for the ones you cannot answer.",
+      "content": "Get the questions and the answers ready for a reporting session, so nothing stalls on the day. Sort the likely questions into data, progress, resources, and risks, give each a one-sentence answer with the fact behind it, and for the ones you cannot answer say what the current boundary is and when the gap will be filled. Deliver the question-and-answer list and where each fact came from."
     },
-    "p-06d7e8f90011223": {
+    "p-fe32acd8c3c2aaba": {
       "title": "Extract the Key Points for a Report",
       "tags": [
         "Key Points",
-        "Extraction",
+        "Distillation",
         "Materials"
       ],
-      "short": "Pick the points a report really needs from long material and drop what does not support the conclusion.",
-      "content": "Pick out of a pile of material the points a report genuinely needs, and drop the parts that do not support the conclusion. Group them as conclusions, evidence, and risks, note which material each point comes from, and remove the details that have no bearing on the conclusion. Deliver the list of key points and the mapping to the source material."
+      "short": "Pick the report's points out of the long material, mark where each comes from, and skip the full summary.",
+      "content": "Pick out of a pile of material the points a report genuinely needs, and drop the parts that do not carry the conclusion. Group them as conclusions, evidence, and risks, note which piece of material each point comes from, and cut the details that have no bearing on the conclusion. Deliver the list of points and the mapping to the source material."
     },
-    "p-17e8f9001122334": {
+    "p-17b863162e95c7c4": {
       "title": "Write a Request or an Application",
       "tags": [
         "Request",
         "Application",
         "Resources"
       ],
-      "short": "Write a request or application stating the background, the necessity, the specific ask, and the resources needed.",
-      "content": "Write a request or application that makes the thing to be approved clear enough for the reader to decide at once. Give the background and the necessity first, then the specific request, the resources required, and the time window, and attach the supporting basis and the consequence of not approving. Deliver the request text, the supporting material, and the note on the consequence of refusal."
+      "short": "Write a request or application: the background, why it is needed, the ask, and the resources, in one go.",
+      "content": "Write a request or an application that makes the thing to be approved clear enough to be judged at once. Give the background and the reason it is needed first, then what exactly you are asking for, the resources it takes, and the time window, and attach the supporting facts and what happens if it is turned down. Deliver the request, the supporting material, and the note on the consequence of refusal."
     },
     "p-28f9001122334456": {
       "title": "Escalate Risks and Bad News",
@@ -81,58 +91,58 @@
         "Escalation",
         "Measures"
       ],
-      "short": "Escalate a risk or bad news with the facts, the impact, and the measures that can still be taken.",
-      "content": "Escalate a risk or bad news so that the person receiving it gets information they can judge, rather than a bare statement that something went wrong. Write down what happened, the scope of the impact, and the expected loss, give the measures already taken and the options that remain, and say what the reader needs to decide. Deliver the risk note, the quantified impact, and the proposed measures."
+      "short": "Report a risk or bad news with the facts, the impact, and the measures to take, all in one.",
+      "content": "Report a risk or bad news so the person receiving it gets something they can judge, rather than a bare statement that it went wrong. Write down what happened, how far it reaches, and what it is likely to cost, give the steps already taken and the options that are left, and say what the reader has to decide. Deliver the risk note, the impact in numbers, and the moves you suggest."
     },
-    "p-fd7a0b5c24e8567": {
+    "p-f43e6f4246e832d6": {
       "title": "Prepare the Data Behind a Report",
       "tags": [
         "Data",
         "Definitions",
         "Sources"
       ],
-      "short": "Verify the data a report relies on, and mark its definitions, time range, and sources.",
-      "content": "Verify the data that a report relies on, so that every figure can be questioned. Confirm the definition of each measure and the time range it covers, check each value against its source, and check that it agrees with the other material. Deliver the data table, the note on the definitions, and the result of the checks."
+      "short": "Check the data for the report, mark its definitions, time range and sources, without drilling down to the cell formulas.",
+      "content": "Check the data a report leans on, so that every figure can be questioned. Settle what each measure means and the time range it covers, check each value against its source, and see whether it agrees with the other material. Deliver the data table, the note on the definitions, and the result of the checks."
     },
-    "p-0e8b1c6d35f9678": {
+    "p-75c149557ac848e9": {
       "title": "Rewrite a Report for Each Audience",
       "tags": [
         "Rewriting",
         "Audience",
         "Reporting"
       ],
-      "short": "Rewrite one piece of reporting material for each audience: conclusions for the boss, details for the team.",
-      "content": "Rewrite one piece of reporting material for each audience, so that everyone hears the part they care about. Adjust the opening and the level of detail separately for senior management, colleagues, and outside parties, keep the same facts and figures, and mark every change once the rewrite is done. Deliver the three versions and the note on the changes."
+      "short": "Rewrite one report per audience: conclusions for your manager, details for colleagues, and for outside parties what they care about.",
+      "content": "Rewrite one piece of reporting material for each audience, so everyone hears the part they care about. Adjust the opening and how much detail you give for your manager, for your colleagues, and for outside parties, keep the same facts and figures, and mark every change once you are done. Deliver the three versions and the note on the changes."
     },
     "p-7f5b8d9e0a1c2346": {
       "title": "Give a Recommendation with the Alternatives",
       "tags": [
-        "Decision",
-        "Recommendation",
+        "Decision-making",
+        "Recommendations",
         "Options"
       ],
-      "short": "Give a recommendation that lays out the options, their costs, and the reason for the one you pick.",
-      "content": "Write a recommendation for a matter that has to be decided, so that the reader can settle it from what you write. For each option state the approach, the cost, the risk, and the people and the time it needs, give the recommended option with the reason, and say under which conditions the other option would be the better one. Deliver the recommendation, a table comparing the options, and the reason for the recommendation."
+      "short": "Give a recommendation: the options, what each costs, and why you pick the one you pick.",
+      "content": "Write a recommendation for something that has to be decided, so the reader can settle it from what you write. For each option say the approach, the cost, the risk, and the people and the time it needs, give your recommendation and the reason, and say when the other one would be the better choice. Deliver the recommendation, the table comparing the options, and the reason."
     },
     "p-8a6c9e0f1b2d3457": {
       "title": "Turn the Conclusions of a Report into Actions",
       "tags": [
-        "Follow-up",
+        "Implementation",
         "Action Items",
-        "Tracking"
+        "Follow-up"
       ],
-      "short": "Turn the decisions of a meeting into action items and follow them through to the end.",
-      "content": "Turn the conclusions reached in a report into actions that can actually be finished, so the discussion does not stop there. Break each conclusion into an owner, a deliverable, and a deadline, write down the acceptance criteria and how progress will be reported, and require that anything late is flagged in advance. Deliver the list of actions, the follow-up rhythm, and the note on the items that are not finished."
+      "short": "Turn the conclusions of a report into action items and follow them to the end.",
+      "content": "Turn the conclusions reached in a report into actions that can actually be finished, so the decisions do not stop at the meeting. Break each conclusion into an owner, a deliverable, and a deadline, write down the acceptance criteria for each action and how progress will be reported, and say in advance when something will miss the deadline. Deliver the list of actions, the follow-up rhythm, and the note on what is still open."
     },
     "p-a081b3456789c01d": {
-      "title": "Write the Conclusions and the Improvements of a Review",
+      "title": "Write the Conclusions and Improvements of a Retrospective",
       "tags": [
-        "Review",
-        "Conclusions",
-        "Improvements"
+        "Retrospective",
+        "Conclusion",
+        "Improvement"
       ],
-      "short": "Write the conclusions and the improvements of a review, turning impressions into actions to follow next time.",
-      "content": "Write the review of a piece of work as conclusions and the actions to change, instead of stopping at impressions. Separate what was done well, what was done badly, and what came from outside, and give each one a concrete next step, an owner, and a time to check it. Deliver the conclusions, the list of improvements, and the checking arrangement."
+      "short": "Write the conclusions and the improvements of a retrospective, turning impressions into actions to follow next time.",
+      "content": "Write the retrospective of a piece of work as conclusions and the changes to make, instead of stopping at impressions. Set out what was done well, what was done badly, and what came from outside, and give each one a concrete next step, an owner, and a time to check it. Deliver the conclusions, the list of improvements, and the checking arrangement."
     }
   }
 }

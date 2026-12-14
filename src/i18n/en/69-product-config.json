@@ -1,0 +1,62 @@
+{
+  "category": {
+    "name": "Product Configuration and Data Integration",
+    "desc": "The configurable parts of the product and the data going in and out: the defaults and the settings page, restoring the defaults, the about section, the uploads and the preview, parsing the tables and the content, the imports, the automatic backup, and the file sync"
+  },
+  "prompts": {
+    "p-6f216a7287f9bd94": {
+      "title": "Set Defaults for a New Feature",
+      "tags": ["Defaults", "Behavior", "New Feature"],
+      "short": "Set the defaults for a new feature, and remember the choice once the user changes it.",
+      "content": "Make a new feature behave the way most people expect the first time they open it. Settle the default of every toggle and option, set each one to how it is most commonly used, and remember the choice after the user changes it. Deliver the list of the defaults and the persistence notes, with the checks for the first run and for the choice sticking after a change."
+    },
+    "p-a05dcffc7b23996c": {
+      "title": "Design a Product Settings Page",
+      "tags": ["Settings", "Configuration", "Product"],
+      "short": "Design the settings page: the defaults, when a change takes effect, and how to go back.",
+      "content": "Make the settings changes predictable: what changed, when it takes effect, and how to undo it should all be written down. Group the settings by the task and by the frequency, and label each one with its purpose and the scope it affects. Spell out the consequence of a dangerous action and ask for a second confirmation. Deliver the settings page and the notes, with the item-by-item check of the defaults, when a change takes effect, and the restore."
+    },
+    "p-3e7b9d40c5821fa6": {
+      "title": "Implement Restoration of Default Settings",
+      "tags": ["Restore Defaults", "Reset", "Settings"],
+      "short": "Add a one-click restore of the defaults, listing what gets reset and asking first.",
+      "content": "Let the users get back to the factory settings with one click even after they have messed everything up. Give them a restore entry point that can reset one item or everything, and list the items that are about to be cleared and wait for a confirmation before doing it. Deliver the restore logic and where the entry point sits, with the checks for restoring after a change, for a partial restore, and for the default values."
+    },
+    "p121": {
+      "title": "Add an About Page or Section",
+      "tags": ["About", "Settings", "Product"],
+      "short": "Add an About area with the version, the developer, the license, and the contact details.",
+      "content": "Let the users find the product information and the contact details inside the settings. Build an About page or a settings area that reads its content from one central configuration, put the developer, the version number, the license, and the contact details in it, and hang the entry off the navigation that is already there. Deliver the page and the screenshots, and check whether the corresponding item is hidden when that field is empty."
+    },
+    "p-6a26d37a9017f06f": {
+      "title": "Implement Image Upload and Preview Processing",
+      "tags": ["Upload", "Images", "Preview"],
+      "short": "Add the image upload and the preview: check the type and the size, compress, and show the progress.",
+      "content": "Make the image uploads quick and visible, and make sure a failed upload does not throw away the selection. Check the file type and the size, compress the images for the use they are meant for and generate thumbnails, and make the frontend support dragging, pasting, and a progress placeholder. Keep the selected files when the upload fails. Deliver the upload API and the preview component, with the test results for a large image and for an invalid file."
+    },
+    "p-6369f443879734c5": {
+      "title": "Implement Tabular Data Parsing",
+      "tags": ["Tables", "Parsing", "Data Import"],
+      "short": "Parse a pasted table into columns: detect the header, the delimiter, and the column types.",
+      "content": "Turn a pasted table straight into the tidy columns. Detect on your own whether there is a header, what the delimiter is, and what type each column holds, and let a wrong guess be corrected by hand. Pull the malformed rows out on their own and say how they should be handled. Deliver the parsing implementation and the detection rules, with the checks for a single row, for multiple delimiters, and for the empty values."
+    },
+    "p-6e14a95da938999e": {
+      "title": "Implement Content Import and Parsing",
+      "tags": ["Import", "Parsing", "Feature"],
+      "short": "Add the content import: paste it or pick a file, look at the preview, then save it.",
+      "content": "Bring the outside content into the app in bulk, and keep the bad data out. Take a pasted text or a picked file, show a preview and the way the conflicts are handled before anything is saved, and drop the duplicates by the rules you already have. If one item fails, roll the whole import back and say why. Deliver the import flow and the conflict rules, with the test results for a large file and for a broken format."
+    },
+    "p-d3474a9ee707f0f7": {
+      "title": "Implement Automatic Application Data Backups",
+      "tags": ["Backup", "Data", "Reliability"],
+      "short": "Add the automatic backups: off by default, one backup on the first use of each day.",
+      "content": "Make sure the data can be brought back after the app breaks or someone deletes it. Keep the backup switch off by default. Once it is on, take one backup on the first use of each day, put the date in the filename, keep the most recent 7 copies, and check that they really restore. Deliver the backup implementation and the setting, with the result of a restore drill."
+    },
+    "p-7e74e5e9a413da5b": {
+      "title": "Synchronize Local Files with the Interface",
+      "tags": ["Two-Way Sync", "Files", "Desktop App"],
+      "short": "Keep the local files and the interface in step, both ways, and let the user settle the conflicts.",
+      "content": "Make the interface follow when a file changes, and make the file follow when the interface changes. Write the interface edits back to the file, update the interface when a file is changed from outside, and fall back to one refresh when the app opens if the file watcher fails. When both sides change, list the differences and let the user pick. Deliver the synchronization implementation and the conflict rules, with the checks for the editing and for a conflict."
+    }
+  }
+}

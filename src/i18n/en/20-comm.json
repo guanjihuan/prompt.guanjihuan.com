@@ -1,74 +1,68 @@
 {
   "category": {
     "name": "Communication and Collaboration",
-    "desc": "Emails and notices, wording revisions and social media copy, weekly and monthly reports, meeting agendas and minutes, and interview guides"
+    "desc": "Working with people: the email and the notice, the social post, the division of the work, the refusal and the fallback, the agenda and the minutes, and the interviews. For weekly reports, see Reports and Reporting Material"
   },
   "prompts": {
     "p153": {
       "title": "Write an Email or Notice",
       "tags": ["Email", "Notice", "Communication"],
-      "short": "Write an email or notice that explains the background and conclusion; when action is needed, specify the tasks and deadlines.",
-      "content": "Write a ready-to-send email or notice so that recipients know what happened and what they need to do after reading it. Use a formal or friendly tone as appropriate for the occasion. State the background and conclusion at the beginning, and when action is needed, specify the tasks and deadlines. Deliver the subject line and body, and check that times, locations, and attachments match the available materials."
+      "short": "Write an email or a notice with the background and the conclusion, and the action and the deadline when needed.",
+      "content": "Make sure the reader knows what happened and what they have to do. Write an email or a notice that can go out as it is, keep the tone formal or friendly to match the occasion, put the background and the conclusion at the top, and spell out the action and the deadline when something is needed. Deliver the subject line and the body, and check that the time, the place, and the attachments match what the body says."
     },
-    "p154": {
-      "title": "Rewrite Wording for the Audience",
-      "tags": ["Wording", "Communication", "Audience"],
-      "short": "Rewrite this passage in the desired style, preserving its meaning and tailoring it to the target audience.",
-      "content": "Make the same passage achieve the desired effect with the target audience. Rewrite it in a professional, friendly, concise, or tactful style while preserving the facts, position, numbers, and limitations that cannot be dropped. Remove pointless pleasantries and correct inappropriate tones. Deliver the revised draft and an explanation of the main adjustments."
-    },
-    "p156": {
-      "title": "Rewrite with the Conclusion First",
-      "tags": ["Communication", "Conclusion", "Expression"],
-      "short": "Give the conclusion first, then the reasons and data, and finally the recommendations; do not write a chronological account.",
-      "content": "Give readers the main judgment in the first sentence so they do not have to read to the end to understand the point. Rewrite the material with the conclusion first: state the judgment and its scope at the beginning, support it with reasons and data while distinguishing facts from speculation, and end with recommendations. Deliver the revised draft and data sources, marking missing information as pending confirmation."
+    "p-74010ee339026188": {
+      "title": "Work Through a Batch of Incoming Email",
+      "tags": ["Email", "Triage", "Efficiency"],
+      "short": "Sort the inbox, draft a reply to each one that needs it, and flag the follow-ups.",
+      "content": "Work through the inbox by priority instead of one message at a time. Sort the mail into four groups: needs a reply, is for information only, can wait, and needs nothing, draft a reply for each one that needs it based on what the sender asked, and write the next step and the deadline for each follow-up. Deliver the sorted list, the reply drafts, and the follow-up list."
     },
     "p-15ff055b2b267520": {
       "title": "Rewrite as a Short Social Media Post",
-      "tags": ["Copywriting", "Social media", "Reach"],
-      "short": "Turn the content into a short social media post that communicates its value and gives a next step.",
-      "content": "Make the content state its value and the next step in a short social post. Extract one core message and the evidence that backs it, rewrite it for the platform's length and tone, and keep the premises and limits of the original text. Deliver the post copy and alternative openings, marking the parts that need an image or a link."
-    },
-    "p155": {
-      "title": "Write a Progress Report",
-      "tags": ["Reporting", "Progress", "Summary"],
-      "short": "Report progress: completed, in progress, and not started items, plus risks and points that need my decision.",
-      "content": "Report current progress, distinguishing completed, in-progress, and not-started items based on actual files, execution logs, and verification records. Attach verifiable results to completed items. State the impact and response for each risk, and list blockers separately with their causes and scope of impact. Deliver the progress report, listing decisions separately with options and the latest time by which confirmation is needed."
-    },
-    "p-3b09aea4b4d39097": {
-      "title": "Write a Weekly or Monthly Report",
-      "tags": ["Weekly report", "Reporting", "Summary"],
-      "short": "Organize this week's or month's work into a weekly or monthly report: progress, next steps, risks, and support needed.",
-      "content": "Organize this week's or month's work into a ready-to-send weekly or monthly report. Structure it around progress, next steps, risks, and support needed. Include numbers or verifiable results for accomplishments, and adapt the tone to the report's audience. Deliver the report body, marking statements that are pending confirmation."
+      "tags": ["Copy", "Social Media", "Reach"],
+      "short": "Turn the content into one short social post that says the value and gives the next step.",
+      "content": "Make the content say what it is worth and what to do next in a single short post. Pull out one main point and the evidence that backs it, rewrite it to fit the platform's length and tone, and keep the premises and the limits from the original. Deliver the post copy and a few alternative openings, and mark the parts that need an image or a link."
     },
     "p157": {
       "title": "Confirm Responsibilities Across Multiple Parties",
-      "tags": ["Collaboration", "Responsibilities", "Confirmation"],
-      "short": "Before collaborating, align on each party's responsibilities, deliverables, and handoff points to avoid duplicated work and overwriting one another.",
-      "content": "Give every task exactly one owner, with no omissions or overlap. Align on boundaries before the collaborative task begins. The responsibility table must specify each owner, scope of responsibility, and deliverables, with only one owner for any overlapping area. Deliver the responsibility table and handoff checklist, which serve as the basis for acceptance once confirmed by the relevant members."
+      "tags": ["Collaboration", "Roles", "Confirmation"],
+      "short": "Align who owns what, the deliverables, and the handoff points before the work starts.",
+      "content": "Give every task exactly one owner, so nothing is missed and nothing is done twice. Sort out the boundaries before the work starts, write down who owns what and what each of them delivers, and keep a single owner for anything that overlaps. Deliver the roles table and the handoff list, and treat the table confirmed by the people involved as the acceptance basis."
     },
     "p159": {
       "title": "Explain Refusals and Fallbacks",
-      "tags": ["Communication", "Explanation", "Boundaries"],
-      "short": "When something cannot be done, clearly explain the reason, alternatives, and costs rather than glossing over it.",
-      "content": "When a request truly cannot be fulfilled, clearly explain the reason and costs and provide an actionable alternative. Distinguish capability limitations, missing information, and external constraints. Complete any parts that can be done first. Deliver the conclusion and recommended next steps, marking which parts remain incomplete and why."
+      "tags": ["Communication", "Explanation", "Boundary"],
+      "short": "When you cannot do it, say why, what it would cost, and the fallback, without glossing over it.",
+      "content": "When a request really cannot be done, say why it cannot and what it would cost, and offer something that can be done. Tell apart a missing capability, missing information, and an outside condition, and finish the parts that are possible first. Deliver the conclusion and the recommendation for the next step, and mark the parts that are not done with the reason."
     },
     "p-a21eb985ecd6228d": {
       "title": "Prepare a Meeting Agenda",
       "tags": ["Meeting", "Agenda", "Collaboration"],
-      "short": "Prepare an agenda based on the meeting's objectives, specifying owners, materials, durations, and expected decisions.",
-      "content": "Ensure the meeting covers every topic and reaches conclusions on matters requiring decisions during the session. Draft the agenda based on the meeting objectives and participant roles, prioritizing matters that require joint decisions. Specify the owner, materials, and duration for every item. Deliver a time-ordered agenda and pre-meeting preparation checklist, listing decisions that must be confirmed during the meeting."
+      "short": "Prepare the agenda with an owner, the material, the time, and the decision expected.",
+      "content": "Make the meeting run through its topics and settle the things that need a decision on the spot. Build the agenda from the goal and from who is in the room, put the items that need a shared decision first, and write for each one the owner, the materials, and how long it takes. Deliver the agenda ordered by time and the list of what to prepare before the meeting, plus the decisions that have to be confirmed in the room."
     },
     "p162": {
       "title": "Organize Meeting Minutes",
-      "tags": ["Meeting", "Minutes", "Action items"],
-      "short": "Organize meeting notes into conclusions, action items, and open questions, with an owner and deadline for every action item.",
-      "content": "Enable people who did not attend the meeting to catch up by reading the minutes. Start with confirmed conclusions, then list action items with their owners, deliverables, and deadlines. Mark any unspecified owner or date as pending confirmation. Deliver the minutes and items requiring confirmation, with open questions and the next follow-up listed separately at the end."
+      "tags": ["Meeting", "Minutes", "Action Items"],
+      "short": "Turn the notes into the conclusions, the action items, and the open questions, each with an owner and a deadline.",
+      "content": "Let the people who missed the meeting catch up by reading the minutes. Write the decisions that were made first, then the action items with their owners, what to hand over, and when it is due, and mark an owner or a date nobody settled as still to confirm. Deliver the minutes and the items to confirm, with the open questions and the next follow-up listed at the end."
+    },
+    "p-061e8a8d2d07268e": {
+      "title": "Transcribe a Recording or Chat Log",
+      "tags": ["Recording", "Transcription", "Minutes"],
+      "short": "Transcribe it, split it by speaker, and mark the action items and the unclear parts.",
+      "content": "Turn the recording into text you can quote and search. Transcribe it in segments by speaker, keeping the timestamps and the exact wording, and mark the action items, the decisions that were made, and the parts you cannot hear or are unsure about. Deliver the transcript, the action-item list, and a note on the unclear passages."
     },
     "p-07668bdaf8fffc32": {
       "title": "Write a User Interview Guide",
       "tags": ["Interview", "Research", "Product"],
-      "short": "Write an interview guide for the research questions, using neutral, non-leading questions.",
-      "content": "Make the interview elicit real behavior rather than polite responses. Write an opening and background explanation around the research questions. Arrange follow-up questions by topic, moving from open-ended to specific, and avoid leading questions and presumed answers. Note what each question is intended to validate. Deliver the guide, a list of follow-up questions, and a note-taking template, marking transition questions that require judgment during the interview."
+      "short": "Write an interview guide for the research questions, with neutral questions that do not lead.",
+      "content": "Make the interview bring out real behavior instead of polite answers. Write an opening and the background around the research questions, order the follow-ups by topic from open to specific, avoid the leading questions and the answers you have put in people's mouths, and note what each question is there to check. Deliver the guide, the follow-up list, and a note-taking template, and mark the transition questions you have to judge in the room."
+    },
+    "p-796682cc9b7b2b6d": {
+      "title": "Synthesize Interview Notes into Insights",
+      "tags": ["Interview", "Insight", "Research"],
+      "short": "Pull the repeated points out of the interview notes and separate them from the one-off remarks.",
+      "content": "Make the interview notes give you conclusions instead of a pile of quotes. Merge the notes by theme, tally which points each respondent raised, separate the patterns that come up again from the one-off remarks, and flag the answers that run against what you expected. Deliver the themes, the list of the patterns, and the questions to check next."
     }
   }
 }

@@ -1,56 +1,68 @@
 {
   "category": {
-    "name": "Research Proposals and Grants",
-    "desc": "Proposal revision, experimental plans, feasibility arguments, and final project reports"
+    "name": "Proposals and Grants",
+    "desc": "The proposals and the project reports: the review from a reviewer's view, the experimental plan, the consistency of the parts, the novelty, the feasibility, the budget and the assessment metrics, the final report, the data management, and the ethics material"
   },
   "prompts": {
     "p246": {
       "title": "Revise a Research Proposal from a Reviewer's Perspective",
       "tags": ["Research Proposal", "Grant Application", "Peer Review"],
-      "short": "Provide specific comments on the proposal from a strict reviewer's perspective and revise it accordingly.",
-      "content": "Make the research proposal withstand reviewers' scrutiny and form a verifiable, closed chain of reasoning. Check the scientific question, incremental innovation, and research objectives, and assess whether the technical route and preliminary foundation align with them. Deliver prioritized review comments and a revised proposal, explaining the rationale for each change. Recheck whether the budget and assessment metrics have been updated accordingly."
+      "short": "Review the proposal as a strict reviewer, give specific comments, and revise it on that basis.",
+      "content": "Make the proposal stand up to the questions a reviewer will ask, with an argument someone can check step by step. Check the scientific question, the added novelty and the objectives, and see whether the technical route and the preliminary work actually back them. Deliver the graded review comments and the revised proposal, say why each change was made, and recheck the budget and the assessment metrics to see whether they were moved with it too."
     },
     "p247": {
       "title": "Improve the Experimental Plan",
-      "tags": ["Experiment", "Plan", "Rationale"],
-      "short": "Provide a prioritized list of improvements to the experimental plan, each with its rationale, steps, and any new requirements.",
-      "content": "Propose actionable improvements to the experimental plan that can be ranked by priority. Cover variable control, measurement methods, and process improvements while retaining cost constraints. Include the theoretical rationale and implementation steps for each item. Deliver a ranked list noting any new requirements and risks."
+      "tags": ["Experiment", "Approach", "Rationale"],
+      "short": "List the improvements to the experiment in order, each with its rationale, its steps and any new requirement.",
+      "content": "Give the experimental plan improvements that can be carried out and can be put in order. Cover the control of the variables, the measurement methods and the process improvements, keep the cost constraints as they are, and give every item the rationale behind it and the steps to do it. Deliver the ranked list, noting the new conditions each item adds and what could go wrong."
     },
     "p249": {
       "title": "Check Whether the Proposal Is Internally Consistent",
-      "tags": ["Grant Application", "Structure", "Review"],
-      "short": "Check for conflicts among the proposal's sections and provide a consistency matrix and rewriting suggestions.",
-      "content": "Make every part of the application line up, so that no contradiction can be picked out in the review. Map the research content, the novelty points, and the objectives onto the technical route, check whether the groundwork and the conditions can support the tasks, and locate the gaps in the route or the conflicts in the indicators. Deliver the self-consistency comparison table and the rewriting suggestions, explaining item by item how each change affects the tasks, the schedule, and the link to the deliverables."
+      "tags": ["Grant Application", "Structure", "Inspection"],
+      "short": "Look for contradictions between the sections of the proposal and give a consistency table with rewrite advice.",
+      "content": "Make the sections of the application agree with each other, so the review finds no contradictions. Map the research content, the novelty points and the objectives onto the technical route, check whether the groundwork and the conditions can carry the tasks, and find the gaps in the route and the clashes between the metrics. Deliver the consistency table and the rewrite advice, and say how each change touches the tasks, the schedule and the way the deliverables connect."
     },
     "p250": {
       "title": "Distill Credible Innovations",
       "tags": ["Grant Application", "Innovations", "Distillation"],
-      "short": "Distill innovations from existing work that can withstand scrutiny, without relying on empty claims.",
-      "content": "Distill verifiable innovations from the existing work. For each one, explain what is new, which prior work it differs from, and why it matters. Do not substitute claims such as \"the first\" or \"fills a gap\" for an argument, and include the available supporting evidence. Deliver a list of innovations and an evidence-mapping table, flagging entries with insufficient evidence."
+      "short": "Pull out the innovations that can be checked, and do not back them with empty claims.",
+      "content": "Make the novelty claims in the proposal the kind you can actually check. For each one, say what is new, which earlier work it differs from and why it matters, without swapping in claims like \"the first\" or \"fills a gap\" for an argument, and attach the rationale behind it. Deliver the list of innovations and the evidence table, flagging the ones the evidence does not support."
     },
     "p251": {
       "title": "Strengthen the Feasibility Argument",
-      "tags": ["Grant Application", "Feasibility", "Argumentation"],
-      "short": "Add a feasibility argument for each task, including risk trigger signals and alternatives.",
-      "content": "Demonstrate that every task in the proposal can be carried out under the current conditions. Map key steps to technical capabilities, available resources, and preliminary verification results. Identify major risks and provide trigger signals and alternatives. Deliver a task-to-conditions matrix, a risk-response table, and a deliverables timetable, including acquisition plans for any missing conditions."
+      "tags": ["Grant Application", "Feasibility", "Argument"],
+      "short": "Argue the feasibility of every task, with the signal that would show the risk and the plan B.",
+      "content": "Make every task in the proposal look doable under the conditions you actually have. Match the key steps to the technical groundwork, the available conditions and what you have already verified, then pick out the main risks and give the signal that would show each one and what to do instead. Deliver the task-to-conditions table, the risk table and the timetable for the deliverables, with a plan to obtain whatever conditions are missing."
     },
     "p252": {
       "title": "Write Research Significance and Innovation Separately",
       "tags": ["Grant Application", "Significance", "Innovation"],
-      "short": "Write research significance and innovation as two separate sections, removing repetition and empty claims.",
-      "content": "Give distinct answers when reviewers ask \"Why does this matter?\" and \"What is new?\" Write the proposal's significance and innovation as separate sections. In the significance section, explain why the problem matters; in the innovation section, compare how this work specifically differs from existing methods. Deliver revised versions of both sections and an explanation of how repeated content was handled, deleting unsupported empty claims."
+      "short": "Write the significance and the innovation as two separate sections, and cut the repetition and the empty claims.",
+      "content": "Make sure the two obvious reviewer questions get two different answers. Write the significance and the innovation as separate sections: the significance says why the problem matters, and the innovation says exactly how this work differs from the methods that already exist. Deliver the two revised sections and a note on how the repeated material was handled, and cut the claims nobody has evidence for."
     },
     "p253": {
       "title": "Prepare the Budget and Assessment Metrics",
       "tags": ["Grant Application", "Budget", "Metrics"],
-      "short": "Add a budget table and measurable quantitative metrics, with every metric corresponding to the research content.",
-      "content": "Provide a budget and measurable quantitative metrics for the proposal. In the budget table, list expense categories, amounts, and calculation bases, and verify the totals. Break the metrics down into quantities, quality criteria, or deadlines that can be verified. Deliver the budget table and a metric-to-task mapping table, flagging unit prices requiring confirmation and risks that cannot be quantified."
+      "short": "Add a budget table and metrics somebody can actually check, each one tied to the research content.",
+      "content": "Give the proposal a budget and metrics somebody can check. In the budget table list the categories, the amounts and how each number was worked out, and make the totals add up. In the metrics, break each one into a quantity, a quality target or a deadline that can be checked against the acceptance criteria. Deliver the budget table and the metric-to-task table, and flag the unit prices still to confirm and the risks you cannot put a number on."
     },
     "p-8b2b51bafe222949": {
       "title": "Write the Final Project Report",
       "tags": ["Project Completion", "Report", "Project"],
-      "short": "Write the final project report against the task agreement's metrics, mapping each one to its completion status and supporting evidence.",
-      "content": "Account for every metric in the task agreement. Write the final project report according to the agreement's requirements. For each assessment metric, state the completion status and supporting evidence. Map every outcome to its corresponding metric, and explain any incomplete items. Deliver the final project report and a list of supporting materials, check the formatting requirements, and flag areas where additional documentation is needed."
+      "short": "Write the final report against the task agreement's metrics, with the completion and the evidence for each.",
+      "content": "Make sure every metric in the task agreement gets an answer. Write the final report the way the agreement asks, going metric by metric with the completion status and the evidence behind it, matching each outcome to its metric and saying why anything was not finished. Deliver the final report and the list of the supporting documents, check the format requirements, and flag the parts that still need proof."
+    },
+    "p-82899b1bdba2efda": {
+      "title": "Write the Data Management Plan",
+      "tags": ["Grant", "Data", "Management"],
+      "short": "Say where the data comes from, where it is kept, who can reach it and for how long.",
+      "content": "Make the funder able to follow how the data is handled. Write down where the data comes from, where it is stored, in what format, who may access it under what authorization, how long it is kept and what happens when that time ends. Deliver the plan text, who is responsible for what and the table of the retention periods."
+    },
+    "p-b6017fc803a00d32": {
+      "title": "Write the Ethics and Consent Material",
+      "tags": ["Ethics", "Consent", "Compliance"],
+      "short": "Say how the participants are protected, how the consent is obtained and kept, and how the data is de-identified.",
+      "content": "Make sure a study involving people states its ethics requirements clearly. Write down the measures that protect the participants, how the informed consent is obtained and filed, how the data is de-identified and how a participant can withdraw. Deliver the ethics material, the key points of the consent form and the data protection plan."
     }
   }
 }

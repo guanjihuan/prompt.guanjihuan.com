@@ -1,56 +1,56 @@
 {
   "category": {
     "name": "Performance and Optimization",
-    "desc": "In-depth optimization and bottleneck localization, runtime visualization, UI jank diagnosis, faster first-screen loading and application startup, memory optimization, and caching strategies"
+    "desc": "Find the slow parts and change them: the bottlenecks, where the time goes, the UI lag, the first screen and the start-up, the memory, and the caching. For the build time, see Build and Release"
   },
   "prompts": {
     "p-90b1bf92e1d77db6": {
       "title": "Optimize Program Performance in Depth",
       "tags": ["Performance", "In-depth Optimization", "Efficiency"],
-      "short": "Improve overall program efficiency through algorithms, data structures, caching, and elimination of repeated computation while preserving behavior.",
-      "content": "Make the program faster overall instead of merely fixing its single slowest spot. First measure time and overhead at each stage, then improve algorithmic complexity, data structures, caching, and repeated computation item by item while preserving behavior. Deliver each change and before-and-after measurements under identical conditions, with verification that functionality is unchanged."
+      "short": "Work on the algorithms, data structures, and caching to speed the whole thing up.",
+      "content": "Make the program faster overall instead of only fixing its slowest spot. Measure the time and the overhead at each stage first, then improve the algorithmic complexity, the data structures, the caching, and the repeated computation one by one, keeping the behavior unchanged. Deliver each change and the before-and-after numbers measured the same way, with the check that the behavior did not change."
     },
     "p036": {
       "title": "Locate and Optimize Performance Bottlenecks",
       "tags": ["Performance", "Bottlenecks", "Speedup"],
-      "short": "Use data first to locate the bottleneck in a module, function, or interface, make a narrowly scoped optimization, and provide before-and-after comparisons.",
-      "content": "Base conclusions about where the program is slow on data instead of guesses. Under a representative workload, collect elapsed time and resource usage for each module, function, and interface. Use the evidence to make narrowly scoped changes to algorithms, caching, or data structures. Deliver evidence of the bottlenecks and the locations changed, with before-and-after comparison data."
+      "short": "Find the bottleneck with data, then make a small change there.",
+      "content": "Ground where the program is slow in data instead of guesses. Under a representative load, collect the elapsed time and the resource use of each module, function, and interface, then use that evidence to choose between an algorithm, a cache, and a data structure to make a small change. Deliver the bottleneck evidence and the locations changed, with the before-and-after numbers."
     },
-    "p038": {
-      "title": "Visualize Where the Program Spends Its Time",
-      "tags": ["Performance", "Visualization"],
-      "short": "Chart the time spent in each program stage so bottlenecks are immediately visible, with exportable data for verification.",
-      "content": "Turn the time each stage takes into a view that makes bottlenecks immediately visible. Collect start and end times, call relationships, and resource information for each stage, and retain data for individual runs as well as aggregated data across multiple runs. Deliver the visualization and collected data, and note the impact of sampling on the measured times."
+    "p-e22644369f89ac55": {
+      "title": "Plot Where the Time Goes",
+      "tags": ["Performance", "Timing", "Analysis"],
+      "short": "Sample the run and draw a timing chart so the slow part is obvious.",
+      "content": "Make the slow part obvious at a glance instead of guessing section by section. Sample under a representative load, produce a call-chain timing chart such as a flame graph or a timeline, and mark the few stages that take the largest share along with their input sizes. Deliver the timing chart, what you read off it, and how to reproduce the run, with the sampling environment and the data scale."
     },
     "p-5c2053297e1c6187": {
-      "title": "Diagnose UI Jank and Unresponsiveness",
+      "title": "Troubleshoot UI Jank and Unresponsiveness",
       "tags": ["Jank", "Performance", "Troubleshooting"],
-      "short": "Diagnose occasional UI jank and unresponsive clicks: find and eliminate main-thread blocking.",
-      "content": "Fix occasional UI jank and clicks that get no response. Capture main-thread activity while reproducing the jank, and distinguish long-task blocking, synchronous waits, and frequent layout recalculation. Make time-consuming operations asynchronous or split them into chunks while preserving functionality. Deliver a list of jank sources and the locations changed, with before-and-after comparisons of the reproduction scenarios and records of continuous operation."
+      "short": "Track down the UI jank and remove what blocks the main thread.",
+      "content": "Fix the occasional UI jank and the clicks that get no response. While the jank is happening, capture what the main thread is doing and tell long-task blocking, synchronous waiting, and frequent relayout apart, then make the time-consuming work asynchronous or split it into chunks, keeping the behavior the same. Deliver the list of jank sources and the locations changed, with before-and-after numbers for the reproduction and a record of the operations performed."
     },
     "p039": {
       "title": "Optimize Above-the-Fold Loading and Page Performance",
       "tags": ["Performance", "Frontend", "Loading"],
-      "short": "Reduce above-the-fold loading time: adjust resource loading strategies based on the bottlenecks and provide before-and-after data.",
-      "content": "Reduce the page's above-the-fold loading time. Use above-the-fold time, time to interactive, and layout shift as the baseline. Based on the bottlenecks, adjust image sizes, font loading, and caching strategies, and load resources on demand. Deliver before-and-after data from the same device and network, with the number of samples."
+      "short": "Shorten the time to first screen by fixing how the resources load.",
+      "content": "Shorten the time the page takes to show its first screen. Use the time until the first screen appears, the time until the page can be used, and the amount the content shifts as the baseline, set the number of samples, then adjust the image sizes, the font loading, and the caching strategy to the bottleneck, and load the resources on demand. Deliver the before-and-after numbers from the same device and network, with the number of samples."
     },
     "p-c873dc6f8bdb08f7": {
       "title": "Reduce Application Startup Time",
       "tags": ["Performance", "Startup", "Speedup"],
-      "short": "Reduce the time from launching a local program to when it becomes usable: defer nonessential initialization and provide before-and-after data.",
-      "content": "Reduce the wait after opening the program. Record the time from launch to usability by stage, and identify slow items in dependency loading, configuration reading, and initialization. Defer nonessential work until first use, and retain clear error messages for startup failures. Deliver time data by stage and the locations changed, with before-and-after comparisons."
+      "short": "Shorten the time from launch to usable and defer the initialization that is not needed.",
+      "content": "Shorten the time between launching the program and being able to use it. Record the startup time in segments, tell which of the dependency loading, the configuration reading, and the initialization is the slow part, defer the work that is not needed until the first use, and give a clear error when startup fails. Deliver the per-segment timing data and the locations changed, with the before-and-after comparison."
     },
     "p040": {
       "title": "Reduce Memory Usage",
       "tags": ["Performance", "Memory"],
-      "short": "Find memory leaks and reduce resident memory and large-array usage.",
-      "content": "Find memory leaks and reduce resident memory usage. Collect memory curves in repeatable scenarios, distinguish continuous growth from normal peaks, and release unused references according to object lifecycles. Switch large data sets to streaming. Deliver evidence of leaks and before-and-after memory data."
+      "short": "Find the memory leaks and bring down the resident memory and the large array footprint.",
+      "content": "Find the memory leaks and bring the resident memory down. Collect the memory curve in a repeatable scenario, tell steady growth from the normal peaks, make sure the objects the app no longer needs can be reclaimed, and handle the large data in a streaming way. Deliver the leak evidence and the before-and-after memory numbers."
     },
     "p041": {
       "title": "Design a Caching Strategy",
       "tags": ["Performance", "Caching"],
-      "short": "Settle the cache key, invalidation conditions, capacity limit, and protection against cache penetration and breakdown in one pass.",
-      "content": "Design a ready-to-use caching strategy for the scenario to be accelerated. First describe the access patterns and consistency requirements, then define cache keys, invalidation conditions, capacity limits, and eviction methods. Add protection against cache penetration and cache breakdown. Deliver the caching flow and configuration options, with hit-rate and exceptional-scenario tests."
+      "short": "Settle the cache key, the invalidation condition, and the size limit in one go.",
+      "content": "Design a caching strategy for the thing you want to speed up that you can use as is. Say what the access pattern is and how consistent it has to be, then settle the cache key, the invalidation condition, the capacity limit, and the eviction policy. Add protection so a key that does not exist does not hit the database over and over, and so the popular keys do not all expire at once. Deliver the caching flow and the configuration options, with the hit-rate test."
     }
   }
 }

@@ -1,26 +1,17 @@
 {
   "category": {
     "name": "Code Quality Checks",
-    "desc": "Full checks, detailed error hunting, error-message interpretation, defect localization, fixing unreasonable code, quick lightweight checks, type checking, formatting rules, and error handling"
+    "desc": "Checks and fixes at the level of code and design: review without touching files, find and fix the errors, read an error message, the static types, the formatting and the error handling. For the project-wide sweep, see Project Audit and Fixes"
   },
   "prompts": {
-    "p012": {
-      "title": "Inspect the Whole Project and Fix Problems on the Spot",
-      "tags": [
-        "Inspection",
-        "Fixes"
-      ],
-      "short": "Inspect the entire project, fix issues that affect use immediately, and prioritize the rest by benefit and cost.",
-      "content": "Inspect the entire project and immediately fix any issues that affect use. Cover architecture, code, tests, and documentation. For every issue found, cite the code location or actual behavior, and prioritize by benefit and cost. Deliver a list of fixes and prioritized improvements, marking items that can be deferred."
-    },
     "p013": {
       "title": "Review Only, Do Not Modify",
       "tags": [
         "Review",
         "Code"
       ],
-      "short": "Review only the code and design without changing files, and list issues by severity.",
-      "content": "Produce a list of problems that can be scheduled for fixing directly, without modifying any file. Check the code and the design item by item, giving the location, trigger condition, real impact, and suggested fix for each, and mark the items without evidence as pending verification. Deliver the findings sorted by severity, an overall conclusion, and the order in which to handle them."
+      "short": "Review only, change no files, and list the issues by severity.",
+      "content": "Give a list of problems you can put straight into the schedule, without touching a single file. Go through the code and the design item by item, giving the location, the trigger, the real impact, and the suggested fix for each, and mark anything you cannot show evidence for as still to be verified. Deliver the findings sorted by severity, the overall conclusion, and the order to handle them in."
     },
     "p-f76eabe0e330dd84": {
       "title": "Check for Errors in Detail and Fix Them",
@@ -29,8 +20,8 @@
         "Errors",
         "Fixes"
       ],
-      "short": "Inspect branches, boundaries, and state transitions module by module in detail; fix errors immediately and explain the reasons.",
-      "content": "Find the errors and unreasonable designs in the code and fix them. Go through branches, edge cases, and state transitions module by module: fix the errors on the spot, and for design problems explain the reason and fix them, confirming nothing is missed before wrapping up. Deliver the locations of the changes and the reason for each, with verification results for the main features after the change."
+      "short": "Walk branches, edge cases, and state transitions module by module, and fix what you find.",
+      "content": "Find the errors and the questionable design in the code and change them. Go module by module through branches, edge cases, and state transitions: fix the errors on the spot, and for design problems say why before changing them, then confirm nothing was missed before you wrap up. Deliver the locations of the changes and the reason for each, with the verification result for the main features after the change."
     },
     "p-a45e8ed4b8eb0e35": {
       "title": "Interpret Error Messages and Fix the Problem",
@@ -39,8 +30,8 @@
         "Debugging",
         "Troubleshooting"
       ],
-      "short": "Interpret the error: explain its cause and location, and fix it until the functionality is restored.",
-      "content": "Locate the real cause of the error instead of guessing. If the context contains no error, retrieve the error from the latest run log and reproduce it. Explain what the error means and the layer where it occurs, distinguish among environment, dependency, code, and data causes, and make the smallest fix at the identified location. Deliver an explanation of the cause, the locations changed, and retest results."
+      "short": "Find the real cause of the error and fix it until the feature works again.",
+      "content": "Get to the real cause of the error instead of guessing. If you were not given the message, take it from the most recent run log and reproduce it, then work out whether it comes from the environment, a dependency, the code, or the data. Make the smallest fix once you know. Deliver the explanation, the locations changed, and the retest result."
     },
     "p019": {
       "title": "Locate and Fix Defects",
@@ -48,8 +39,8 @@
         "Debugging",
         "Defects"
       ],
-      "short": "Reproduce the problem first, locate its root cause, make the smallest fix, and add a regression test.",
-      "content": "Get the defect properly fixed within the smallest change, so it does not come back. First reproduce it reliably and record the input, compare the expected and actual results, pin down the failing point along the call chain, then make the smallest fix and add a regression test that reproduces the original problem. Deliver the root cause, the fix location, and the regression test results after the fix."
+      "short": "Reproduce it, find the root cause, make the smallest fix, and add a regression test.",
+      "content": "Get the defect properly fixed inside the smallest change, so it does not come back. Reproduce it reliably and write down the input, compare what you expected with what happened, follow the call chain to the point where it breaks, then make the smallest fix and add a regression test that reproduces the original problem. Deliver the root cause, the location changed, and the regression test result."
     },
     "p015": {
       "title": "Fix Unreasonable Code",
@@ -58,8 +49,8 @@
         "Maintainability",
         "Refactoring"
       ],
-      "short": "Find and fix unreasonable code that slows maintenance: duplicate implementations, overly long functions, vague names, and swallowed exceptions.",
-      "content": "Fix unreasonable code instead of explaining it away. Focus on duplicate implementations, overly long functions, hard-coded values, and vague names, then inspect swallowed exceptions and resources that are never released. Fix only issues whose impact can be explained. Deliver each issue, its rationale, and a list of changes, with verification results."
+      "short": "Find the parts that slow down maintenance and change them.",
+      "content": "Change the parts that make maintenance slow instead of explaining them away. Look first at duplicate implementations, overlong functions, hard-coded numbers, and vague names, then at swallowed exceptions and resources never released, and only change the ones whose impact you can state. Deliver each problem, the rationale, and the list of changes, with the verification result."
     },
     "p-89ca87640b156ded": {
       "title": "Inspect Code Without Running Tests",
@@ -68,17 +59,17 @@
         "Lightweight",
         "Quick"
       ],
-      "short": "Perform only a code-level logic check and fix issues immediately; do not run tests or start the project.",
-      "content": "Catch the errors in the code without spending time running tests. Go through the code file by file, checking only logic-level problems in the code: fix the errors on the spot, without starting the project. Deliver a list of fix locations and reasons, and mark the doubtful points that need a test run to confirm."
+      "short": "Check the code logic and fix it on the spot, without running the tests or starting the project.",
+      "content": "Catch the errors in the code without spending time on the test suite. Go through the code file by file and look only at logic-level problems, fixing what you find on the spot, without starting the project. Deliver the list of fix locations and reasons, and mark the doubtful points that need a test run to confirm."
     },
     "p018": {
       "title": "Troubleshoot Defects in Complex Workflows",
       "tags": [
-        "Workflows",
+        "Workflow",
         "Concurrency"
       ],
-      "short": "Reconstruct the main workflow and external interactions, and fix defects in concurrency, repeated triggering, and interruption recovery.",
-      "content": "Find and fix the defects on the concurrent and interrupted paths by following the state changes of the flow. Reconstruct the main flow and the external interactions, trace the state changes to find the lost intermediate states, the deadlocks, and the race conditions, then cover the repeated-trigger and the failure-recovery paths. Deliver the flow description and the fix locations, with the test results."
+      "short": "Rebuild the main flow and the external interactions, then fix the concurrency and interrupt defects.",
+      "content": "Find and fix the defects on the concurrent and interrupted paths. Rebuild the main flow and the external interactions, follow the state changes to find lost intermediate states, deadlocks, and race conditions, then cover the repeated-trigger path and the failure-recovery path. Deliver the flow description and the fix locations, with the test results."
     },
     "p020": {
       "title": "Review the Current Changes",
@@ -86,8 +77,8 @@
         "Review",
         "Diff"
       ],
-      "short": "Review only the current changes, and provide findings by severity and a conclusion on whether to merge.",
-      "content": "Give a verdict on whether the current changes can be merged, together with the problems sorted by severity, without changing any code. Check correctness and compatibility in context, look at security and test gaps, and give the file location and the triggering scenario for each item. Deliver the review findings and the merge verdict, marking the risks that need a human decision."
+      "short": "Set the merge acceptance criteria before you start, then say whether the current change can go in.",
+      "content": "Set the merge acceptance criteria before you start, then decide whether the current change can go in, without changing any code. Check the files the change touches and their callers for correctness, compatibility, and test gaps, and give the file location and the triggering scenario for each finding. Deliver the problems sorted by severity and the merge verdict, marking the risks a person still has to confirm."
     },
     "p-2068fe1f05590088": {
       "title": "Add Static Type Checking",
@@ -96,18 +87,28 @@
         "Inspection",
         "Engineering"
       ],
-      "short": "Add type checking to the project, identify type gaps, and complete the annotations.",
-      "content": "Get static type checking running effectively so it catches type errors. First enable the checking tool, distinguish genuine errors from legacy type gaps, and add annotations and external library declarations in batches. Deliver the checking configuration, annotation changes, and a list of fixes, with checker output after each fix."
+      "short": "Turn on static type checking, mark the gaps, and fill in the annotations.",
+      "content": "Get static type checking actually running so it catches type errors. Enable the checker that matches the project's language, tell real errors apart from the type gaps left over from before, then fill in the annotations and the third-party declarations in batches. Deliver the checking setup, the annotation changes, and the list of fixes, with the checker output after the fixes."
     },
     "p-b960b1cc438e1b8c": {
       "title": "Standardize Formatting and Static Analysis Rules",
       "tags": [
-        "Formatting",
+        "Format",
         "Lint",
         "Conventions"
       ],
-      "short": "Standardize formatting and lint rules so check results are stable and reproducible.",
-      "content": "Make formatting and static analysis rules explicit so the team stops repeatedly reformatting code. Compare the existing configuration with the issues actually reported, establish the rule baseline and ignore list, and standardize how scripts and hooks invoke the checks. Deliver the rule files, ignore list, and one full check result, marking warnings that still require human judgment."
+      "short": "Settle the format and lint rules so the results are stable and repeatable.",
+      "content": "Lock down the format and static analysis rules so the team stops going back and forth over formatting. Compare the current setup against the problems actually reported, decide what the rules cover and what to ignore, and make the scripts and the pre-commit check run the same way. Deliver the rule files, the ignore list, and the result of one full run, marking the warnings that still need a human."
+    },
+    "p-483d01227ffdae9a": {
+      "title": "Make Naming and Style Uniform",
+      "tags": [
+        "Naming",
+        "Consistency",
+        "Conventions"
+      ],
+      "short": "Bring the naming and the return shape of the same thing into one place.",
+      "content": "Gather the names, argument orders, and return shapes that the same thing has in different files into one place. Make the mismatches agree, say which side you took as the standard, and change everything that referenced the old style. Deliver the before-and-after comparison, the locations changed, and the verification result."
     },
     "p-d814578ba284752a": {
       "title": "Standardize Error Handling and Logging",
@@ -116,8 +117,18 @@
         "Logging",
         "Conventions"
       ],
-      "short": "Standardize error handling and logging for the module: classify errors and make logs useful for locating problems.",
-      "content": "Give the module consistent error-handling rules so problems can be located through logs. Review throw and catch sites, classify errors, standardize log levels and key fields, and attach a request identifier to each request. Deliver the shared wrapper and migration list, with a troubleshooting walkthrough for typical error scenarios."
+      "short": "Give the module one way to handle errors so the logs help you locate the problem.",
+      "content": "Give the module one consistent way of handling errors so a problem can be tracked down through the logs. Go over the places that raise and catch, classify the errors, agree on the log levels and the key fields, and put a request identifier on every request. Deliver the shared wrapper and the migration list, with a walkthrough of a typical error scenario."
+    },
+    "p-a43ca65bae70ecab": {
+      "title": "Find the Failures That Are Silently Ignored",
+      "tags": [
+        "Error Handling",
+        "Logging",
+        "Troubleshooting"
+      ],
+      "short": "Find the failures that leave no message and no log, make them visible, and say how to handle them.",
+      "content": "Find the places where a failure produces no message, no log, and no error passed upward. Make those show up in a way people can notice, and say how each one should be handled. Deliver the locations that were swallowing failures, what you changed, and the result of triggering them again."
     }
   }
 }

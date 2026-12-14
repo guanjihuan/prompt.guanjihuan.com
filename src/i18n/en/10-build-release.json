@@ -1,56 +1,62 @@
 {
   "category": {
     "name": "Build and Release",
-    "desc": "CI pipelines, container images, versioned packaging and release, exports that run standalone, feature flags, desktop installers and tray autostart"
+    "desc": "From source to an installable artifact: the CI pipeline, the container configuration, the packaging and the release with rollback, the desktop installer, the feature flags, and the faster builds"
   },
   "prompts": {
     "p073": {
       "title": "Configure a CI Pipeline",
-      "tags": ["CI", "Pipelines", "Automation"],
-      "short": "Configure CI: install dependencies → check → test → build → upload reports, stopping immediately on failure.",
-      "content": "Configure a continuous-integration pipeline that stops immediately on failure. Run dependency installation and static type checks, tests and builds, and report uploads in sequence; parallelize independent steps and cache dependencies. Deliver the pipeline configuration and trigger conditions, explain where artifacts are stored, and include run records for both a successful run and an intentionally failed run."
+      "tags": ["CI", "Pipeline", "Automation"],
+      "short": "On every commit, run the dependencies, checks, tests, and build, and stop at the first failure.",
+      "content": "Make every commit get verified automatically, so a failure shows up right away. Install the dependencies, run the static checks, the tests, and the build, then upload the reports. Stop as soon as a step fails, run the steps that do not depend on each other in parallel, and cache the dependencies. Deliver the pipeline configuration, the trigger conditions, where the artifacts land, plus the records of a successful run and a deliberately failed run."
     },
     "p074": {
       "title": "Fix CI Failures",
       "tags": ["CI", "Fixes", "Debugging"],
       "short": "Find the first real error in the pipeline logs, reproduce it, and fix the root cause.",
-      "content": "Locate the step where the pipeline failed and fix the root cause. Extract the first real error from the complete logs, check the runtime environment, dependency versions, and recent changes, and reproduce the failure in an environment matching the pipeline. Deliver the root cause and supporting evidence, explaining the changes made and the local reproduction results."
+      "content": "Make a failed pipeline traceable to its root cause in one pass instead of repeated trials. Pick the first real error out of the full log, compare the runtime environment, the dependency versions, and the recent changes, and reproduce it in an environment that matches the pipeline. Deliver the root cause with its evidence, the changes made, and the result of the local reproduction."
     },
     "p075": {
       "title": "Write Container Configuration",
       "tags": ["Containers", "Deployment", "Configuration"],
-      "short": "Write container build, ignore, and orchestration configuration, using an unprivileged user and configuring health checks.",
-      "content": "Write the container configuration that builds a runnable image. Use a multi-stage build to separate the build-time and the run-time dependencies, run as a non-privileged user with a health check configured, and add the build ignore rules and the orchestration configuration. Deliver the build, ignore, and orchestration configuration, with the image size comparison and the health check results."
+      "short": "Write the container configuration that builds a runnable image, with a non-privileged user and a health check.",
+      "content": "Make the container build an image that actually runs, and save some trouble at deploy time. Keep the build-time and the run-time dependencies apart, run as a non-privileged user with a health check, and add the build ignore rules and the orchestration configuration. Deliver the build, ignore, and orchestration configuration, along with the image size comparison and the health check results."
     },
     "p081": {
       "title": "Package and Release with Rollback Support",
       "tags": ["Releases", "Rollback", "Versions"],
-      "short": "Package and release the project, write release notes, and define rollback criteria in advance.",
-      "content": "Package the project and publish it, so it can fall back to the previous version if something goes wrong. Set the version number and the changes, clear the development artefacts, confirm that the build, install, and run steps are reproducible, and write the release notes with only the user-visible changes, each tied to a specific change. Deliver the release package, the build verification record, and the criteria for rolling back."
+      "short": "Package and release the project, write the release notes, and settle the rollback acceptance criteria first.",
+      "content": "Get this release out cleanly, and be able to roll back when something goes wrong. Settle the version number, the changes, and the rollback acceptance criteria first, then remove the development artifacts, check that the build, install, and run steps repeat the same way every time, and keep the release notes to what users can actually see. Deliver the release package, the build verification record, and the acceptance criteria for the rollback."
     },
     "p-068b36c4673fd61e": {
       "title": "Export Artifacts That Run Standalone",
-      "tags": ["Export", "Release", "Standalone"],
-      "short": "What gets exported should run on its own away from the original environment, so anyone can pick it up and use it.",
-      "content": "Let exported files run on someone else's machine without the original environment. Check whether the exported code, data, and dependency declarations are complete and whether the artifact executes independently in a clean environment, adding whatever is missing. Deliver a list of runnable artifacts and the record of running them in a clean environment, marking the steps that still need manual handling."
+      "tags": ["Export", "Releases", "Standalone"],
+      "short": "Export artifacts that run on their own on another machine, and add whatever is missing.",
+      "content": "Make the exported files usable on someone else's machine without setting up the environment again. Check that the code, the data, and the dependency declarations are all there, run the artifact in a clean environment, and add whatever is missing. Deliver the list of runnable artifacts and the record of running them in a clean environment, marking the steps that still need a human."
     },
     "p-63a5c912b7575191": {
       "title": "Control Release Rollout with Feature Flags",
       "tags": ["Feature Flags", "Releases", "Rollback"],
-      "short": "Use feature flags to decouple new functionality from releases so it can be turned off independently if problems arise.",
-      "content": "Allow new functionality to be deployed before being gradually enabled, and turned off immediately if problems arise. Define flag granularity, defaults, and scope; integrate configuration reading and a cleanup plan; and verify the fallback path when a flag is off. Deliver a flag list, integration changes, and verification results with flags both on and off, flagging changes not protected by a feature flag."
+      "short": "Roll new features out behind flags so you can switch one off the moment it misbehaves.",
+      "content": "Let a new feature ship first and ramp up later, and switch it off the moment it misbehaves. Settle the flag granularity, the defaults, and the scope, wire the flags into the configuration reading and write down when they get removed, and check the fallback path with a flag off. Deliver the flag list, the integration changes, and the verification results with the flags both on and off, and mark the changes that no flag covers."
     },
     "p-b10fee3c9c77634a": {
       "title": "Package a Desktop Application Installer",
       "tags": ["Desktop App", "Packaging", "Releases"],
-      "short": "Package the desktop application as an installer for the target platform, including signing, auto-updates, and rollback after failed updates.",
-      "content": "Package the desktop application as an installer for the target platform so users can install, upgrade, and uninstall it. Distinguish between installed and portable versions, handle code signing and explain false positives, include auto-updates and rollback after failed updates, and preserve existing data during upgrades. Deliver the installer, update configuration, and hands-on test records."
+      "short": "Package the desktop app as an installer for the target platform, with signing, auto-update, and a rollback on failure.",
+      "content": "Make the desktop app installable, upgradable, and removable. Build the installed and the portable versions separately, handle code signing and the false positives that come with it, add auto-update with a rollback when the update fails, and keep the old data during an upgrade. Deliver the installer, the update configuration, and the test records covering installation, upgrade, and uninstall."
     },
     "p-734b58acd2b4aaeb": {
       "title": "Configure System Tray and Launch at Startup",
       "tags": ["System Tray", "Auto-Start", "Desktop App"],
-      "short": "Add a system tray icon and launch-at-startup support to the desktop application, with settings to toggle both.",
-      "content": "Keep the desktop application resident in the system tray and support launch at startup, with both behaviors controlled by the user in settings. The tray should offer opening the main window and quitting; closing the window should minimize to the tray by default and be configurable; and launch at startup should be off by default. Deliver the tray and startup implementations, along with verification results for restarts, repeated launches, and disabling startup."
+      "short": "Give the desktop app a tray icon and a start-at-login option, both switchable in settings.",
+      "content": "Keep the desktop app in the tray and let it start with the machine, with the user deciding both. The tray opens the main window and quits the app, closing the window shrinks it back to the tray by default and that can be changed, and start-at-login stays off until the user turns it on. Deliver the tray and the startup work, plus the verification results for restarting, launching twice, and turning the startup off."
+    },
+    "p-6a547df932ecb93b": {
+      "title": "Make Builds and Installs Faster",
+      "tags": ["Build", "Speedup", "Dependencies"],
+      "short": "Time how long installing the dependencies, compiling, and packaging each take, and shorten the slowest parts.",
+      "content": "Make builds and installs finish sooner after a code change. Measure how long installing the dependencies, compiling, and packaging each take, shorten the slowest ones one by one, and keep the output exactly the same. Deliver the timing per stage, the places you changed, and the before-and-after comparison."
     }
   }
 }

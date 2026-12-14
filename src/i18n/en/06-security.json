@@ -1,68 +1,92 @@
 {
   "category": {
     "name": "Security and Dependencies",
-    "desc": "Sensitive-data cleanup, input validation, least-privilege controls, compliance self-checks and data-exposure checks, dependency upgrades, size audits, and risk"
+    "desc": "Security and the supply chain: sensitive information, how secrets get injected, input validation and injection defense, least privilege, data exposure and redaction, dependency upgrades and risks, and checking where a plugin comes from before installing it"
   },
   "prompts": {
     "p043": {
       "title": "Scan for Sensitive Information",
       "tags": ["Security", "Sensitive Information"],
-      "short": "Find and replace keys and private data left in code, configuration, and logs, including unstaged content.",
-      "content": "Find and replace sensitive items left in code, configuration, and logs. Cover secrets, user data, internal network addresses, and real identities, including unstaged content, and handle each item according to its sensitivity. Deliver the locations of sensitive items and how each was handled, along with rescan results and anything that still requires manual attention."
+      "short": "Find and replace the keys and personal data left in code, config, and logs, including unstaged files.",
+      "content": "Find and replace the keys and private data left behind in code, config, and logs, including anything not staged yet. Cover keys, user data, internal addresses, and real identities, and handle each one by how sensitive it is. Deliver where the sensitive items were and how each was handled, plus the rescan result and the list of items still needing a human."
     },
     "p044": {
       "title": "Change How Secrets Are Injected",
       "tags": ["Security", "Secrets", "Configuration"],
-      "short": "Inject secrets through environment variables or a secrets manager; rotate exposed credentials first, and explain the impact before cleaning up history.",
-      "content": "Make sure no plaintext key is left in the code or the configuration. Switch to injecting the keys through environment variables or a secret manager, keep only the samples without real values in the repository, and revoke and rotate the credentials that have been exposed first. Then do a history cleanup, remove the keys that were committed from the history, and explain the effect of rewriting the history. Deliver the list, the rotation status, and the cleanup result."
+      "short": "Move the keys to environment variables or a secret manager, rotate the leaked ones, and say what rewriting history affects.",
+      "content": "No plaintext key should be left in the code or config. Inject the keys through environment variables or a secret manager instead, keep only samples without real values in the repo, and revoke and rotate the credentials that already leaked. Clean the history afterwards, and say what rewriting the history affects. Deliver the change list, the rotation status, and the cleanup result."
     },
     "p046": {
       "title": "Input Validation and Injection Prevention",
       "tags": ["Security", "Validation", "Injection"],
-      "short": "Validate external input at every entry point, parameterize queries, escape output for its context, and restrict paths to allowed directories.",
-      "content": "Validate all external input to block injection and path traversal. Validate each field by type, length, and range, parameterize queries, escape output for its context, and restrict file paths to allowed directories. Deliver a mapping of entry points to risks, along with test results for attack cases."
+      "short": "Validate every external input, parameterize the queries, escape the output by context, and keep the paths inside the allowed directories.",
+      "content": "Validate every piece of external input so injection and out-of-bounds file reads stop working. Check each field by type, length, and range, parameterize the queries, escape the output for where it lands, and keep file paths inside the allowed directories. Deliver a table of entry points against risks, with the test results for the attack cases."
+    },
+    "p-1e2c5d0410773111": {
+      "title": "Check Whether Every Input Is Blocked",
+      "tags": ["Input Validation", "Edge Cases", "Security"],
+      "short": "Go over the incoming parameters, files, and request bodies, and add the missing size limits, type checks, and escaping.",
+      "content": "Go through the parameters, files, and request bodies coming in from outside, and check whether any size limit, type check, or escaping is missing, then add it on the spot. Deliver the entry points that were missed, what was changed, and the verification result."
     },
     "p047": {
       "title": "Enforce Least-Privilege Controls",
-      "tags": ["Security", "Permissions"],
-      "short": "Tighten permissions for sensitive operations and deliver verification results for allowed and denied scenarios.",
-      "content": "Identify every sensitive operation and reduce its permissions to the minimum necessary. Cover file reads and writes, process execution, and network access; flag access allowed by default and cross-resource access; and remove redundant grants. Deliver a permissions matrix and the rationale for revoking access, along with verification results for allowed, denied, and boundary scenarios."
+      "tags": ["Security", "Permission"],
+      "short": "Pull the sensitive actions back to the least permission they need, and get irreversible ones approved after listing the consequences.",
+      "content": "Find every sensitive action and pull the permissions back to the least needed. Cover file reads and writes, process execution, and network access, mark the ones allowed by default and the ones reaching across resources, and drop the redundant grants. For anything that cannot be undone, list the consequences first and let a person approve it. Deliver the permission table and the rationale for each revoke, with the checks for the allowed, the denied, and the edge cases."
+    },
+    "p-bc4bf3e4a8a6a89d": {
+      "title": "Find the Missing Permission Checks",
+      "tags": ["Permission", "Privilege Escalation", "Security"],
+      "short": "Find the entry points with no permission check or a wrong one, add it, say why, with the verification result.",
+      "content": "Find the endpoints and pages that check nothing, or that only check in the front end, add the missing check on the spot, and state the rationale for it, confirming the definitions first where sensitive data is involved. Deliver the locations that were missed, what was changed, and the verification result."
     },
     "p048": {
       "title": "Privacy Compliance Self-Check",
       "tags": ["Privacy", "Compliance", "Data"],
-      "short": "Check privacy compliance: whether field purposes, storage locations, consent notices, encryption, and deletion are properly addressed.",
-      "content": "Check the compliance status of data collection, storage, and external transfers. Follow the data flow to review field purposes, storage locations, retention periods, and access roles, then check consent notices, encryption, deletion, and auditing item by item. Deliver a checklist that can be ticked off item by item, with evidence and remediation actions for anything that fails."
+      "short": "Check privacy compliance: field purposes, storage locations, consent notices, encryption, and deletion.",
+      "content": "Check the compliance of data collection, storage, and external transfers. Follow the data as it moves and look at each field's purpose, where it sits, how long it is kept, and who can reach it, then check the consent notices, encryption, deletion, and auditing one by one. Deliver a checklist you can tick off item by item, with evidence and the remediation action for whatever fails."
     },
     "p-81e5ef04d21dcaeb": {
       "title": "Check Applications for User Data Exposure",
       "tags": ["User Data", "Leaks", "Inspection"],
-      "short": "Check logs, errors, the interface, exports, and caches, and fix every point where user data leaks.",
-      "content": "Keep user data from leaking out of any exit. Go through the log output, the error messages, the interface display, and the exported files one by one, find the places where the data leaks and fix them on the spot, and check the user data held in the caches as well. Deliver a list of exposure points and the fixes, with the check results for each exit."
+      "short": "Check the logs, errors, UI, exports, and caches, and fix every point where user data leaks out.",
+      "content": "Keep user data from leaking out of any exit. Go through the log output, the error messages, the UI display, and the exported files one by one, find the places where the data leaks and fix them on the spot, and cross-check the user data held in the caches as well. Deliver a list of exposure points and the fixes, with the check results for each exit."
     },
     "p049": {
       "title": "Redact Sensitive Data for External Use",
       "tags": ["Redaction", "Privacy", "Data"],
-      "short": "Delete, generalize, or replace sensitive fields in externally shared data according to its purpose, keeping the same placeholder for each original value.",
-      "content": "Keep externally shared data useful without exposing sensitive information. Cover public data, attachments, and log examples; delete, generalize, or replace values with placeholders according to their purpose; and keep the same placeholder for each original value. Deliver a field list and processing rules, along with sample-check results and an assessment of residual re-identification risk."
+      "short": "Delete, generalize, or replace the sensitive fields in outbound data, keeping the same fake value for each original value.",
+      "content": "Keep externally shared data useful without exposing sensitive information. Cover public data, attachments, and log samples, delete, generalize, or replace the sensitive fields with fake values depending on their purpose, and use the same fake value for the same original value. Deliver the field list and the rules you applied, with sample-check results and the risk of tracing the data back to a person."
     },
     "p021": {
       "title": "Upgrade Dependencies and Resolve Compatibility Issues",
       "tags": ["Dependencies", "Upgrades", "Compatibility"],
-      "short": "Upgrading dependencies means handling the breaking changes, running verification, and keeping a rollback plan.",
-      "content": "Update the required dependencies to new versions while keeping the project runnable. Check current usage, the runtime environment, and breaking changes between versions, and update lockfiles, configuration, and affected code accordingly. Deliver a list of changes and the compatibility issues resolved, along with verification results and an actionable rollback method."
+      "short": "Upgrade the dependencies, handle the breaking changes, run the verification, and keep a rollback.",
+      "content": "Update the dependencies that need upgrading to their new versions and keep the project runnable. Check how they are used today, what the runtime looks like, and what breaks between the old and new versions, and update the lockfile, the configuration, and the affected code along the way. Deliver a list of changes and the compatibility problems you sorted out, with the verification results and a rollback anyone can follow."
     },
     "p042": {
       "title": "Dependency Size Audit",
       "tags": ["Performance", "Dependencies", "Size"],
-      "short": "Identify large packages and duplicate versions in the dependency tree and evaluate replacement, removal, or on-demand loading.",
-      "content": "Find out which packages in the dependency tree take up space and where duplicate versions come from. Measure the size of direct and indirect dependencies split by production and development use, and locate the large packages and the paths that pull them in. Evaluate replacement, removal, or on-demand loading options, giving the expected benefit and change scope of each, without changing the dependencies themselves. Deliver a dependency size list and a comparison of the options."
+      "short": "Find the big packages and the duplicate versions in the dependency tree, and weigh replacing, removing, or lazy loading.",
+      "content": "Find out which packages in the dependency tree take up space and where the duplicate versions come from. Measure the size of the direct and indirect dependencies separately for production and development use, and trace the large packages and the paths that pull them in. Weigh replacing, removing, or loading them on demand, giving the expected benefit and the change scope of each, without touching the dependencies in this round. Deliver a dependency size list and a comparison of the approaches."
     },
     "p045": {
       "title": "Check Dependencies for Security Risks",
       "tags": ["Security", "Dependencies", "Vulnerabilities"],
-      "short": "Check dependencies for security vulnerabilities and license issues, and propose upgrades or replacements.",
-      "content": "Assess known vulnerabilities, maintenance status, and license requirements across the dependency tree. Use call sites to determine which features are affected and the conditions for exploitation, note compatibility and cost, then propose upgrades, replacements, or isolation. Deliver a prioritized risk list, along with recommended versions and the basis for retesting."
+      "short": "Check the dependencies for vulnerabilities and licenses, pin the sources, and propose the upgrade.",
+      "content": "Look at the known vulnerabilities, the maintenance state, and the license of the dependency tree. Judge the affected functions and the conditions of exploitation from where each dependency is called, note the compatibility and the cost, and propose an upgrade or an isolation. Pin the dependencies in a lock file, install only from the sources already in use, and have a person look over any new package. Deliver the risk list and the recommended versions."
+    },
+    "p-42090226297aab27": {
+      "title": "Check the Data Terms Before Bringing in an External Service",
+      "tags": ["Security", "Data", "External Service"],
+      "short": "Before bringing in an external service, ask about the retention period, training use, requests leaving, and switching it off.",
+      "content": "Fix the data boundary before talking about the connection. Before choosing an external service, go through the log retention period, whether the data is used for training, whether requests leave the organization, and whether the service can be switched off. Redact personal information first, and treat unpublished ideas and partner material the same way. Deliver the item-by-item check, the boundary rules, and what to do with the items that fail."
+    },
+    "p-50075c570f323856": {
+      "title": "Check a Third-Party Plugin Before Installing It",
+      "tags": ["Security", "Plugins", "Permission"],
+      "short": "Before installing a plugin, check who maintains it and what it wants, and recheck it at regular intervals.",
+      "content": "Keep a newly installed plugin from bringing in extra risk. Before installing, look at where it comes from and who maintains it, what permissions and credentials it asks for, and why each of those is necessary. Recheck it at intervals, reassess whenever the maintainer changes or the permissions change, and keep one-off exploration out of environments that hold credentials. Deliver the plugin list, the permission notes, and the recheck record."
     }
   }
 }

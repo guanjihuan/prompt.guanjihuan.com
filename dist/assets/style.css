@@ -83,7 +83,9 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-corner { background: transparent; }
 body {
   margin: 0;
-  min-width: 320px;
+  /* 最小宽度跟着可视宽度走。写死 320px 时，320px 的窗口还要让出 10px 竖向滚动条，
+     可视宽度只剩 310px，body 却仍按 320px 排版，页面右侧多出一条横向滚动条 */
+  min-width: min(320px, 100%);
   background: radial-gradient(ellipse 65% 320px at 78% 0%, var(--accent-soft), transparent 72%), var(--bg);
   color: var(--fg);
   font-family: var(--font);
@@ -126,7 +128,9 @@ kbd { font-family: var(--mono); }
   border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
 }
 .topbar-inner {
-  max-width: var(--page-w); height: 72px; margin: 0 auto; padding: 0 28px;
+  max-width: var(--page-w); height: 72px; margin: 0 auto;
+  /* 刘海屏横屏时两侧有缺口，内容贴着缺口会被挡住；无缺口时 env() 返回 0，不影响 */
+  padding: 0 max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left));
   display: flex; align-items: center; gap: 24px;
 }
 .brand { display: flex; align-items: center; gap: 11px; flex: 0 0 202px; color: var(--fg); }
@@ -141,6 +145,15 @@ kbd { font-family: var(--mono); }
 .brand-text strong { font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
 html[lang="en"] .brand { flex-basis: 220px; }
 .brand-text small { margin-top: 4px; color: var(--fg-mute); font-size: 11.5px; font-weight: 600; letter-spacing: 1.65px; }
+/* 双语档的品牌名：中文与英文分两行。
+   两串名字挤在一行时，品牌会从 202px 撑到 350px，把搜索框挤成一条缝、
+   顶栏还多出一截横向滚动条。英文名已经说明了「PROMPT LIBRARY」，
+   下面那行小字在这里就不重复了 */
+html[data-lang="both"] .brand-text strong { display: flex; flex-direction: column; align-items: flex-start; }
+html[data-lang="both"] .brand-text strong .bi-en {
+  display: block; margin-left: 0; font-size: .72em; letter-spacing: .3px; opacity: .8;
+}
+html[data-lang="both"] .brand-text small { display: none; }
 .search-wrap { position: relative; flex: 1 1 520px; max-width: 650px; margin: 0 auto; }
 .search-icon {
   position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
@@ -176,15 +189,55 @@ html[lang="en"] .brand { flex-basis: 220px; }
 .search-clear svg { width: 15px; height: 15px; }
 .search-clear:hover { background: var(--accent-soft); color: var(--fg); }
 .topbar-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+/* 语言钮是个链接（指向下一档的地址，无 JS 时也是一次普通跳转） */
 .lang-btn {
-  width: 44px; height: 38px; flex: 0 0 auto;
+  min-width: 44px; height: 38px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--line); border-radius: 10px;
   background: transparent; color: var(--fg-dim);
   font-size: 12.5px; font-weight: 650; letter-spacing: .4px;
-  padding: 0; white-space: nowrap;
+  padding: 0 9px; white-space: nowrap; text-decoration: none;
   cursor: pointer; transition: color .15s, border-color .15s, background .15s;
 }
 .lang-btn:hover { color: var(--accent-fg); border-color: var(--accent); background: var(--accent-soft); }
+/* 语言钮的可见文字分全称与短称两枚：顶栏放得下时写全称
+   （中文 / 中文/EN / EN），440px 以下「中文/EN」比「EN」宽约 30px，
+   会把主题钮挤出屏幕（390 实测），这一档换成短称「中英」。
+   title / aria-label 始终是完整说法，短称只是窄屏的可见文字。 */
+.lang-btn .lg-short { display: none; }
+@media (max-width: 440px) {
+  .lang-btn .lg-full { display: none; }
+  .lang-btn .lg-short { display: inline; }
+  .lang-btn { padding: 0 6px; }
+}
+
+/* ---------- 中英并列（中文/En 档） ---------- */
+/* 中文在前，英文在后：英文压暗一档，只作对照，不抢中文的视线。
+   用透明度而不是改颜色：主色按钮、选中态这类有底色的地方，
+   换成固定颜色会糊在底色上看不清。
+   .bi-en 跟中文同一行（按钮、标签、目录这类短文案）；
+   .bi-en-block 另起一段（标题、正文这类长文案，上下对着看更省事）。 */
+.bi-en { opacity: .8; margin-left: .45em; }
+.bi-en-block { display: block; margin: 5px 0 0; opacity: .72; }
+.card-title .bi-en-block { font-size: .9em; font-weight: 600; }
+/* 正文里的英文另起一段并用虚线分隔：两版一眼分得开，又不至于把卡片撑太散 */
+.variant-body .bi-en-block {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+}
+/* 引导区：英文另起一行并压小，别把首屏撑满 */
+.hero h1 .bi-en { display: block; font-size: .6em; line-height: 1.3; margin-left: 0; }
+.hero-desc .bi-en { display: block; margin: 5px 0 0; }
+/* 侧栏分区名在双语档里摆两行：英文另起一行，中文不再被挤到折行；
+   条数仍旧留在中文那一行的右侧 */
+html[data-lang="both"] .cat-head { flex-wrap: wrap; }
+html[data-lang="both"] .cat-head .bi-en { flex-basis: 100%; margin-left: 0; order: 1; }
+html[data-lang="both"] .cat-head .sec-n { order: 0; }
+/* 侧栏分类名在双语档里摆两行：英文另起一行，名字不再被省略号截掉 */
+html[data-lang="both"] .cat-link .cn { white-space: normal; }
+html[data-lang="both"] .cat-link .cn .bi-en { display: block; margin-left: 0; font-size: .9em; }
+html[data-lang="both"] .card-category .category-name { white-space: normal; }
+html[data-lang="both"] .card-category .bi-en { display: block; margin-left: 0; }
 .icon-btn {
   position: relative; width: 38px; height: 38px; display: grid; place-items: center;
   border: 1px solid transparent; border-radius: 10px;
@@ -198,7 +251,8 @@ html[lang="en"] .brand { flex-basis: 220px; }
 /* ---------- 首页引导 ---------- */
 .hero {
   position: relative; max-width: var(--page-w); margin: 0 auto;
-  padding: 34px 28px 30px; display: grid;
+  padding: 34px max(28px, env(safe-area-inset-right)) 30px max(28px, env(safe-area-inset-left));
+  display: grid;
   grid-template-columns: minmax(0, 1fr) 340px; align-items: center; gap: 40px;
 }
 .eyebrow {
@@ -209,8 +263,11 @@ html[lang="en"] .brand { flex-basis: 220px; }
 .eyebrow > b { font: inherit; }
 .hero h1 { margin: 0; font-size: clamp(27px, 2.7vw, 38px); line-height: 1.3; letter-spacing: -1px; }
 .hero h1 span { display: block; color: var(--accent-fg); }
+/* 按行宽均衡排版：窄屏上「下一次对话，从把需求说清楚开始」原本会在行尾
+   留下「楚开始」这样的孤字行，均衡后两行长度接近，看着才是一句 */
+.hero h1 > span { text-wrap: balance; }
 .hero h1 .hero-title-main { display: inline; color: inherit; }
-.hero-desc { margin: 10px 0 0; color: var(--fg-dim); font-size: 14.5px; line-height: 1.8; }
+.hero-desc { margin: 10px 0 0; color: var(--fg-dim); font-size: 14.5px; line-height: 1.8; text-wrap: pretty; }
 .hero-panel {
   position: relative; overflow: hidden; padding: 19px 22px 13px;
   border: 1px solid var(--accent-line); border-radius: 18px;
@@ -238,7 +295,8 @@ html[lang="en"] .brand { flex-basis: 220px; }
 
 /* ---------- 主布局与分类 ---------- */
 .layout {
-  max-width: var(--page-w); margin: 0 auto; padding: 0 28px 64px;
+  max-width: var(--page-w); margin: 0 auto;
+  padding: 0 max(28px, env(safe-area-inset-right)) 64px max(28px, env(safe-area-inset-left));
   display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); gap: 30px; align-items: start;
 }
 .sidebar {
@@ -295,7 +353,12 @@ html[lang="en"] .brand { flex-basis: 220px; }
 .main { min-width: 0; scroll-margin-top: 92px; }
 .content-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin: 3px 0 20px; }
 .result-info { margin-right: 4px; }
-.result-info h2 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -.2px; }
+.result-info h2 {
+  margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -.2px;
+  /* 双语档的标题是「中文 / English」一整句。挤不下时按行宽均衡排，
+     不让末尾只剩一个孤零零的英文单词 */
+  text-wrap: balance;
+}
 .stat { margin: 4px 0 0; color: var(--fg-mute); font-size: 12.5px; }
 .stat b { color: var(--fg-dim); font-weight: 600; }
 .seg {
@@ -311,7 +374,9 @@ html[lang="en"] .brand { flex-basis: 220px; }
 .seg-btn.is-on { background: var(--accent-soft); color: var(--accent-fg); box-shadow: inset 0 0 0 1px var(--accent-line); }
 /* 右侧控制组：排序开关 + 三个操作按钮。排序归到这一组，
    左侧只留「当前视图 + 条数」，视线从左到右是「看什么 → 怎么排 → 做什么」 */
-.toolbar-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+/* 允许这一组换行：双语档的按钮比中文宽一倍，排不下时换到第二行，
+   而不是把整页撑出横向滚动条 */
+.toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-left: auto; }
 .toolbar-actions .seg { margin-right: 3px; }
 .btn {
   min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -397,15 +462,34 @@ html[lang="en"] .brand { flex-basis: 220px; }
 }
 .filter-label svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .filter-chip {
-  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%;
   padding: 3px 7px 3px 9px; border: 1px solid var(--accent-line); border-radius: 999px;
   background: var(--accent-soft); color: var(--fg-dim); font-size: 12.5px; cursor: pointer; transition: .15s;
 }
-.filter-chip .fk { color: var(--fg-dim); font-size: 11.5px; }
-.filter-chip .fv { color: var(--accent-fg); font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.filter-chip .fx { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .75; flex: 0 0 auto; }
+/* 条件 chip 分三段：名称（关键词 / 标签）、值、删除叉。
+   值放不下时在 chip 内部换行，不截成省略号——截掉了就看不出筛的是哪一条；
+   名称不换行，「关键词」不能被拆成「关键 / 词」 */
+.filter-chip .fk { color: var(--fg-dim); font-size: 11.5px; white-space: nowrap; flex: 0 0 auto; }
+.filter-chip .fv {
+  color: var(--accent-fg); font-weight: 550;
+  flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere;
+}
+.filter-chip .fx {
+  width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  opacity: .75; flex: 0 0 auto; margin-top: 3px;   /* 与第一行文字对齐 */
+}
 .filter-chip:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .filter-chip:hover .fx { opacity: 1; }
+/* 范围一组：单选。选项的样子跟别的 chip 一样，不因为「没选中」就变样；
+   选中哪个，靠它自己压深一点标出来。 */
+.filter-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+/* 范围 chip：中英两段放不下时，英文整体换到下一行，不从词中间断开 */
+.filter-scope { flex-wrap: wrap; padding: 3px 10px; }
+.filter-scope .bi-zh, .filter-scope .bi-en { white-space: nowrap; }
+.filter-scope.is-on {
+  border-color: var(--accent); color: var(--accent-fg); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -450,7 +534,11 @@ html[lang="en"] .brand { flex-basis: 220px; }
   display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
   padding: 3px 9px; border: 1px solid var(--line-soft); border-radius: 999px;
   background: var(--bg-elev); color: var(--fg-dim); font-size: 12.5px; line-height: 1.7;
-  cursor: pointer; transition: .13s; white-space: nowrap;
+  cursor: pointer; transition: .13s;
+  /* 允许换行：chip 里中英并列档要塞中文名 + 英文名 + 条数，
+     nowrap 下文字宽度翻倍，而 max-width: 100% 只夹住盒子不夹住文字，
+     文字会溢出来压到相邻 chip 上（窄屏最明显）。换行后盒子包得住内容。 */
+  white-space: normal;
 }
 .map-chip .cc {
   min-width: 16px; text-align: center; border-radius: 4px; padding: 0 3px;
@@ -461,6 +549,19 @@ html[lang="en"] .brand { flex-basis: 220px; }
   color: var(--accent-fg); border-color: var(--accent-line); background: var(--accent-soft);
 }
 .map-chip:hover .cc { color: var(--accent-fg); background: var(--accent-soft); }
+/* 当前所在的分类：目录一直在，标出是哪一个，换分类直接点别的 */
+.map-chip.is-on {
+  color: var(--accent-fg); border-color: var(--accent); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.map-chip.is-on .cc { color: var(--accent-fg); background: var(--accent-soft); }
+/* 分类页目录末尾的「全部分类」入口：回到摆着整份目录的那页 */
+.all-map-all {
+  flex: 0 0 auto; margin-left: 2px; padding: 2px 9px;
+  border: 1px solid var(--line-soft); border-radius: 999px; background: var(--bg-elev);
+  color: var(--fg-mute); font-size: 12px; transition: .13s;
+}
+.all-map-all:hover { color: var(--accent-fg); border-color: var(--accent-line); background: var(--accent-soft); }
 /* 目录下面的一行：说明卡片是随机顺序，并给一个重换的入口 */
 .all-random {
   display: flex; align-items: baseline; gap: 10px;
@@ -537,6 +638,11 @@ html[lang="en"] .brand { flex-basis: 220px; }
 }
 .tag::before { content: "#"; margin-right: 2px; opacity: .9; }
 .tag:hover { color: var(--accent-fg); border-color: var(--accent-line); background: var(--accent-soft); }
+/* 正在按这个标签筛选 */
+.tag.is-on {
+  color: var(--accent-fg); border-color: var(--accent); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
 .card-note {
   margin: 11px 0 0; padding: 7px 10px; border-left: 2px solid var(--line);
   border-radius: 0 8px 8px 0; background: var(--bg-elev);
@@ -545,9 +651,13 @@ html[lang="en"] .brand { flex-basis: 220px; }
 .variant { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line-soft); }
 .variant-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
 .variant-label {
-  display: flex; align-items: center; gap: 7px;
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
   color: var(--fg-mute); font-size: 11.5px; font-weight: 650; letter-spacing: .9px;
 }
+/* 标签里的中英各自是一整个称呼，不许从中间断开：窄屏上「简洁表达」会被拆成
+   「简洁表 / 达」，英文的 Short version 也会断在词中间。
+   整段放不下时让英文整体换到下一行，而不是把词拆碎 */
+.variant-label .bi-zh, .variant-label .bi-en { white-space: nowrap; }
 .variant-label::before { content: ""; width: 11px; height: 1px; background: currentColor; opacity: .8; }
 .variant-actions { display: flex; align-items: center; gap: 5px; margin-left: auto; }
 .variant-body {
@@ -702,11 +812,14 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   /* 平板竖屏也是上下堆叠，引导区原本要占掉整屏（约 400px），卡片全被推到折叠线以下。
      统计面板收成一条细带，与手机端同一套做法，首屏就能露出卡片 */
   .hero-panel { padding: 11px 15px; border-radius: 12px; }
-  .hero-stats { display: flex; align-items: baseline; justify-content: space-between; }
+  .hero-stats { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
   .hero-stats > div { flex-direction: row; align-items: baseline; gap: 5px; }
   .hero-stats > div + div { margin-left: 0; padding-left: 12px; }
   .hero-stats strong { font-size: 18px; letter-spacing: -.3px; }
   .hero-stats span { margin-top: 0; font-size: 12px; }
+  /* 细条里的英文标签另起一行并压小：英文比中文宽，
+     三项横排时会把细条撑得比面板还宽，末尾的数字被挤出屏幕 */
+  .hero-stats span .bi-en { display: block; margin-left: 0; font-size: 11px; line-height: 1.25; }
   .hero-panel > p { margin-top: 9px; padding-top: 8px; }
   /* 页首目录改成一行一分区、chips 横向滚动：分类若全部换行排，平板竖屏要占掉整屏，
      用户滚不到卡片就没了。窄屏上侧栏抽屉仍然兜底全部分类，这里只给入口 */
@@ -718,10 +831,17 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
     padding-bottom: 1px; -webkit-overflow-scrolling: touch;
   }
   .all-map-chips::-webkit-scrollbar { display: none; }
-  .all-map-chips .map-chip { flex: 0 0 auto; }
+  .all-map-chips .map-chip {
+    /* chip 按内容取宽。max-width: 100% 会把它压到容器宽，
+       里面的文字是 nowrap，溢出了胶囊本身——双语档下每个 chip 都在漏字 */
+    flex: 0 0 auto; max-width: none;
+  }
 }
 @media (max-width: 680px) {
-  .topbar-inner { height: auto; min-height: 66px; padding: 11px 16px; flex-wrap: wrap; gap: 10px 12px; }
+  .topbar-inner {
+    height: auto; min-height: 66px; flex-wrap: wrap; gap: 10px 12px;
+    padding: 11px max(16px, env(safe-area-inset-right)) 11px max(16px, env(safe-area-inset-left));
+  }
   .brand { flex: 0 1 auto; }
   html[lang="en"] .brand { flex: 0 1 auto; }
   .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
@@ -732,9 +852,12 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   #search { height: 40px; }
   .topbar-actions { margin-left: auto; gap: 2px; }
   .icon-btn { width: 35px; height: 35px; }
-  .lang-btn { width: 40px; height: 35px; }
+  .lang-btn { min-width: 40px; height: 35px; padding: 0 7px; }
   /* 手机端把引导区收紧：首屏尽量留给内容，不用先滚过一整屏介绍 */
-  .hero { padding: 20px 16px 18px; gap: 14px; }
+  .hero {
+    padding: 20px max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left));
+    gap: 14px;
+  }
   .hero h1 { font-size: 25px; letter-spacing: -.6px; }
   .hero-desc { margin-top: 8px; font-size: 13.5px; line-height: 1.75; }
   /* 统计面板收成一行细条：三个数字横排，不再占一整块卡片的高度，
@@ -755,13 +878,24 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   #btn-custom:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .filter-bar { margin: -4px 0 16px; padding: 8px 10px; }
   .to-top { right: 14px; bottom: 16px; width: 38px; height: 38px; }
-  .layout { padding: 0 16px 45px; }
+  .layout {
+    padding: 0 max(16px, env(safe-area-inset-right)) 45px max(16px, env(safe-area-inset-left));
+  }
   .content-toolbar { margin-top: 0; gap: 12px; }
   .main, .card { scroll-margin-top: 128px; }
   .result-info { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .result-info h2 { font-size: 17px; }
   .stat { margin: 0; text-align: right; }
-  .toolbar-actions { order: 2; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  /* 轨道用 minmax(0, 1fr) 而不是 1fr：1fr 的下限是内容的 min-width，
+     双语档的标签一长，轨道就被撑到比容器还宽，整格往左溢出，
+     按钮会被切在屏幕外（看不见也点不着） */
+  .toolbar-actions {
+    order: 2; width: 100%; margin-left: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px; justify-content: start;
+  }
+  /* 按钮与排序胶囊允许被轨道压窄，配合上面的轨道下限一起兜住 */
+  .toolbar-actions .btn, .toolbar-actions .seg, .toolbar-actions .seg-btn { min-width: 0; }
   .toolbar-actions .btn { padding-left: 8px; padding-right: 8px; }
   /* 两行两列：上排复制设置 / 导入导出，下排新建 / 排序开关。
      排序开关收成右侧的小胶囊，不再占满一整行 */
@@ -772,6 +906,18 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
     grid-column: 2; grid-row: 2; justify-self: end; align-self: stretch; margin-right: 0;
   }
   .seg-btn { width: 100%; }
+  /* 双语档：按钮格只有屏幕一半宽，中英挤在一行放不下。
+     英文另起一行并压小，中文那一行保持原样 */
+  html[data-lang="both"] .toolbar-actions .btn > span {
+    display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0;
+  }
+  html[data-lang="both"] .toolbar-actions .seg-btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  }
+  html[data-lang="both"] .toolbar-actions .btn > span .bi-en,
+  html[data-lang="both"] .toolbar-actions .seg-btn .bi-en {
+    margin-left: 0; font-size: 11.5px; line-height: 1.3; opacity: .72;
+  }
   .copy-options-grid { grid-template-columns: 1fr; }
   .copy-panel { padding: 15px; }
   /* 触屏目标加高：seg 胶囊、筛选 chips 在手机上从 ~27px 提到 ~34px，点按不易脱靶 */
@@ -784,24 +930,53 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   .grid { grid-template-columns: 1fr; gap: 13px; }
   .card { padding: 17px 16px 13px; border-radius: 14px; }
   .card:hover { transform: none; }
-  .modal { padding: 12px; align-items: end; }
+  /* 弹窗在手机上是从底部升起的面板，底边要避开手势条 */
+.modal { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); align-items: end; }
   .modal-card { max-height: 92vh; border-radius: 17px; }
   .modal-head, .modal-body { padding-left: 17px; padding-right: 17px; }
   .modal-foot { padding: 12px 17px; }
   .keys { gap: 11px 13px; }
 }
+
+@media (max-width: 560px) {
+  /* 标题与统计并排会互相挤：中英标题占掉一半，统计被压成两行还贴着右边。
+     改成上下两行，各占满一行 */
+  html[data-lang="both"] .result-info { flex-direction: column; align-items: flex-start; gap: 3px; }
+  html[data-lang="both"] .stat { text-align: left; }
+  /* 面板头：说明文字与「恢复默认」并排时，说明会被压成一条窄柱
+     （双语档的按钮更宽，320px 下只剩 90px），排不下就让按钮换到下一行 */
+  .copy-panel-head { flex-wrap: wrap; gap: 8px; }
+  .copy-panel-head > div { flex: 1 1 220px; min-width: 0; }
+  /* 页首目录：分区名与 chips 不再并排。英文档与双语档的分区名要占掉一半宽度，
+     chips 只剩 130px，连一个 chip 都放不下。分区名独占一行，chips 横着滚。
+     中文档的分区名只有四个字，并排也放得下，保持原来的一行一区 */
+  html[data-lang="en"] .all-map-row,
+  html[data-lang="both"] .all-map-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  html[data-lang="en"] .all-map-sec,
+  html[data-lang="both"] .all-map-sec { min-width: 0; }
+}
 @media (max-width: 390px) {
-  .topbar-inner { padding-left: 12px; padding-right: 12px; }
+  .topbar-inner {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
   .brand { gap: 8px; }
   .brand-mark { width: 32px; height: 32px; }
   .brand-mark img { width: 32px; height: 32px; }
   .topbar-actions .icon-btn { width: 32px; }
-  .topbar-actions .lang-btn { width: 36px; }
+  .topbar-actions .lang-btn { min-width: 36px; padding: 0 6px; }
   html[lang="en"] .brand-text { display: none; }
-  .hero, .layout { padding-left: 13px; padding-right: 13px; }
-  /* 窄屏再收一点：副标题 15 个字正好排一行，不留孤字 */
+  /* 双语档的窄屏：品牌只留中文那一份，否则顶栏会被撑成三行。
+     选择器要与上面那条一致（strong .bi-en），否则窄屏这条会被盖不过 */
+  html[data-lang="both"] .brand-text strong .bi-en { display: none; }
+  .hero, .layout {
+    padding-left: max(13px, env(safe-area-inset-left));
+    padding-right: max(13px, env(safe-area-inset-right));
+  }
+  /* 窄屏再收一点：标题的副句在 24px 下排不进一行，靠 text-wrap: balance
+     均衡成两行，不在行尾留下「楚开始」那样的孤字 */
   .hero h1 { font-size: 24px; letter-spacing: -.8px; }
-  .toolbar-actions { grid-template-columns: 1fr 1fr; }
+  .toolbar-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .option-row { align-items: flex-start; }
   .select-option { flex-direction: column; }
   .select-option select { width: 100%; flex-basis: 32px; }
@@ -817,7 +992,7 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   .topbar-inner { gap: 8px; }
   .topbar-actions { gap: 0; }
   .topbar-actions .icon-btn { width: 30px; height: 33px; }
-  .topbar-actions .lang-btn { width: 34px; height: 33px; }
+  .topbar-actions .lang-btn { min-width: 34px; height: 33px; padding: 0 5px; }
   .brand-text strong { font-size: 14px; }
 }
 @media (max-width: 330px) {
@@ -825,14 +1000,34 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
   .brand-text { display: none; }
 }
 
+/* 手指比鼠标粗：卡片上的小圆钮与标签按鼠标的尺寸不好点，
+   触屏上把这些点按目标加高一档（用 pointer 而不是宽度判断，
+   平板与触屏笔记本同样适用） */
+@media (pointer: coarse) {
+  .card-tool { width: 34px; height: 34px; }
+  .copy-btn { min-height: 34px; }
+  .tag { padding: 6px 10px; }
+  .map-chip { padding: 6px 10px; }
+  .filter-chip { padding: 6px 10px 6px 12px; }
+  .card-foot .edit-btn, .card-foot .delete-btn { min-height: 30px; }
+}
+
 /* 手机横屏：视口很矮（375–430px），竖屏那套「顶栏两行 + 引导区一整屏」会把首屏
    全部占光，用户要滚两下才见到提示词。这里把搜索框收回顶栏一行，
    引导区改成左右两栏并压紧，横屏首屏也能直接看到内容 */
 @media (orientation: landscape) and (max-height: 520px) {
-  .topbar-inner { flex-wrap: nowrap; min-height: 0; padding: 8px 16px; }
+  .topbar-inner {
+    flex-wrap: nowrap; min-height: 0;
+    padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  }
   .search-wrap { order: 0; flex-basis: auto; }
   #search { height: 36px; }
-  .hero { grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; padding: 14px 20px 10px; align-items: center; }
+  /* 右侧面板给到 280px：双语档的三个统计（数字 + 中英标签）挤在 250px 里
+     要折成两行，给宽一点才能排成一条细带 */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: center;
+    padding: 14px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
+  }
   .eyebrow { margin-bottom: 6px; }
   .hero h1 { font-size: 21px; letter-spacing: -.6px; }
   .hero-desc { margin-top: 6px; font-size: 12.5px; line-height: 1.6; }

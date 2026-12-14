@@ -1,62 +1,74 @@
 {
   "category": {
     "name": "Teaching and Learning",
-    "desc": "Concept explanations and comparisons, plain-language explanations, question writing and problem solving, guided paper reading, learning assessment and study paths, and flashcards"
+    "desc": "Explaining something and making sure it is learned: the concept explanations and the distinctions, the questions with the worked answers, the guided solving, the guided paper reading and the reading notes, the check of what has been learned, the learning path, and the memory cards"
   },
   "prompts": {
     "p170": {
       "title": "Explain a Concept Clearly",
       "tags": ["Explanation", "Teaching", "Concepts"],
-      "short": "Explain a concept in accessible language: start with an intuitive analogy, then give a precise definition and positive and negative examples.",
-      "content": "Help learners build intuition before mastering a rigorous definition. Begin with an analogy grounded in familiar experience, then give a precise definition, explain any symbols used, and provide concrete positive and negative examples. Explain where the analogy breaks down. Deliver an explanatory write-up, a summary of relationships between concepts, and one self-test question with a worked explanation."
+      "short": "Explain a concept in plain language: analogy first, then the definition and positive and negative examples.",
+      "content": "Let the learner get an intuition first and only then the precise definition. Start from an analogy drawn from everyday experience, then give the real definition, explain any symbols that show up, and add concrete positive and negative examples, saying where the analogy stops working. Deliver the teaching script, a short summary of how the concepts relate, and one self-test question with its worked answer."
     },
     "p174": {
       "title": "Distinguish Commonly Confused Concepts",
       "tags": ["Concepts", "Comparison", "Commonly Confused"],
-      "short": "Distinguish two commonly confused concepts through definitions, criteria, use cases, points of confusion, and memory anchors.",
-      "content": "Make it possible to tell two commonly confused concepts apart the next time they appear. When no pair is specified, first choose the two concepts that are easiest to confuse and explain why they were picked. Define both using the same criteria and state their necessary conditions. Use positive examples and boundary cases with identical inputs to show when they are equivalent and when they differ. Deliver a comparison table, examples, and memory anchors, listing situations that require contextual interpretation."
+      "short": "Separate two easily mixed-up concepts by definition, the acceptance criteria, use cases, and memory hooks.",
+      "content": "Make it possible to tell these two apart the next time they show up. If you are not told which pair, pick the two that get confused most often and say why you picked them. Define both with the same acceptance criteria and their necessary conditions, then use examples and edge cases to show when they are the same and when they are not. Deliver the comparison table, the examples, and the memory hooks, plus the cases that need context before you can decide."
     },
     "p-9a03d7f3395a367c": {
       "title": "Explain Unclear Content in Plain Language",
       "tags": ["Explanation", "Plain Language", "Rewriting"],
-      "short": "Re-explain a convoluted explanation in plain language, giving the conclusion before the reasons and avoiding jargon.",
-      "content": "Help someone who did not understand the original grasp it in one pass. Identify convoluted wording, missing prerequisites, and stacked jargon in the original explanation, then rewrite it in everyday language, giving the conclusion before the reasons. Add a concrete example if needed. Deliver the revised explanation and note any remaining uncertainties."
+      "short": "Say the awkward explanation again in plain words, conclusion before reasons.",
+      "content": "Make it so someone who did not get it understands in one pass. Point out the parts of the original that are wordy, missing a premise, or buried in jargon, then say it again in everyday language, giving the conclusion before the reasons, and add a concrete example where it helps. Deliver the reworded explanation and the parts that are still uncertain."
     },
     "p171": {
       "title": "Create Practice Questions with Detailed Solutions",
       "tags": ["Questions", "Practice", "Solutions"],
-      "short": "Write a set of practice questions of increasing difficulty for the topic, with step-by-step solutions in a separate section and the common mistakes.",
-      "content": "Create 10 practice questions of increasing difficulty covering the topic's core concepts, basic applications, and integrative reasoning. Provide all given conditions for each question, followed by a step-by-step solution, answer verification, and common mistakes. Deliver a document with questions and answers in separate sections, including an explanation of the difficulty levels."
+      "short": "Write a set of practice questions on the topic in rising difficulty, with the solutions separate and the common mistakes.",
+      "content": "Write 10 practice questions of increasing difficulty, covering the core concepts of the topic, the basic applications, and the combined reasoning. Give all the known conditions first, then the step-by-step solution, the verification of the answer, and the common mistakes people make. Deliver the questions and the answers in separate sections, and explain the difficulty scale."
     },
     "p-9e75832737beddb4": {
       "title": "Guide Independent Step-by-Step Problem Solving",
       "tags": ["Teaching", "Problem Solving", "Guidance"],
-      "short": "Give layered hints based on the problem and my current approach, without directly providing the full answer.",
-      "content": "Use my current approach to identify where I am stuck, and give only one level of hint at a time. First confirm the given conditions, the goal, and the steps already attempted, then adjust the hint level based on my responses. Deliver a hint log and a final review summarizing key misconceptions and transferable methods."
+      "short": "Offer layered hints that follow my line of thinking, and do not lay out the answer.",
+      "content": "Work out from my current approach where I am stuck, then offer one layer of hint at a time. Check the given conditions, the goal, and the steps I have already tried, and use my answer to decide how deep the next hint goes. Deliver the log of hints and a final retrospective that names the key misconceptions and the method I can reuse."
     },
     "p173": {
       "title": "Guide Paragraph-by-Paragraph Paper Reading",
-      "tags": ["Papers", "Explanation", "Guided Reading"],
-      "short": "Guide me through a paper paragraph by paragraph in its original order, asking a question before explaining each passage and advancing one segment at a time.",
-      "content": "Help the reader follow every part of the paper rather than skimming through it. Proceed in the original order, covering only one segment at a time: first check understanding with a question, then explain what the authors are doing, why they are doing it, and the meaning of key formulas and experiments. Deliver a log of questions, an index of formulas and figures, and a summary of understanding."
+      "tags": ["Paper", "Explanation", "Guided Reading"],
+      "short": "Walk me through the paper in order, one passage at a time.",
+      "content": "Keep the reader with the paper at every step instead of skimming to the end. Follow the original order and take one passage at a time: ask what I think it means first, then explain what the authors are doing, why they did it that way, and what the key formulas and experiments actually show. Deliver the questions I asked, an index of the formulas and figures, and a summary of what I ended up understanding."
+    },
+    "p-72490e73f99970af": {
+      "title": "Read a Book and Take Structured Notes",
+      "tags": ["Reading", "Notes", "Method"],
+      "short": "Read it through and pull out the arguments, the evidence, and what to reuse.",
+      "content": "Make the book leave behind something I can use, not just the feeling of having read it. Start with the table of contents and the conclusion to work out what the author set out to answer, then go chapter by chapter through the arguments, the evidence, and the counterexamples, keeping what the author claims apart from what I think. Deliver the structured notes, the list of key points, and the practices worth carrying over."
     },
     "p176": {
       "title": "Assess Learning",
       "tags": ["Learning", "Quiz", "Feedback"],
-      "short": "Test what I am learning through a question-by-question dialogue, asking me to explain my reasoning before giving feedback on each question.",
-      "content": "Assess whether I have truly mastered what I am learning and identify weak concepts. Work through questions one at a time in a dialogue, stopping at 10 questions or 15 minutes. For each question, first ask me to explain my reasoning, then adjust the difficulty based on my answer and probe any gaps. Deliver a question-by-question record identifying where and why errors occurred, along with a list of weak concepts and review recommendations."
+      "short": "Quiz me on what I am learning, one question at a time, ask me to explain first, then give feedback.",
+      "content": "Find out whether I have really got this or whether some concepts are still shaky. Run it as a dialogue, 10 questions or 15 minutes, whichever comes first. For each question, ask me to explain my reasoning first, then adjust the difficulty based on my answer and push on the gaps. Deliver a question-by-question record showing where the mistakes were and why, plus the list of shaky concepts and what to review."
     },
     "p172": {
       "title": "Create a Progressive Learning Path",
       "tags": ["Learning", "Roadmap", "Planning"],
-      "short": "Create a phased learning path based on my current foundation and goals, with exercises, resources, and acceptance criteria.",
-      "content": "Break the gap between my current foundation and learning goal into a phased path. For each phase, specify prerequisites, core concepts, and skills to develop, and provide materials, hands-on projects, and acceptance criteria. Deliver a roadmap and resource list, including the conditions for advancing to the next phase."
+      "short": "Turn my current level and my goal into a staged path with practice, resources, and acceptance criteria.",
+      "content": "Break the gap between where I am now and the learning goal into stages. For each stage, write down the prerequisites, the core concepts, and the skills I still need, and line up the material, the hands-on project, and the acceptance criteria. Deliver the roadmap and the resource list, and say what has to be true before I move to the next stage."
     },
     "p-b705c6440b026d61": {
       "title": "Create Flashcards",
       "tags": ["Memory", "Flashcards", "Review"],
-      "short": "Turn learning material into Q&A cards with one question per card, plus answers and sources.",
-      "content": "Make it possible to self-test and retain key points in spare moments. Organize the learning material into flashcards for repeated self-testing, with each card testing only one point. Make questions specific and answers concise, and include a source or supplementary note. Create comparison cards for similar concepts. Deliver a card list and an importable format, and spot-check the cards to confirm answer accuracy."
+      "short": "Turn the material into question-and-answer cards, one question each, with the answer and where it came from.",
+      "content": "Make it possible to test myself in spare moments and keep the key points. Turn the material into flashcards I can run through again and again, one point per card, with a specific question, a short answer, and the source or an extra note. Put side-by-side concepts on comparison cards. Deliver the card list and the import format, and spot-check a few cards to be sure the answers are right."
+    },
+    "p-aa1da45d28d4022f": {
+      "title": "Create a Learning Tutorial with Examples",
+      "tags": ["Tutorial", "Examples", "Learning"],
+      "short": "Make a tutorial with runnable examples: one idea and one example per lesson.",
+      "content": "Let a new user learn the project one lesson at a time and end up able to use it. Order the lessons from easy to harder, give each lesson one idea and one example file that runs, put the example files in the tutorial folder under the lesson number, and leave an exercise after each lesson. Deliver the tutorial text, the examples directory, and a record of running each lesson, and mark the steps that depend on a specific environment."
     }
   }
 }

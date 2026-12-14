@@ -10,6 +10,15 @@
     python _tools/archive/readme_counts.py           # 重生成
     python _tools/archive/readme_counts.py --check   # 只核对，不改文件
 """
+# --- 归档脚本护栏 -----------------------------------------------------------
+# 这个脚本会改写 src/prompts/（可能重命名分类文件、改写 frontmatter 与条目）。
+# 它属于历史留档，默认不许直接运行：跑一次就可能把库改坏，而且不会报错。
+# 确需重跑时：PROMPT_LIB_ALLOW_ARCHIVE=1 python <脚本>
+import os as _os, sys as _sys
+if _os.environ.get("PROMPT_LIB_ALLOW_ARCHIVE") != "1":
+    _sys.exit("归档脚本会改写 src/prompts/，默认不运行。"
+              "确需运行时设 PROMPT_LIB_ALLOW_ARCHIVE=1 再跑。")
+# ---------------------------------------------------------------------------
 
 import os
 import re
@@ -67,14 +76,13 @@ def collect():
 
 def rewrite(txt, cats):
     """把 txt 里的三处数字换成实际值；分区名与说明文字保持原样。"""
-    sections = []
-    for c in cats:
-        if not sections or sections[-1][0] != c["section"]:
-            sections.append((c["section"], []))
-        sections[-1][1].append(c)
-
+    # 分区按名字聚合，不能按 order 排序后的连续段分组：
+    # 分类的 order 是全库顺序，各分区的分类在 order 上是交错的，
+    # 按连续段分组会让同名分区只剩最后一段，分区条数就会算少。
     total = sum(c["n"] for c in cats)
-    by_section = {sec: sum(i["n"] for i in items) for sec, items in sections}
+    by_section = {}
+    for c in cats:
+        by_section[c["section"]] = by_section.get(c["section"], 0) + c["n"]
 
     # 开头：这里收录了 N 条
     txt = re.sub(r"(这里收录了 )\d+( 条)", lambda m: "%s%d%s" % (m.group(1), total, m.group(2)), txt, count=1)

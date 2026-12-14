@@ -1,56 +1,92 @@
 {
   "category": {
     "name": "Literature Research and Reviews",
-    "desc": "Close-reading notes and comparison tables, literature reviews, novelty searches, report compilation, and reference verification"
+    "desc": "Finding the literature and reviewing it: the notes, the comparison tables, the review with the derivation, the novelty survey, the reference check, the inclusion criteria, the citation threads, the systematic review, and the bias assessment"
   },
   "prompts": {
     "p184": {
       "title": "Close-Read a Paper and Take Structured Notes",
       "tags": ["Literature", "Notes", "Close Reading"],
-      "short": "Close-read this paper and take structured notes covering methods, formulas and assumptions, experiments, and limitations.",
-      "content": "After reading a paper, produce structured notes that can be reused. Record the research question and methods, models and core formulas, and key assumptions, then organize the data and experiments and summarize the conclusions, limitations, and reproducibility. Deliver notes with page references, a glossary, and a list of questions, explaining which aspects could be adapted for other work."
+      "short": "Read the paper closely and take notes on the method, the formulas, the experiments, and the limitations.",
+      "content": "Make sure the paper leaves behind notes I can reuse later. Write down the research question and the method, the models and the core formulas, and the assumptions they rely on, then sort out the data and the experiments and summarize the conclusions, the limitations, and what can be reproduced. Deliver the notes with page numbers, a glossary, and my open questions, and say which parts are worth borrowing."
     },
     "p185": {
       "title": "Create a Literature Comparison Table",
       "tags": ["Literature", "Comparison", "Review"],
-      "short": "Compare this set of papers by research question, methods, data, conclusions, and limitations, citing the source of every judgment.",
-      "content": "Use one table to show what each paper in this set does and what remains unresolved. First compare research questions, methods, and data, then compare core conclusions, limitations, and reproducibility. Cite the paper and specific location supporting every judgment. Deliver the complete table and a citation index, summarizing consensus, disagreements, and conclusions that cannot be compared directly."
+      "short": "Compare the problems, the methods, the data, the conclusions, and the limitations across these papers, and cite each judgment.",
+      "content": "One table should show what each of these papers did and what is still missing. Compare the research questions, methods, and data first, then the main conclusions, the limitations, and the reproducibility, and cite the paper and the exact spot for every judgment you make. Deliver the full table and a citation index, and summarize where they agree, where they disagree, and which conclusions cannot be compared directly."
     },
     "p177": {
       "title": "Write a Literature Review with Derivations",
       "tags": ["Literature", "Review", "Derivations"],
-      "short": "Write a review of a research direction with consistent notation and equation numbering, providing independently checkable derivations for key conclusions.",
-      "content": "Let the reader finish the review knowing which conclusions in this direction hold and which are still disputed. Write out the search scope and the screening criteria, unify the symbols and formula numbering, organise the review by question, and give a reproducible derivation with its conditions for each key conclusion. Deliver the review text, the reference table, and the index of derivations."
+      "short": "Write the review around the research direction, with one set of symbols, and show the working for the key claims.",
+      "content": "Let the reader finish knowing which conclusions in this direction hold up and which are still argued about. State the search scope and the screening criteria, keep the symbols and the equation numbering consistent, organize the text by question, and for each key conclusion show the derivation and the conditions it needs. Deliver the review text, the reference table, and the index of derivations."
     },
     "p179": {
       "title": "Fill Evidence Gaps and Correct Unsupported Citations",
-      "tags": ["Literature", "Research", "Argumentation"],
-      "short": "Find logical leaps and claims unsupported by their citations, add evidence from real literature, and rewrite the wording.",
-      "content": "Ensure every link in the argument is supported by real literature. Read the full text to locate logical leaps and claims that their citations do not support. Search for and read relevant literature to add evidence, and revise the wording to distinguish existing work from this paper's contributions. Deliver a revised draft and a citation change log with sources for every change, separately listing conclusions that still lack evidence."
+      "tags": ["Literature", "Research", "Argument"],
+      "short": "Find the logical jumps and the citations that do not hold up, then add real sources and fix the wording.",
+      "content": "Make every link in the argument rest on a real paper. Read the whole thing and find the places where the logic jumps or where the cited paper does not support the claim, then go find and read literature that does, and rewrite the wording so that prior work and this paper's own contribution stay distinct. Deliver the revised draft and a list of every citation change with its source, and separately list the conclusions that still have no evidence."
     },
     "p181": {
       "title": "Conduct a Novelty Search of Related Work",
       "tags": ["Literature", "Novelty Search", "Innovation"],
-      "short": "Investigate whether similar research already exists, compare questions, methods, and evidence, and identify defensible contributions.",
-      "content": "Determine whether the same or closely related research already exists. Record search queries, the time range, and selection criteria, and compare research subjects, key assumptions, and strength of evidence item by item. Deliver a cited novelty-search report and a comparison table of the closest work, identifying defensible entry points and directions requiring further verification."
+      "short": "Check whether similar work exists, compare its questions, methods, and evidence, and say which contribution holds up.",
+      "content": "Find out whether the same or a very similar study already exists. Write down the search strings, the time range, and the screening rules, then compare the research subjects, the key assumptions, and the strength of the evidence one by one. Deliver the novelty report with citations and a comparison table against the closest work, pointing out the angles that hold up and the directions that still need an audit."
     },
     "p182": {
       "title": "Survey the Landscape of the Field",
       "tags": ["Research", "Review", "Frontier"],
-      "short": "Investigate mainstream methods, representative work, controversies, and trends in a selected field, producing a cited report.",
-      "content": "Help researchers choosing a topic see which questions and controversies remain unresolved in the field. Conduct a landscape review with clearly defined boundaries, covering mainstream methods and representative work. Organize unresolved questions, controversies, and trends, and compare assumptions and evidence using consistent dimensions. Deliver a structured report, verifiable citations, and a timeline of key work."
+      "short": "Survey the mainstream methods, the key papers, the open disputes, and where the field is heading.",
+      "content": "Help someone picking a topic see what the field still lacks and which approaches are argued about. Draw the boundary of the field first, cover the mainstream methods and the representative work, compare each study's assumptions and evidence along the same dimensions, then pull out the trends and the open disputes. Deliver the structured report, citations someone can check, and a timeline of the key papers."
     },
     "p183": {
       "title": "Turn Research Materials into a Report",
       "tags": ["Research", "Report", "Code"],
-      "short": "Organize a folder of research materials into a report with accompanying runnable code.",
-      "content": "Turn scattered material into a report with a clear line of argument, and make it visible which inputs are still missing. Read the material folder and build an inventory, extract the research questions, algorithms, data, and experimental conclusions, and check whether the material is complete. Deliver the report, runnable code, and a table comparing the material coverage, marking the missing inputs and the steps that cannot be reproduced."
+      "short": "Turn the folder of material into a report, with code that actually runs.",
+      "content": "Turn scattered material into a report with a clear line of argument, and show what inputs are still missing. Read through the folder and build an inventory, pull out the research questions, the algorithms, the data, and the experimental results, and check whether anything is missing. Deliver the report, the runnable code, and a table mapping the material onto the claims, marking the missing inputs and the steps nobody could reproduce."
     },
     "p180": {
       "title": "Verify References for Authenticity and Relevance",
-      "tags": ["Literature", "Verification", "Integrity"],
-      "short": "Verify each reference's authenticity, correct erroneous details, and mark anything that cannot be confirmed for further checking.",
-      "content": "Ensure every reference actually exists and can be located. Compare authors, years, and publication details and verify links; remove entries unrelated to the argument. Deliver the verified bibliography and an item-by-item log, stating the reasons for corrections, replacements, and items requiring manual confirmation."
+      "tags": ["Literature", "Checking", "Integrity"],
+      "short": "Check that every reference is real and actually supports the sentence citing it.",
+      "content": "Make sure every reference exists and really supports the sentence that cites it. Settle the acceptance criteria before you start, then go back to the original and check the author, the year, the source, and the pages, sorting each one into real and supporting, real but not supporting, or not found at all, and do not call one fake just because you could not reach the original. Deliver the reference list and the verdict on each entry, along with what to change and what still needs confirming."
+    },
+    "p-89590d68be4abb71": {
+      "title": "Screen the Literature Against Inclusion Criteria",
+      "tags": ["Literature", "Screening", "Review"],
+      "short": "Screen every paper against the inclusion and exclusion criteria and write down why I kept or dropped it.",
+      "content": "Give the review a screening trail someone can follow later. Fix the inclusion and exclusion rules before you start, then judge each paper as in, out, or undecided, writing the reason for every call and anything you are still unsure about. Deliver the screening table, the summary of why things were dropped, and the list of undecided papers."
+    },
+    "p-05f55b2b47956936": {
+      "title": "Map the Citation Lineage",
+      "tags": ["Literature", "Citations", "Lineage"],
+      "short": "Follow the citation links to find where this line of work starts, where it turns, and where it stands now.",
+      "content": "Keep the related work from being just a list sorted by year. Map how the core papers cite and get cited by each other, mark the founding work, the conclusions that later papers corrected, and the current frontier. Deliver the lineage map, a note on what each turning point changed, and the citation behind every claim."
+    },
+    "p-b5c7077da749de65": {
+      "title": "Compress a Set of Papers onto One Page",
+      "tags": ["Literature", "Summary", "Reporting"],
+      "short": "Squeeze these papers onto one page: the conclusions, the evidence strength, the open disputes, and the gaps.",
+      "content": "Give the group meeting or the talk a single page that carries the argument. Pick out the conclusions these papers share, where they disagree most, what is missing methodologically, and which claims still do not stand, compress it all onto one page, and mark where each statement comes from. Deliver the one-page summary, the list of points of contention, and the list of gaps."
+    },
+    "p-da43c0158c9cf90e": {
+      "title": "Give the Review an Argument to Follow",
+      "tags": ["Literature", "Review", "Argument"],
+      "short": "Decide what the review argues first, then pick the papers and order them along that line.",
+      "content": "Stop the review from being a list of papers. Write in a sentence or two what the review argues and which way it pushes, then choose the papers along that line and put them in order from the background to the open disputes. Deliver the argument, the order of the papers, and the reason each excluded paper was left out."
+    },
+    "p-2e05284755181cf2": {
+      "title": "Run a Systematic Review",
+      "tags": ["Systematic Review", "Search", "Screening"],
+      "short": "Follow the systematic review conventions for the search, the screening, and the flow diagram, and leave an auditable ledger.",
+      "content": "Take a study through the whole systematic review, following its conventions. Say which databases you searched, the search strings, the date range, and the inclusion and exclusion rules, record how many records were excluded at each stage and draw the flow diagram, and write the reason each study was kept or dropped. Deliver the search record, the screening ledger, and the flow diagram."
+    },
+    "p-be2e41e86e9a0092": {
+      "title": "Assess the Risk of Bias in Included Studies",
+      "tags": ["Bias", "Assessment", "Audit"],
+      "short": "Rate the bias risk of each study with the agreed tool, and do not soften the rating.",
+      "content": "Work out how much each included study can be trusted. Settle on the risk-of-bias tool and the rating criteria before you start, then rate each study domain by domain and write down the reason, and do not relax the rating because the conclusion looks favorable. Deliver the per-study rating table, the detail for each domain, and the overall risk conclusion."
     }
   }
 }

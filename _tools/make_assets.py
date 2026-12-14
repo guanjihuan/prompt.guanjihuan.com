@@ -71,7 +71,72 @@ def spark(draw, cx, cy, r, color):
     draw.polygon(pts, fill=color)
 
 
-def make_og(path, total=324, cats=33, sections=5):
+# 分享预览图上的文字：中文版与英文版各一套。
+# 英文页有独立的地址（/en/），分享出去的卡片不能还顶着中文标题与中文统计标签。
+OG_TEXT = {
+    "zh": {
+        "title": "GUAN 提示词库",
+        "subtitle": "PROMPT LIBRARY",
+        "line1": "常用智能体提示词 · 分类检索 · 一键复制",
+        "line2": "从工程实现到学术写作，按场景归类整理；搜索即取、复制即用。",
+        "stats": ("条提示词", "个分类", "个场景"),
+    },
+    "en": {
+        # 品牌块与中文版一致（英文页顶栏也是「GUAN 提示词库 / PROMPT LIBRARY」，
+        # 品牌名是专名不翻译），换的是主张与统计标签
+        "title": "GUAN 提示词库",
+        "subtitle": "PROMPT LIBRARY",
+        "line1": "Agent prompts by scenario · Search · Copy",
+        "line2": "Field-tested prompts from software engineering to academic writing.",
+        "stats": ("Prompts", "Categories", "Sections"),
+    },
+}
+
+
+def og_counts_meta(total, cats, sections, lang="zh"):
+    """预览图里记的统计数字（写进 PNG 的 tEXt 块）。
+
+    缺 Pillow 时构建会沿用旧图，那张图上的条数可能早就过期了，
+    而分享卡片看不出异样。把数字记进图片里，就能查出它是不是当前的。
+    """
+    return "total=%d;cats=%d;sections=%d;lang=%s" % (total, cats, sections, lang)
+
+
+def read_og_counts(path):
+    """从 PNG 里读回统计数字；读不到返回 None。
+
+    自己解 PNG 的 tEXt 块，不用 Pillow：缺 Pillow 的机器上正需要它来判断
+    手上那张图是不是过期的。
+    """
+    try:
+        with open(path, "rb") as fh:
+            blob = fh.read()
+    except OSError:
+        return None
+    if not blob.startswith(b"\x89PNG\r\n\x1a\n"):
+        return None
+    pos = 8
+    while pos + 8 <= len(blob):
+        length = int.from_bytes(blob[pos:pos + 4], "big")
+        ctype = blob[pos + 4:pos + 8]
+        data = blob[pos + 8:pos + 8 + length]
+        if ctype == b"tEXt":
+            key, _, val = data.partition(b"\x00")
+            if key == b"promptlib_counts":
+                out = {}
+                for part in val.decode("latin-1").split(";"):
+                    if "=" in part:
+                        k, v = part.split("=", 1)
+                        out[k] = v
+                return out
+        if ctype == b"IEND":
+            break
+        pos += 12 + length
+    return None
+
+
+def make_og(path, total=324, cats=33, sections=5, lang="zh"):
+    text = OG_TEXT.get(lang, OG_TEXT["zh"])
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
@@ -88,16 +153,17 @@ def make_og(path, total=324, cats=33, sections=5):
     rounded(d, (80, 78, 176, 174), 28, ACCENT)
     spark(d, 128, 126, 34, (255, 255, 255))
 
-    d.text((204, 96), "GUAN 提示词库", font=font(FONT_CANDIDATES_BOLD, 62), fill=TEXT)
-    d.text((206, 176), "PROMPT LIBRARY", font=font(FONT_CANDIDATES_REG, 24), fill=MUTED)
+    d.text((204, 96), text["title"], font=font(FONT_CANDIDATES_BOLD, 62), fill=TEXT)
+    d.text((206, 176), text["subtitle"], font=font(FONT_CANDIDATES_REG, 24), fill=MUTED)
 
-    d.text((80, 268), "常用智能体提示词 · 分类检索 · 一键复制",
+    d.text((80, 268), text["line1"],
            font=font(FONT_CANDIDATES_REG, 38), fill=TEXT)
-    d.text((80, 330), "从工程实现到学术写作，按场景归类整理；搜索即取、复制即用。",
+    d.text((80, 330), text["line2"],
            font=font(FONT_CANDIDATES_REG, 28), fill=MUTED)
 
     # 统计卡片
-    stats = [("条提示词", str(total)), ("个分类", str(cats)), ("个场景", str(sections))]
+    stats = [(text["stats"][0], str(total)), (text["stats"][1], str(cats)),
+             (text["stats"][2], str(sections))]
     x = 80
     for label, value in stats:
         w = 250
@@ -107,7 +173,26 @@ def make_og(path, total=324, cats=33, sections=5):
         x += w + 24
 
     d.text((80, 556), "prompt.guanjihuan.com", font=font(FONT_CANDIDATES_REG, 24), fill=(140, 144, 156))
-    img.save(path, "PNG", optimize=True)
+    # 先写临时文件再替换：直接写目标路径时，中途出错会在磁盘上留下半张图，
+    # 而调用方还以为「沿用静态版本」——两者都不是。写坏了就原样保留旧图。
+    tmp = path + ".tmp"
+    try:
+        meta = og_counts_meta(total, cats, sections, lang)
+        try:
+            from PIL import PngImagePlugin
+            info = PngImagePlugin.PngInfo()
+            info.add_text("promptlib_counts", meta)
+            img.save(tmp, "PNG", optimize=True, pnginfo=info)
+        except Exception:
+            # 记不下统计数字也要把图画出来，只是以后查不出新旧
+            img.save(tmp, "PNG", optimize=True)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
     print("[assets] 生成 %s" % os.path.relpath(path, ROOT))
 
 

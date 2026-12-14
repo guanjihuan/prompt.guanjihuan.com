@@ -1,50 +1,56 @@
 {
   "category": {
-    "name": "Research Directions and Topic Selection",
-    "desc": "Brainstorming, evaluation and tiering, framing and entry points, deepening existing work, novelty checks, roadmaps, and adjacent directions"
+    "name": "Research Topics and Directions",
+    "desc": "Deciding what to research: the candidate directions, the evaluation of the topics, the premise and the entry point, the novelty audit, the route map, the adjacent directions, and reading the trend from the data"
   },
   "prompts": {
     "p186": {
       "title": "Brainstorm Candidate Research Directions",
-      "tags": ["Topic Selection", "Directions", "Brainstorming"],
-      "short": "Inventory the existing research foundation and literature gaps, propose candidate topics, and prioritize them.",
-      "content": "Develop next-step directions from the existing research foundation and make them comparable. List the available research data, methods, technical capabilities, and validation results, then propose candidate topics based on gaps in the literature. Deliver a candidate list, comparison criteria, and priorities, elaborating the research question, methods, validation approach, and risks for the top three."
+      "tags": ["Topic Selection", "Direction", "Brainstorming"],
+      "short": "List what I already have and where the literature is empty, then propose topics and rank them.",
+      "content": "Make the next direction grow out of what is already there, and make the candidates comparable. List the data, the methods, the technical groundwork, and the verification results I already have, then propose candidate topics from the gaps in the literature. Deliver the candidate list, the criteria used to compare them, and the ranking, and spell out the research question, the method, the way to verify it, and the risks for the top three."
     },
     "p187": {
       "title": "Evaluate and Classify Candidate Topics",
-      "tags": ["Topic Selection", "Evaluation", "Innovation"],
-      "short": "Assess the candidate topics honestly: grade them by novelty, feasibility, evidential value, and cost, and include the reasons to drop them.",
-      "content": "Judge whether the topics are worth investing in, and group the candidate topics. Check whether similar work exists, grade each one by novelty, feasibility, evidential value, and cost, and write down the scoring basis and the thresholds for each dimension. Deliver the assessment table, the grouping matrix, and the priority list, with the reasons to drop a topic and the conditions for reassessing it."
+      "tags": ["Topic Selection", "Assessment", "Innovation"],
+      "short": "Score the topics on novelty, feasibility, evidence value, and cost, and say which to drop.",
+      "content": "Work out whether these topics are worth the time and group them into tiers. Before starting, fix how novelty, feasibility, evidence value, and cost are scored and where the cut-offs sit, audit whether similar work exists, and then give each topic a tier without relaxing the rules because the result looks disappointing. Deliver the assessment table, the grouping matrix, and the priority list, with the reason for dropping each topic."
     },
     "p188": {
       "title": "Define the Research Framing and Entry Point",
       "tags": ["Topic Selection", "Framing", "Innovation"],
-      "short": "Find a focused, feasible question for this topic, list 3 candidate entry points, and recommend one.",
-      "content": "Narrow a broad topic into a focused question that can be completed. Propose 3 candidate entry points within the time and resource constraints, comparing the evidence required, feasibility, risks, and expected outputs for each. Deliver a candidate comparison table and, for the recommended direction, specify the research question, scope boundaries, and first validation step."
+      "short": "Turn this broad topic into a question I can finish, with 3 entry points and one recommendation.",
+      "content": "Narrow the broad topic into a focused question that can actually be finished. Propose 3 entry points that fit the time and resources you have, comparing the evidence each needs, how feasible it is, the risks, and what it would produce. Deliver the comparison table and, for the direction you recommend, the research question, the scope boundaries, and the first verification step."
     },
     "p189": {
       "title": "Deepen Existing Work",
       "tags": ["Topic Selection", "Depth", "Innovation"],
-      "short": "Find 3–5 points worth exploring more deeply, explaining how each maps to specific modules, computational workflows, or experiments.",
-      "content": "Identify aspects of existing work that can be explored more deeply. Review recent literature, your own manuscripts, and code, distinguishing parameter tuning and dataset swaps from questions that could yield new explanations, and propose 3–5 candidate directions. Deliver supporting literature and code evidence, candidate priorities, and an implementation checklist specifying where changes would be made and which evaluation metrics to use."
+      "short": "Find 3–5 things worth digging into and say whether it lands on a module, a process, or an experiment.",
+      "content": "Find the parts of the existing work that can go deeper. Look through the recent literature, the manuscript you are writing, and the code, telling apart the parameter tweaks and the dataset swaps from the questions that could lead to a new explanation, and propose 3–5 candidates. Deliver the literature and code behind them, the priorities, and an implementation checklist saying where the changes go and which metrics judge them."
     },
     "p190": {
-      "title": "Verify Whether Claimed Contributions Hold Up",
-      "tags": ["Topic Selection", "Innovation", "Evaluation"],
-      "short": "Check each claimed contribution against prior work to determine whether it adds new knowledge or merely rephrases existing work.",
-      "content": "First separate the contributions that are genuinely new from those that merely rephrase existing work. Compare the research subject, methods, and conclusions of each one with closely related work. Deliver a verification table and supporting citations, flagging claims that do not hold up, need narrowing, or could be merged, along with recommendations for additional evidence."
+      "title": "Audit Whether the Claimed Contributions Hold Up",
+      "tags": ["Topic Selection", "Innovation", "Assessment"],
+      "short": "Audit each claimed contribution against prior work and say if it is new or just rephrased.",
+      "content": "Go through each claimed contribution and see whether it is genuinely new or only a different wording. Set the decision rules before you start, compare each one with the closest work on the research subject, the method, and the conclusions, and do not treat it as novel just because you could not find prior work. Deliver the verification table with the supporting citations, flagging the claims that do not hold up, need narrowing, or could be merged, with advice on what evidence to add."
     },
     "p191": {
       "title": "Create a Research Roadmap",
       "tags": ["Topic Selection", "Roadmap", "Planning"],
-      "short": "Create a roadmap for the topic with phased goals and milestones, plus dependencies and a risk list.",
-      "content": "Break the topic into an executable research roadmap. Divide it into hypothesis formation, method implementation, validation, and manuscript preparation phases, setting checkable goals, deliverables, and milestones for each phase. Deliver a roadmap, dependency table, and risk list, specifying acceptance criteria and the earliest point at which the hypothesis can be falsified."
+      "short": "Give the topic a roadmap: stages with goals and milestones, plus dependencies and risks.",
+      "content": "Turn the topic into a roadmap someone can actually execute. Split it into hypothesis, method, verification, and writing stages, and set a checkable goal, a deliverable, and a milestone for each. Deliver the roadmap, the dependency table, and the risk list, with the acceptance criteria and the earliest point where the hypothesis could be knocked down."
     },
     "p296": {
       "title": "Explore Adjacent Research Directions",
-      "tags": ["Topic Selection", "Exploration", "Directions"],
-      "short": "When the current direction stalls, look at adjacent directions, compare expected payoff with validation costs, and pick one for small-scale validation.",
-      "content": "When the current direction offers no high-value opportunities, look for opportunities in adjacent directions. Review adjacent literature and problems, select entry points that connect with the existing work, and compare expected payoff with validation costs. Deliver a comparison of candidate directions and research findings, select one direction for small-scale validation, and explain the basis for ruling out alternatives."
+      "tags": ["Topic Selection", "Exploration", "Direction"],
+      "short": "When stuck, compare the payoff of the adjacent ones against the cost of verifying, then pick one to test small.",
+      "content": "Give a stalled direction somewhere else to go. If the current direction has nothing high-value left, move out to the adjacent directions, look at the literature and the problems there, pick the entry points that connect, and compare the expected payoff against the cost of verifying them. Deliver the comparison of the candidate directions, the findings from the survey, the direction you picked for the small-scale test, and why you ruled out the others."
+    },
+    "p266": {
+      "title": "Make Data-Driven Research Recommendations",
+      "tags": ["Data", "Recommendations", "Research"],
+      "short": "Use the output growth and the recent shares to say which directions are heating up and which are cooling down.",
+      "content": "Decide where to put the next effort, and let the data back it up. Look at the growth in the output and the recent share of each direction, work out which are heating up, which are cooling down, and which have crossed over, and recommend the directions worth investing in. Deliver the evidence table for the directions and the priority recommendation."
     }
   }
 }

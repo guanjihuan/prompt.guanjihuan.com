@@ -1,0 +1,80 @@
+{
+  "category": {
+    "name": "Agent Work Arrangements",
+    "desc": "Agreeing with the agent how the work runs and how it hands over: the task list, the prompt cards, the output structure, the delivery self-check, the tiered checks and the pre-commit hook, the budget and the timeout, the background artifact check, improving from failures, and judging prompt quality; for configuration and authorization, see Agent Configuration and Authorization"
+  },
+  "prompts": {
+    "p278": {
+      "title": "Write Prompt Cards",
+      "tags": ["Agent", "Prompt", "Cards"],
+      "short": "Group the frequent tasks and write prompt cards that work the moment they are pasted.",
+      "content": "Give the tasks you do often a prompt that is ready to paste. Group the frequent task types first, settle the categories, then write one card per category, putting an example in the input slot as \"(e.g. ...)\" and spelling out the constraints, the steps, and the delivery format on each card. Deliver the categorized cards and the index of when to use each one."
+    },
+    "p277": {
+      "title": "Create a Task Checklist",
+      "tags": ["Agent", "Tasks", "Planning"],
+      "short": "Break the request into a task list with deliverables, acceptance criteria, and dependencies.",
+      "content": "Break the request into tasks that can each be accepted on their own. For each one write down the action, the scope it touches, the deliverables, and the acceptance criteria, and mark which tasks depend on which, which can run in parallel, and the alternative path when one gets blocked. Deliver the ordered task list and a blank template."
+    },
+    "p276": {
+      "title": "Tier the Agent's Checks",
+      "tags": ["Agent", "Workflow", "Efficiency"],
+      "short": "Tier the checks, pick the path by the scope of the change, and avoid rerunning the full suite.",
+      "content": "Split the checks into tiers so one round does not keep rerunning everything. Find out how often each check fires today, separate the quick self-check from the targeted audit and the full regression, then pick the tier by the scope of the change and the risk of failure. Deliver the tiered inspection table and the routing examples."
+    },
+    "p275": {
+      "title": "Design Pre-commit Automated Checks",
+      "tags": ["Agent", "Hooks", "Automation"],
+      "short": "Set up a pre-commit hook that runs format, type check, lint, and tests, and blocks the commit when they fail.",
+      "content": "Keep a change that is not good enough out of the repository. Use the toolchain already in the project to run formatting, type checking, lint, and the relevant tests, cover only the staged changes, and block the commit when a required check fails. Deliver the hook configuration and the instructions for bypassing it."
+    },
+    "p-fba3212dbf78ba83": {
+      "title": "Define the Agent's Output Structure",
+      "tags": ["Agent", "Output", "Conventions"],
+      "short": "Set one output structure for every delivery, then check each part against it.",
+      "content": "Make every delivery checkable part by part without restating the requirements each time. Set the fixed sections of the output and the order they come in: the conclusion, the change notes, the verification results, and the open issues, with an example and the minimum content for each section. Deliver the output template and the sample outputs, marking the exceptional outputs that are hard to pin down."
+    },
+    "p-4c6e7921eab86b6b": {
+      "title": "Create a Pre-delivery Self-checklist for Agents",
+      "tags": ["Agent", "Self-Check", "Acceptance"],
+      "short": "Give the agent a checklist to run before it delivers, and make it answer every item.",
+      "content": "Have the agent check its own work before it delivers, so there is less rework. List what must be checked for each kind of task, such as whether the change is finished, whether the tests really ran, and whether the open issues were explained, and require an answer for every item. Deliver the self-check list and the filled-in example, marking the items only a person can confirm."
+    },
+    "p-4ad46fb5d3682909": {
+      "title": "No Half-Baked Approach",
+      "tags": ["Quality", "Baseline", "Rework"],
+      "short": "Do not deliver something that merely runs: say what is missing and what it costs to fix.",
+      "content": "Make the deliverables really run and hold up under edge cases, not just good enough to pass. First work out whether the problem is an unfinished feature, an uncovered edge case, or an unhandled error, then state the gap and what it would cost to close it. Deliver the item-by-item conclusion and the gap list, marking the conditions that are still missing and the work still left."
+    },
+    "p-8a2b957d8e39fbc4": {
+      "title": "Set Agent Budgets and Timeouts",
+      "tags": ["Agent", "Budget", "Timeout"],
+      "short": "Set a budget and a timeout for each task, and make it stop and report when it hits them.",
+      "content": "Keep a long task going without running away. Set the goal of one round, the time it may take, and the ceiling on how much it may consume, then decide how to stop when the limit is reached and what to report at that point, so an endless loop cannot hide the fact that no progress is being made. Deliver the budget and timeout rules, the closing report format for when they trigger, and the stages most likely to run over."
+    },
+    "p-ae7316f1c092ce31": {
+      "title": "Check Background Tasks and Artifacts",
+      "tags": ["Background Tasks", "Artifacts", "Verification"],
+      "short": "Check the background tasks, verify the artifacts against the spec, and report the failures and timeouts as they happen.",
+      "content": "Give the background tasks a closing record you can check. Look up each task by its identifier to see whether it finished and what its exit status was, then verify every artifact against the spec you wrote down beforehand, such as the duration, the resolution, and the number of files, and report failures and timeouts as they happened. Deliver the task status, the artifact verification results, and the report, without making up a conclusion for work that never finished."
+    },
+    "p282": {
+      "title": "Help the Agent Improve from Failures",
+      "tags": ["Agent", "Self-improvement", "Improvement"],
+      "short": "Learn from the failures and check the improvement against a fixed set of examples.",
+      "content": "Let the agent get better from its failures without losing what it already does well. Sort the failures into three kinds: taking in information, keeping context, and writing the output. Build reproducible cases and metrics you can put a number on, then compare the success rate and the cost against a fixed regression set after the change. Deliver the case set and the evaluation report."
+    },
+    "p285": {
+      "title": "Evaluate Prompt Quality",
+      "tags": ["Agent", "Prompt", "Evaluation"],
+      "short": "Build a small test set for the prompt and compare the output before and after the change.",
+      "content": "Make it possible to tell whether a change to the prompt actually made it better. Cover the everyday inputs, the hard cases, and the edge conditions, and split accuracy, completeness, and format into items you can score on their own. Keep a batch of samples out of the tuning loop, and write down separately whenever you change the scoring criteria. Deliver the samples, the score sheet, and the test result on the held-out samples."
+    },
+    "p-24575d370a45f9e8": {
+      "title": "Spend the Budget on Checking, Not on the First Draft",
+      "tags": ["Budget", "Inspection", "Generation"],
+      "short": "Spend the budget on checking, rework and testing, not on the first draft.",
+      "content": "Spend the limited budget where the quality is actually decided. Let the first generation take only a small share and put the bulk into checking item by item, reworking against the acceptance criteria, testing, and tidying, instead of trying to get it right in one go. Deliver the share of effort spent at each stage and the list of check items."
+    }
+  }
+}

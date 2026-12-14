@@ -1,74 +1,56 @@
 {
   "category": {
-    "name": "Data Analysis and Statistics",
-    "desc": "Scraping and incremental updates, cleaning and validation, multi-table joins, metric definitions, exploratory analysis, and statistical methods"
+    "name": "Data Processing and Data Quality",
+    "desc": "Getting the data and cleaning it: the fetching and the incremental updates, the failures, the cleaning and the verification, the merging, the completeness of the imports and the exports, the metric definitions, the exploration, and the missing values"
   },
   "prompts": {
     "p269": {
       "title": "Implement Scraping and Incremental Updates",
-      "tags": ["Web Scraping", "Scraping", "Incremental Updates"],
-      "short": "Write a scraper that respects rate limits, collects only required fields, and updates incrementally using timestamps.",
-      "content": "Keep local data up to date when the source changes without scraping everything again. Write a scraper for the data source, verify access rates and data usage permissions, collect only fields required for the task, and use timestamps or cursors to record the synchronization position. Deliver the program, configuration, and incremental-update tests."
+      "tags": ["Crawler", "Scraping", "Incremental Updates"],
+      "short": "Write a scraper that respects the rate limits, grabs only the fields you need, and updates incrementally.",
+      "content": "Keep the local data current when the source moves on, without scraping everything again. Write the scraper for that source, check the access frequency and the data use license, pull only the fields the task needs, and use timestamps or the position you reached last time to track the sync progress. Deliver the program, the config, and the incremental test."
     },
     "p270": {
       "title": "Handle Scraping Failures and Errors",
-      "tags": ["Web Scraping", "Fault Tolerance", "Debugging"],
-      "short": "Make scraping resilient to failures with timeout retries, rate limiting, resumable failed items, and alerts for empty results.",
-      "content": "Make the scraper resilient to timeouts, rate limiting, and failures. Set a maximum retry count and an overall time limit. Record status codes and response summaries for failed items and support resuming them. Raise alerts for empty results and structural changes. Deliver a failure list and recovery instructions."
-    },
-    "p263": {
-      "title": "Scrape Papers and Analyze Trends",
-      "tags": ["Data", "Scraping", "Analysis"],
-      "short": "Scrape recent articles from literature sources, deduplicate them, analyze trends, and produce trend charts.",
-      "content": "Make the popularity of research directions evidence-based. Fetch recent articles from the literature sources with the search query, deduplicate them by DOI and title, and verify the search query, field range, and access limits. Archive the raw responses by source, then count the frequency of keywords and key directions. Deliver the deduplicated data and chart pages, flagging periods that are not comparable."
+      "tags": ["Crawler", "Fault Tolerance", "Debugging"],
+      "short": "Survive timeouts, rate limits, and failures: retry, resume, and warn on empty results.",
+      "content": "Make the scraper hold up against timeouts, rate limits, and failures. Set a maximum retry count and an overall time limit, record the status code and a response summary for each failed item so it can be resumed, and raise a warning on empty results and on structure changes. Deliver the failure list and the recovery notes."
     },
     "p264": {
-      "title": "Clean and Validate Data",
+      "title": "Clean and Verify Data",
       "tags": ["Data", "Cleaning", "Quality"],
-      "short": "Clean the data by backing up the raw data first, then handling missing values, outliers, and duplicates.",
-      "content": "Make the data used for analysis clean and reliable, with every processing step available for review. First back up the raw data and check field types, primary keys, and record counts. Then handle missing values, outliers, and duplicates, documenting the basis for every rule. Deliver the cleaned data and logs."
+      "short": "Fix the rules for missing values, outliers, and duplicates before you start, and back up the raw data first.",
+      "content": "Make the data clean and reliable for analysis, with every step of the cleaning traceable. Fix the rules for missing values, outliers, and duplicates before you start, back up the raw data first, then check the field types, the primary keys, and the record counts and work through the items one by one. Deliver the cleaned data and the logs, without relaxing the rules because of a few dirty records."
     },
     "p-25cdb473922c709d": {
       "title": "Merge Data Tables from Multiple Sources",
       "tags": ["Data", "Merging", "Joins"],
-      "short": "Join multiple data tables into one analysis-ready table using join keys, checking match rates and conflicts.",
-      "content": "Merge multiple data tables into one analysis-ready table using join keys. Check key uniqueness and match rates, standardize field definitions, and handle duplicates and conflicts while retaining the affected records. Deliver the merge script and result table, with a list and proportion of unmatched records."
-    },
-    "p267": {
-      "title": "Define Metrics and Statistical Definitions",
-      "tags": ["Data", "Metrics", "Definitions"],
-      "short": "Before calculating statistics, define every metric and the rules it uses: numerator and denominator, time window, and outlier handling.",
-      "content": "Give every metric for the research question one unambiguous, reproducible definition. Specify its meaning, numerator and denominator, time window, and data source, and define deduplication keys, aggregation granularity, and outlier-handling rules. Deliver a metric dictionary and calculation examples."
-    },
-    "p265": {
-      "title": "Conduct Exploratory Data Analysis",
-      "tags": ["Data", "Exploration", "Statistics"],
-      "short": "Perform exploratory analysis of distributions, group differences, correlations, and trends, delivering numbered figures.",
-      "content": "Find patterns in the dataset worth investigating further. Check field meanings and missing data, then examine distributions and group differences before looking at correlations, trends, and outliers. Deliver reproducible analysis code and numbered figures."
-    },
-    "p272": {
-      "title": "Choose Statistical Methods",
-      "tags": ["Data", "Statistics", "Significance"],
-      "short": "Choose statistical methods for the research question, test their assumptions, and select suitable alternatives when those assumptions fail.",
-      "content": "Choose statistical methods suited to the research question and data structure. Specify the comparison goal, variable types, independence, and sample size, and test assumptions such as distributions and variance. When assumptions do not hold, select an alternative model or robust method based on the data structure and inference goal. Deliver analysis code, assumption tests, and a results table."
-    },
-    "p268": {
-      "title": "Choose Appropriate Charts",
-      "tags": ["Data", "Charts", "Selection"],
-      "short": "Choose charts for the analysis goal: bar charts for comparisons, histograms or box plots for distributions, and line charts for trends.",
-      "content": "Choose appropriate charts for the analysis goal. Select chart types based on variable types and sample size: use bar charts for category comparisons, histograms or box plots for distributions, and scatter plots or line charts for relationships and trends. Deliver a chart selection table and example figures."
-    },
-    "p266": {
-      "title": "Make Data-Driven Research Recommendations",
-      "tags": ["Data", "Recommendations", "Research"],
-      "short": "Make evidence-backed research recommendations based on which directions are gaining or losing momentum.",
-      "content": "Decide where to invest next, with the data to back it. Based on the output growth and the recent share of each direction, work out which are heating up, which are cooling down, and which are crossing over, and recommend the research directions worth investing in. Deliver the evidence table for the directions and the priority recommendation."
+      "short": "Join several tables on the key into one you can analyze, and check the match rate and the conflicts.",
+      "content": "Merge several tables on the join key into one table you can analyze. Check that the key is unique and see how many rows matched, unify the field definitions, and deal with the duplicates and the conflicts while keeping a record of them. Deliver the merge script and the merged table, with a list and a share of the rows that did not match."
     },
     "p271": {
       "title": "Verify Import and Export Integrity",
       "tags": ["Import and Export", "Integrity", "Data"],
-      "short": "Prevent data loss during import and export: imports must be complete, export followed by reimport must be equivalent, and failures must preserve the original data.",
-      "content": "Check whether the contents of data files remain consistent after import and export. Compare fields, record counts, and data types; confirm that imports have no omissions or truncation and that export followed by reimport is equivalent. Roll back failures while preserving the original data. Deliver test cases and a reconciliation checklist."
+      "short": "Check that imports keep every field and record, that an export re-imports the same, and that failures keep the original.",
+      "content": "Find out whether the contents of the data file survive an import and an export. Compare the fields, the record counts, and the data types, confirm that nothing was dropped or truncated and that exporting and re-importing gives the same thing, and roll back on failure while keeping the original data. Deliver the test cases and the reconciliation table."
+    },
+    "p267": {
+      "title": "Define Metrics and Statistical Definitions",
+      "tags": ["Data", "Metrics", "Definitions"],
+      "short": "Write down what each metric means before you count anything: numerator, denominator, time window, and outliers.",
+      "content": "Give every metric in the study one definition that anyone can recompute. Write down what it means, the numerator and denominator, the time window, and where the data comes from, and set the deduplication key, the level of aggregation, and how the invalid and outlying values are handled. Deliver the metric dictionary and a worked example."
+    },
+    "p265": {
+      "title": "Conduct Exploratory Data Analysis",
+      "tags": ["Data", "Exploration", "Statistics"],
+      "short": "Check the distributions, the group differences, the correlations, and the trends, and deliver the numbered figures and the reproducible code.",
+      "content": "Find the patterns in the data worth digging into. Check what the fields mean and how much is missing, look at the distributions and the group differences, then the correlations, the trends, and the outliers. Deliver the analysis code that reproduces the result and the numbered figures."
+    },
+    "p-25dacb43a13bd239": {
+      "title": "Deal with Missing Data",
+      "tags": ["Data", "Missing", "Imputation"],
+      "short": "Classify the missingness as MCAR, MAR, or MNAR, and impute with a sensitivity analysis when it relates to observed data.",
+      "content": "Stop the missing values from being handled quietly. Classify the missingness of each field as MCAR, MAR, or MNAR, and where it is related to the observed variables do not drop the column outright but impute instead and run a sensitivity analysis. Deliver the missingness table, the imputation plan, and the sensitivity analysis."
     }
   }
 }

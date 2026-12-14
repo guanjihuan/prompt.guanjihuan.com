@@ -1,0 +1,32 @@
+{
+  "category": {
+    "name": "Boundaries and Uncertainty",
+    "desc": "Drawing the line around what the model may do: keep the deterministic parts out of the model, take the criteria from the checks the field already uses, set the data boundary before choosing a tool, and check the records themselves before trusting them"
+  },
+  "prompts": {
+    "p-d4d57995e26afa58": {
+      "title": "Keep the Deterministic Parts Out of the Model",
+      "tags": ["Determinism", "Scripts", "Boundary"],
+      "short": "Write the fixed parts as rules or scripts, and leave only the on-the-spot judgment to the model.",
+      "content": "Let the model handle only the parts that need judgment on the spot, and let fixed rules handle the rest. Pick out the work whose result and steps can both be written down, turn it into rules or scripts that give the same output for the same input, and leave only the parts that need judgment on the spot to the model. Deliver the split between the two, the scripts, and the run results."
+    },
+    "p-ad9c9c87f325515e": {
+      "title": "Inherit the Checks the Field Already Uses",
+      "tags": ["Acceptance Criteria", "Inheritance", "Testing"],
+      "short": "Take the acceptance criteria from the checks this field already uses, and state the reason for any new one.",
+      "content": "Give the acceptance criteria a source instead of inventing a set that merely sounds reasonable. Before starting, find out how this field checks work of this kind: the evaluation methods, audit checklists and industry standards all count. Only write a new criterion when there genuinely is none, and do not relax it once the results are in. Deliver the acceptance criteria list, the source of each and the reason for any criterion written anew."
+    },
+    "p-857e2910c3c1f65b": {
+      "title": "Set the Data Boundary Before Choosing a Tool",
+      "tags": ["Data", "Confidentiality", "Selection"],
+      "short": "Decide which data may go to an outside service and which must stay on your machine before choosing the tool.",
+      "content": "Before picking a tool, settle the question of whether the data may leave. Write down which data may be handed to an outside service and which must stay on your own machine, and only then pick the tool. Run one real scenario through a mature agent first, and think about building your own only when that genuinely calls for it. Deliver the data boundary table, the reasons for the choice, and the record of the run."
+    },
+    "p-abedb55cff8c7a69": {
+      "title": "Verify the Records Before Relying on Them",
+      "tags": ["Records", "Authenticity", "Traceback"],
+      "short": "Check the records a traceback depends on as well, instead of assuming what they log really happened.",
+      "content": "Do not take an altered record as fact. The premise of the traceback has to stand up first. Check the time order and the way the logs, screenshots, commits and run outputs were produced, and find the places that do not line up or could not have come from this operation. Deliver the check of the records, the judgment on how far they can be trusted, and the entries that still need other evidence."
+    }
+  }
+}

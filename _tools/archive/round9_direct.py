@@ -1,6 +1,15 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """第九轮：全库文案向「直接表达」收口——去公文腔（梳理/走查/盘点/收敛/佐证/厘清/落成/摸清/铺陈/巡检/审视/治理/纳入/定下/口径可靠/畸轻畸重），压缩残句，对齐原始提示词的动词开头直说风格。id 全部不动，desc 与 README 另行同步。"""
+# --- 归档脚本护栏 -----------------------------------------------------------
+# 这个脚本会改写 src/prompts/（可能重命名分类文件、改写 frontmatter 与条目）。
+# 它属于历史留档，默认不许直接运行：跑一次就可能把库改坏，而且不会报错。
+# 确需重跑时：PROMPT_LIB_ALLOW_ARCHIVE=1 python <脚本>
+import os as _os, sys as _sys
+if _os.environ.get("PROMPT_LIB_ALLOW_ARCHIVE") != "1":
+    _sys.exit("归档脚本会改写 src/prompts/，默认不运行。"
+              "确需运行时设 PROMPT_LIB_ALLOW_ARCHIVE=1 再跑。")
+# ---------------------------------------------------------------------------
 
 import io
 import os

@@ -1,0 +1,80 @@
+{
+  "category": {
+    "name": "General Writing and Expression",
+    "desc": "Say it clearly: several rewrites, wording for the audience, the conclusion first, the structure of the argument, the opening and the ending, the compression, the one-sentence conclusion, the candidate titles, the outline narrowed round by round, the translation, and the proofreading"
+  },
+  "prompts": {
+    "p-a7a6b94f4d4c96d0": {
+      "title": "Rewrite and Give Several Versions",
+      "tags": ["Rewriting", "Versions", "Expression"],
+      "short": "Rewrite the same passage into a few versions and mark the situation each one fits.",
+      "content": "Rewrite this passage into several versions people can pick from. Make the versions differ in style and length, mark who each one suits and where it fits, and say what each version changed. Deliver the version texts, the situation each one fits, and the trade-offs behind it."
+    },
+    "p-47a76bbd54882f25": {
+      "title": "Map the Argument of a Passage",
+      "tags": ["Argument", "Structure", "Logic"],
+      "short": "Find the claim, the evidence and the weakest link, then put them back in order.",
+      "content": "Straighten out the logic of this passage so it is clear what proves what. Find the central claim, the evidence that supports it and the steps that get skipped in between, reorder them as claim, evidence and rebuttal, and mark the weakest link. Deliver the argument structure map, the evidence for each link, and the list of weak points."
+    },
+    "p-f5ee69835a8a5370": {
+      "title": "Give an Outline First, Then Narrow Round by Round",
+      "tags": ["Outline", "Narrowing", "Pace"],
+      "short": "Put the skeleton down first, then narrow one round at a time.",
+      "content": "Let the skeleton of long content stand before anything is generated in one go. Give an outline and one sample section first, and once the skeleton looks right keep writing downwards one round at a time, narrowing one thing each round. If the skeleton drifts, go back to the outline rather than working further on a wrong one. Deliver the outline, the record of the narrowing and the final text."
+    },
+    "p-a14814035dfd332d": {
+      "title": "Turn Vague Claims Into Concrete Ones",
+      "tags": ["Expression", "Concrete", "Fact"],
+      "short": "Swap the vague big words for facts and numbers that can be checked.",
+      "content": "Replace the vague wording with concrete facts that can be checked, so the text survives a follow-up question. Swap the vague big words and general adjectives for facts, numbers or examples, and mark the spots that lack evidence instead of glossing over them. Deliver the rewritten text, a table of the swaps, and the spots that still need evidence."
+    },
+    "p-7c12cd2289132f96": {
+      "title": "Write the Opening and the Close",
+      "tags": ["Opening", "Ending", "Structure"],
+      "short": "Name the problem in the first three sentences, close on the conclusion and next step.",
+      "content": "Make the opening point to the topic and the ending close cleanly. Say what problem is being solved within the first three sentences with no preamble, and end with the conclusion, what it means and the next step with no trailing half-sentence. Deliver three candidate openings and three candidate closes with the trade-offs for each."
+    },
+    "p-ac5395631a3dba67": {
+      "title": "Compress a Long Paragraph",
+      "tags": ["Compression", "Paragraph", "Concision"],
+      "short": "Cut the repetition and the preamble, and squeeze the points into shorter sentences.",
+      "content": "Shorten this passage so it reads more briskly. Find the repeated wording and the unnecessary preamble, keep at each spot the sentence that carries the most information, and squeeze the points into shorter sentences. Deliver the compressed paragraph, a list of what was cut, and the ratio it came to."
+    },
+    "p-33bf385fc8a4aa0e": {
+      "title": "State the Core Conclusion in One Sentence",
+      "tags": ["Conclusion", "Distillation", "Key Points"],
+      "short": "Say the one conclusion that matters most, in a single sentence that holds up.",
+      "content": "Say the most important conclusion in one sentence, so people remember it. Pick the conclusion that matters most from the whole piece, write it as a sentence that stands on its own, and set beside it the facts that support it and the conditions under which it holds. Deliver the one-sentence conclusion, the supporting facts, and the conditions under which it holds."
+    },
+    "p-876f8a0a4d4dfab4": {
+      "title": "Draft Several Candidate Titles",
+      "tags": ["Title", "Writing", "Expression"],
+      "short": "Decide which sentence the reader should remember, then offer several titles.",
+      "content": "Make the title deliver what the article actually says. Decide which sentence the reader should remember, then draft several candidate titles in different styles and mark what each title promises and where it fits. Deliver the list of candidate titles, the position each suits, and the recommended choice."
+    },
+    "p-8b56ecbbeda5c935": {
+      "title": "Proofread Typos and Punctuation",
+      "tags": ["Proofreading", "Typos", "Punctuation"],
+      "short": "Fix only the typos, the punctuation, and the grammar, and leave the style and the wording alone.",
+      "content": "Correct the typos, the punctuation, and the grammar without touching how the author writes. Go through it paragraph by paragraph for homophone slips, missing or extra characters, Chinese and English punctuation mixed together, and the formatting of the numbers and the units. Where you are not sure, leave the original and mark it. Deliver the proofread text and a table of the changes, with the doubtful spots listed for the author to confirm."
+    },
+    "p-b6527e8bee891619": {
+      "title": "Translate While Preserving Structure",
+      "tags": ["Translation", "Terminology", "Documentation"],
+      "short": "Translate the text into the target language, keeping the structure and the terms the same, without adding or dropping anything.",
+      "content": "Make the translation ready to use as it comes, with no reformatting. Translate the text into the target language for the people who will read it, keep the headings, the lists, the links, and the placeholders in the same shape, and translate the terms the same way everywhere. Where the source is ambiguous, leave the original and add a note. Deliver the translation and a glossary of the terms."
+    },
+    "p156": {
+      "title": "Rewrite with the Conclusion First",
+      "tags": ["Communication", "Conclusion", "Expression"],
+      "short": "Give the conclusion first, then the reasons and the data, then the recommendation, and skip the running commentary.",
+      "content": "Let the reader get the judgment in the first sentence instead of the last. Rewrite the material so the conclusion comes first: the judgment and what it applies to at the top, then the reasons and the data behind it, keeping the fact apart from the guesswork, and the recommendation at the end. Deliver the new draft and where the data came from, and mark what is missing as still to confirm."
+    },
+    "p154": {
+      "title": "Rewrite Wording for the Audience",
+      "tags": ["Wording", "Communication", "Audience"],
+      "short": "Rewrite this in a professional, friendly, concise, or tactful voice, keeping the facts and the position.",
+      "content": "Make sure the people you are writing to get the position and the ask right, in wording that fits the occasion. Rewrite it in a professional, friendly, concise, or tactful voice, keeping the facts, the position, the numbers, and the limits you cannot drop, cutting the empty pleasantries, and fixing any tone that does not fit. Deliver the new draft and a note on the main changes."
+    }
+  }
+}

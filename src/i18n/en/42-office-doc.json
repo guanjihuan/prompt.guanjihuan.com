@@ -1,7 +1,7 @@
 {
   "category": {
-    "name": "Office Documents and Correspondence",
-    "desc": "Draft notices and official letters, lay out documents in the standard official format, write work plans and policy documents, check contract clauses and attachments, describe how a procedure is carried out, list an outline with a summary, and mark sources and citations"
+    "name": "Office Documents and Letters",
+    "desc": "How official documents are written and processed: the notices and letters, the format elements, the work plans, the policies and procedures, the official wording, the checking of contract clauses, the procedure to follow, the file numbering and registration, the authorization and delegation, and the reply to a customer"
   },
   "prompts": {
     "p-a1b2c3d4e5f60718": {
@@ -11,38 +11,38 @@
         "Official Letter",
         "Drafting"
       ],
-      "short": "Draft a notice or letter stating the subject, the requirements, the deadline, and a contact.",
-      "content": "Draft a notice or letter that can be sent as it is, so the recipient knows what to do after reading it. State the subject of the message, the specific requirements, the deadline, and a contact, and keep the wording and format in line with official practice. Deliver the full text and the list of materials that go out with it."
+      "short": "Draft a notice or official letter: say why it is sent, what is asked, by when, and who to ask.",
+      "content": "Write a notice or letter that can go out as it is, so the reader knows what to do and by when. Say what the letter is about, what is being asked, the deadline, and who to contact, keeping it polite but not roundabout. Deliver the text of the notice and the list of materials that go with it."
     },
     "p-c41b8d2e6f70a319": {
       "title": "Lay Out a Document According to the Official Format",
       "tags": [
         "Official Document",
         "Format",
-        "Required Parts"
+        "Elements"
       ],
-      "short": "Lay out the official parts of a document: title, addressee, body levels, attachment notes, signature, and date.",
-      "content": "Lay a document out as an official document that follows the standard, so the place of every part is fixed. Check the title and the addressee against the standard, then the levels of the body, and then the attachment notes, the signature, and the date, fill in what is missing, and cut what does not belong. Deliver the laid-out text and a table checking each required part."
+      "short": "Lay out the official elements: title, addressee, body levels, attachments, signature, and date, without styling or a table of contents.",
+      "content": "Lay the material out as a proper official document, with every part in a fixed place so nobody has to guess. Fix the title, the addressee, and the levels of the body first, then check the attachment notes, the signature, and the date, adding what is missing and cutting what does not belong. Deliver the laid-out text and the table that checks each element."
     },
     "p-c3d4e5f607182930": {
       "title": "Draft a Work Plan",
       "tags": [
+        "Approach",
         "Plan",
-        "Schedule",
-        "Division of Work"
+        "Roles"
       ],
-      "short": "Draft a work plan: the goal, the steps, the owners, and the deadlines written out at once.",
-      "content": "Draft a work plan that can be carried out directly, so that whoever picks it up does not have to ask questions. Break the work into steps and state the owner, the completion time, the prerequisite, and the deliverable of each step, and list the risks with the way to handle them. Deliver the plan text and the division-of-work table."
+      "short": "Draft a work plan: the steps, the owner of each step, the deadline, and what gets delivered.",
+      "content": "Write a work plan that can be followed straight away, so nobody has to come back and ask. Break the work into steps and give each one an owner, a completion time, the things that must be ready first, and what it produces, then list the risks and how to handle them. Deliver the plan and the table of who does what."
     },
     "p-d4e5f60718293041": {
-      "title": "Write a Policy or Procedure Document",
+      "title": "Write the Policy and the Workflow",
       "tags": [
         "Policy",
-        "Procedure",
-        "Standard"
+        "Workflow",
+        "Conventions"
       ],
-      "short": "Write down the scope, the steps, the time limits, and the decision criteria of a policy.",
-      "content": "Write a policy or procedure document that can be executed, so that people following it do not each do it their own way. State the scope of application and the roles involved, list the operation steps, the processing time limits, and the decision criteria for each stage, and specify how abnormal cases are handled. Deliver the document text and a table of procedure steps."
+      "short": "Write a policy: the scope, the roles, the steps, the decision criteria, and the exceptions, not the intake office.",
+      "content": "Write a policy or a workflow that can actually be followed, so people do not each do it their own way. Say who it applies to and who is responsible for what, then list the steps, the time limits, and the decision criteria for each stage, and say what happens when something goes off the usual path. Deliver the document and the table of steps."
     },
     "p-e5f6071829304152": {
       "title": "Polish the Wording of Official Text",
@@ -51,8 +51,8 @@
         "Wording",
         "Format"
       ],
-      "short": "Rewrite official text in a formal and clear way, dropping the filler that says nothing.",
-      "content": "Rewrite a passage in formal and clear official wording, so that the reader knows what to do. Remove the filler that carries no information, replace the vague statements with ones that can be judged and acted on, and unify the forms of address, the tense, and the way numbers are written. Deliver the rewritten text and a note on every change."
+      "short": "Rewrite official text so it is formal and clear, and drop the filler.",
+      "content": "Rewrite this passage so it reads like clear official wording and the reader knows what to do. Cut the filler that says nothing, turn the vague parts into wording that can be judged and acted on, and use one form of address, one tense, and one way of writing numbers. Deliver the rewritten text and a note on every change."
     },
     "p-f607182930415263": {
       "title": "Check Contract Clauses and Attachments",
@@ -61,8 +61,8 @@
         "Attachments",
         "Checking"
       ],
-      "short": "Check contract clauses one by one: whether the parties, amounts, deadlines, and liabilities are complete and consistent.",
-      "content": "Check the clauses of a contract or attachment one by one and find the places where disagreement would arise later. Examine the parties, the amounts, the deadlines, the rights and obligations, and the liability terms, and compare the body text with the attachments, marking anything missing, contradictory, or vaguely worded. Deliver a checking list and suggested revisions."
+      "short": "Check the contract and its attachments one by one: the parties, the amounts, the deadlines, and the liability.",
+      "content": "Check the clauses of the contract or the attachment one by one and pick out the places where people would argue later. Go through the parties, the amounts, the deadlines, the rights and obligations, and the liability terms, then compare the body with the attachments and mark anything missing, contradictory, or vaguely worded. Deliver the checklist and the suggested changes."
     },
     "p-0718293041526374": {
       "title": "Write Up How a Matter Progressed",
@@ -71,38 +71,38 @@
         "History",
         "Conclusion"
       ],
-      "short": "Write a plain account of a matter: its cause, its course, its conclusion, and the next step.",
-      "content": "Write a matter up as a plain explanation, so that someone who has not seen the original records still understands it. Give the cause, the key course of events, the current conclusion, and the next step, keep facts and judgments apart, and mark the source of any figure that is mentioned. Deliver the explanation and a list of the bases it rests on."
+      "short": "Write up how a matter went: where it started, what happened, the conclusion, and what happens next.",
+      "content": "Write a matter up as a plain explanation, so that someone who never saw the original records still follows it. Give the start, the key steps, where things stand now, and what happens next, keep the facts apart from the judgment, and say where each number came from. Deliver the explanation and the list of sources it rests on."
     },
     "p-1829304152637485": {
-      "title": "Explain the Procedure and the Required Materials",
+      "title": "Write the Handling Steps and the Required Materials",
       "tags": [
-        "Procedure",
+        "Workflow",
         "Materials",
         "Handling"
       ],
-      "short": "Explain how a task is handled: the order of steps, the required materials, the time limit, and who to ask.",
-      "content": "Explain how a task is completed so that the person doing it does not have to make extra trips. Write each stage in the real order with the materials it requires, mark the receiving party, the processing time limit, and the contact, and point out the usual reasons for a submission to be returned. Deliver the handling guide and the list of required materials."
+      "short": "Write a handling guide: the intake office, the materials, the time limits, and the reasons for rejection, with no policy.",
+      "content": "Write down how a task gets done, so the person doing it does not have to make an extra trip. Give each step in the real order with the materials it needs, say who takes it, how long it takes, and who to ask, and point out the usual reasons a case gets sent back. Deliver the handling guide and the list of materials."
     },
     "p-b93c6e17d80a4123": {
       "title": "List an Outline and Write a Summary",
       "tags": [
         "Outline",
-        "Summary",
+        "Abstract",
         "Structure"
       ],
-      "short": "Give a long document an outline and a summary, so the reader sees the backbone first.",
-      "content": "Give a long document an outline and a summary of its key points, so the reader sees the backbone before the details. List the section titles by level, summarize each section in two or three sentences, and mark the sections worth reading closely. Deliver the outline, the summary, and the marks on the sections worth reading closely."
+      "short": "Give a long document an outline and a summary of the key points, about its own structure.",
+      "content": "Give a long document an outline and a summary of the key points, so the reader sees the backbone before the details. List the section headings by level, say in two or three sentences what each section covers, and mark the parts worth reading closely. Deliver the outline, the summary of the key points, and the marks on the parts worth reading closely."
     },
     "p-ca4d7e28f91b5234": {
       "title": "Mark the Sources and Citations",
       "tags": [
         "Citations",
         "Sources",
-        "Marking"
+        "Annotation"
       ],
-      "short": "Mark the source of every citation, conclusion, and figure, so others can check them one by one.",
-      "content": "Mark the source of every citation, conclusion, and figure in a piece of material, so that others can check them one by one. Mark the location of the source and the form of the citation for each one, tell direct quotation from paraphrase, and mark the ones whose source cannot be found as pending confirmation. Deliver the marked text and the list of pending items."
+      "short": "Mark the source of every citation, conclusion, and number in the document, and stay at the document level.",
+      "content": "Mark the source of every citation, conclusion, and number in the material, so that anyone can check them one by one. Give the place the source sits and the form of the citation for each, distinguish a direct quotation from a paraphrase, and mark the ones whose source cannot be found as still to confirm. Deliver the marked text and the list of pending items."
     },
     "p-3b1d4f5a6c7e8092": {
       "title": "Number the Files and Keep a Register",
@@ -111,18 +111,28 @@
         "Register",
         "Circulation"
       ],
-      "short": "Number the files and keep a register, so that every document is traceable in and out.",
-      "content": "Number the files and keep a register, so that every document can be traced when it is sent and when it comes back. Settle the numbering rule and the fields of the register first, then record the number, the subject, the person responsible, and the state in date order, and mark every missing or returned item. Deliver the numbering rule, the register template, and a filled-in example."
+      "short": "Number the files and keep a register, so every document is traceable in, out, and on file.",
+      "content": "Number the files and keep a register, so every document can be traced when it goes out and when it comes back. Settle the numbering rule and the fields of the register first, then enter the number, the subject, the owner, and the state in date order, and mark every item that is missing or was returned. Deliver the numbering rule, the register template, and a filled-in example."
     },
     "p-4c2e5a6b7d8f9013": {
-      "title": "Draft an Authorization or Delegation Note",
+      "title": "Set Out the Authorization and the Delegation",
       "tags": [
         "Authorization",
         "Delegation",
-        "Note"
+        "Explanation"
       ],
-      "short": "Draft an authorization note stating the scope, the period, and who is responsible.",
-      "content": "Draft an authorization or delegation note, so that the person taking over has a basis for acting. State who is authorized, the scope of the authorization, the start and end dates, what may be done and what may not be touched, and how responsibility and handover are arranged. Deliver the note and the list of authorized matters."
+      "short": "Write an authorization or delegation explanation: settle the scope and the period first, and never widen them when asked.",
+      "content": "Write an authorization or delegation explanation, so the person taking over has something to go on. Settle who is authorized, how far the authorization goes, and the start and end dates before writing, say what may be done and what may not be touched, and do not widen the scope because someone asks for it verbally. State where the responsibility sits and how the handoff works. Deliver the explanation and the list of authorized matters."
+    },
+    "p-0c1d340cc7a16e9e": {
+      "title": "Reply to a Customer and Set Out the Approach",
+      "tags": [
+        "Customer",
+        "Reply",
+        "Approach"
+      ],
+      "short": "Write a reply to the customer: the conclusion, the approach, the timing, and what they must confirm.",
+      "content": "Write a reply to the customer that they can act on as soon as it arrives. Work out what the letter is really asking for, give a clear conclusion, an approach that can be carried out, and the timing and the cost you can give, and list the points the customer has to confirm and what you still have to follow up inside. Deliver the reply, the timing and the cost, the points the customer has to confirm, and the internal follow-up items."
     }
   }
 }

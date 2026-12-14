@@ -1,98 +1,122 @@
 {
   "category": {
     "name": "Runtime and Operations",
-    "desc": "Local environments, configuration, data directories, domains and certificates, health monitoring, resilience and rate limiting, backups and data safety, 404s, network and production troubleshooting, and operations scripts"
+    "desc": "Running after the release: the local environment and the configuration of each one, the domains, certificates, and reverse proxy, the monitoring and the health checks, the scheduled tasks, the backup and the recovery, and the 404 and the network troubleshooting"
   },
   "prompts": {
     "p-9abdcdc543ff75e9": {
       "title": "Set Up a Local Development Environment",
-      "tags": ["Environment", "Local", "Getting Started"],
-      "short": "Get the project running locally: install dependencies, configure environment variables, and verify core flows.",
-      "content": "Get the project's core flows running locally. Check dependencies and runtime versions; install dependencies; configure environment variables; prepare the local data; and record solutions to any blocking errors. Deliver a working local environment and documented steps, along with verification results for the core flows."
+      "tags": ["Environment", "Local", "Onboarding"],
+      "short": "Get the project running on your machine: install the dependencies, set the environment variables, verify the core flows.",
+      "content": "Get the core flows running on this machine. Check the dependencies and the runtime versions, install the dependencies, set the environment variables, and prepare the local data, writing down how you got past every error that blocked you. Deliver a local environment that runs, the steps to set it up, and the verification results for the core flows."
+    },
+    "p-838db29b5869c395": {
+      "title": "Get the Project Running on an Unconfigured Machine",
+      "tags": ["Environment", "Setup", "Runnable"],
+      "short": "On a machine that was never set up, follow the docs to install, configure, and run the project.",
+      "content": "Make it possible for a machine nobody configured to run the project from the documentation alone. Install the dependencies as the docs say, fill in the configuration, get the project running, and fix on the spot the places where it gets stuck. Deliver the steps that got stuck, the places you changed, and the record of a successful run."
     },
     "p084": {
       "title": "Document Configuration Across Environments",
       "tags": ["Configuration", "Environment Variables", "Deployment"],
-      "short": "List configuration items for each environment, inject sensitive values through environment variables, and keep real values out of the examples.",
-      "content": "Make the sources of multi-environment configuration and how it takes effect clear and traceable. Record each item's purpose, default, required conditions, and where it takes effect; inject sensitive values through environment variables; and produce clear errors when key variables are missing. Deliver a configuration list, example files, and an explanation of reading precedence, along with startup verification results for each environment."
+      "short": "List the settings of each environment, inject the sensitive values, and keep real values out of the examples.",
+      "content": "Make it clear where each environment's settings come from and how they take effect. Write down the purpose, the default, the condition that makes it required, and where it applies for every item. Inject the sensitive values through environment variables, put placeholder values in the example files, and raise a clear error when a key variable is missing. Deliver the configuration list, the example files, and the order in which they are read, plus the startup verification results for each environment."
+    },
+    "p-9538ec2e92d567d7": {
+      "title": "Check Whether Configurations Match Across Environments",
+      "tags": ["Configuration", "Environment", "Comparison"],
+      "short": "Compare the configuration values across environments, fix the mismatched and missing ones, and deliver a comparison table.",
+      "content": "Make every setting hold the same value everywhere, and fill in the ones that are missing. Go through the environments item by item, find the settings that differ or are simply absent, say what each one should be, and change them. Deliver the comparison table, the places you changed, and the result of the comparison."
     },
     "p-4110f89851407cb9": {
       "title": "Define Application Data Storage Locations",
       "tags": ["Data Directories", "Desktop App", "Configuration"],
-      "short": "Define where application data is stored: default directories that follow system conventions, with customization support.",
-      "content": "Make application data storage locations clear and predictable. Choose and automatically create default directories according to platform conventions, distinguish where user data, caches, and configuration are stored, and allow paths to be viewed and changed in settings. Deliver directory conventions and read/write implementations, along with verification results for first launch, changing paths, and invalid paths."
+      "short": "Settle where the app keeps its data: default directories that follow the platform, changeable in settings.",
+      "content": "Make it obvious where the app keeps its data, even on another machine. Pick the default directories according to the platform conventions and create them automatically, keep the user data, the caches, and the configuration in separate places, and let the user see and change the path in settings. Deliver the directory conventions and the read/write implementation, plus the verification results for the first launch, changing the path, and a path that no longer works."
     },
     "p076": {
       "title": "Configure a Reverse Proxy and Encrypted Access",
       "tags": ["Proxy", "HTTPS", "Deployment"],
-      "short": "Configure domain forwarding, enforce HTTPS, and set security response headers.",
-      "content": "Make the site reachable over encrypted connections only, and redirect every unencrypted request. Configure a reverse proxy for the site, point the domain at the server address, let the proxy listen on the public port and forward to the application port, and set up forced HTTPS and the security response headers. Deliver the proxy configuration, with measured results for the redirects and the response headers."
+      "short": "Set up the reverse proxy, force HTTPS, and redirect the plain HTTP requests.",
+      "content": "Let the site be reached over an encrypted connection only, and redirect every plain request. Set up a reverse proxy for the site, point the domain at the server address, let the proxy listen on the public port and forward to the application port, and add forced HTTPS and the security response headers. Deliver the proxy configuration, along with the measured results for the redirects and the security headers."
     },
     "p077": {
       "title": "Configure Domains and Certificates",
       "tags": ["Domains", "Certificates", "DNS"],
-      "short": "Configure DNS resolution, certificate issuance, and automatic renewal, choosing certificates according to domain scope.",
-      "content": "Keep the site reliably accessible through its domain, with certificates renewed automatically before expiry. Choose single-domain, multi-domain, or wildcard certificates according to domain scope; configure DNS records and automatic renewal; reload services after successful renewal; and alert on failure. Deliver DNS and certificate lists and configuration locations, along with verification results for access and simulated renewal."
+      "short": "Set up the DNS records and the certificates, renew them automatically before they expire, and alert when a renewal fails.",
+      "content": "Keep the site reachable through its domain and renew the certificate before it expires. Pick the single-domain, multi-domain, or wildcard certificate to match the domain scope, set the DNS records and the automatic renewal, reload the service once the renewal works, and alert when it fails. Deliver the DNS and certificate lists and the configuration locations, plus the verification results for accessing the site and for a simulated renewal."
     },
     "p082": {
       "title": "Configure Static-Asset Caching",
       "tags": ["Caching", "CDN", "Static Assets"],
-      "short": "Use long caching for hashed static assets, short or conditional caching for HTML, and a CDN for large files.",
-      "content": "Configure static-asset caching so updates take effect immediately after release. Add content hashes to asset filenames and cache them for a long time, use short or conditional caching for page entry points, serve large files through a content delivery network, and check cross-origin responses. Deliver caching rules and an asset list, along with retest results for first visits and version updates."
+      "short": "Long cache for hashed assets, short or conditional cache for HTML, and a CDN for the big files.",
+      "content": "Make a new release visible as soon as it ships. Put a content hash in the asset filenames and cache them for a long time, use short or conditional caching for the page entry points, serve the large files from a content delivery network, and check the cross-origin responses. Deliver the caching rules and the asset list, along with the retest results for the first visit and for a version update."
     },
     "p078": {
       "title": "Configure Health Checks and Monitoring",
       "tags": ["Monitoring", "Health Checks", "Operations"],
-      "short": "Configure health checks and monitoring: probes, alerts on key metrics, and thresholds with sustained durations.",
-      "content": "Detect service problems as soon as they arise rather than waiting for users to report them. Configure liveness and readiness probes separately, report request volume, error rates, latency, and queue lengths, and include sustained durations in alert thresholds. Deliver probe configuration and lists of metrics and alerts, along with verification records for dependency failures and recovery."
+      "short": "Set up health checks and monitoring: probes, alerts on the key metrics, thresholds with a sustained duration.",
+      "content": "Hear about a broken service before the users report it. Set the liveness and the readiness probes apart, report the request volume, the error rate, the latency, and the queue length, and put a sustained duration into the alert thresholds. Deliver the probe configuration and the lists of metrics and alerts, plus the verification records from a dependency failure and its recovery."
+    },
+    "p-c83068bf69f1fe37": {
+      "title": "Find the Background Failures Nobody Notices",
+      "tags": ["Background Tasks", "Reliability", "Logging"],
+      "short": "Find the background tasks that fail unnoticed and just stop, log the failure, and carry on.",
+      "content": "Make sure a failed background task does not stop silently. Find the scheduled and background tasks where a failure goes unnoticed and the task simply sits there, write the failure into the log, and let the flow carry on. Deliver the places where failures go unnoticed, the changes you made, and the verification result after a failure."
     },
     "p-9c77c42cf1885f9e": {
       "title": "Improve Service Resilience",
       "tags": ["Reliability", "Rate Limiting", "Circuit Breaking"],
-      "short": "Set up rate limiting, circuit breaking, and degradation as layers of protection, using fault injection to verify the service stays up.",
-      "content": "Make the service degrade as expected when dependencies fail rather than becoming entirely unavailable. Set timeouts and rate-limit thresholds along the call chain, define circuit-breaking and degradation strategies, use retries only for retryable errors, and combine them with backoff, jitter, and retry limits. Deliver policy configuration and its rationale, along with fault-injection results and verification records for downstream recovery."
+      "short": "Put rate limiting, circuit breaking, and degradation in place, and verify it with fault injection.",
+      "content": "Keep the service standing when a dependency fails instead of going down with it. Set the timeouts and the rate-limit thresholds along the call chain, decide the circuit-breaking and the degradation rules, retry only the errors that can recover, stretch the gap between attempts with a random offset, and cap the number of retries. Deliver the policy configuration and why you chose it, plus the fault-injection results and the recovery verification."
     },
     "p079": {
       "title": "Configure Scheduled Tasks",
       "tags": ["Timed Jobs", "Scheduling", "Operations"],
-      "short": "Add scheduled tasks with failure retries, timeout protection, execution logs, and overlap prevention.",
-      "content": "Make scheduled tasks run reliably on time, with retries after failures that do not interfere with the next schedule. Define time zone, frequency, inputs, and completion criteria; configure failure retries, timeout protection, and logging for each task; and prevent overlapping runs. Deliver task configuration, a schedule list, and run records, along with recovery verification for failures, timeouts, and overlaps."
+      "short": "Add scheduled jobs with failure retries, timeout protection, execution logs, and no overlapping runs.",
+      "content": "Make the scheduled tasks run on time, retry when they fail, and not hold up the next run. Settle the time zone, the frequency, the inputs, and the acceptance criteria for completion. Give every task a retry on failure, a timeout guard, and a log entry, and keep two runs from overlapping. Deliver the task configuration, the schedule list, and the run records, plus the verification results for a failure, a timeout, and an overlap."
     },
     "p080": {
       "title": "Design a Data Backup and Recovery Plan",
-      "tags": ["Backups", "Recovery", "Operations"],
-      "short": "Design a backup and recovery plan and write recovery-drill steps that can be verified.",
-      "content": "Design a backup and recovery plan that can actually be rehearsed. Define backup scope and frequency, storage locations, encryption, and retention periods, and write recovery steps that include prerequisites and consistency checks. Deliver the backup policy and recovery runbook, along with drill records, restoration results, and remediation items."
-    },
-    "p-b10873fe5552849d": {
-      "title": "Protect User Data During Writes",
-      "tags": ["Data Safety", "Writes", "Loss Prevention"],
-      "short": "Prevent data loss when the application writes user files: use atomic writes, warn about external modifications first, and preserve the original file on failure.",
-      "content": "Make sure every write of a user data file by the application loses nothing and can recover from a failure. Write to a temporary file first and then replace atomically, check before saving whether the file was changed outside the application and offer a choice, and keep the original file with a clear error when the write fails. Deliver the write flow and the protection logic, with verification results for concurrent modification and a full disk."
+      "tags": ["Backup", "Recovery", "Operations"],
+      "short": "Design a backup and recovery plan you can actually rehearse, and write the recovery steps.",
+      "content": "Make it possible to get the data back when it is really gone, not just keep a copy on disk. Settle the backup scope and frequency, the storage location, the encryption, and the retention period, then write the recovery steps with their prerequisites and the consistency checks. Deliver the backup policy and the recovery runbook, plus the drill records, the restore results, and the items to fix."
     },
     "p083": {
       "title": "Troubleshoot 404s and Asset Paths",
-      "tags": ["404", "Debugging", "Assets"],
-      "short": "Investigate 404s and failed resource loads by checking request paths, the deployment root, and the path base.",
-      "content": "Find and fix the root causes of 404s and asset-loading failures. Identify failing URLs from request records and server logs, check the build manifest, deployment root, and base path, and verify access at both root and subpaths. Deliver root-cause evidence and the configuration fixes, along with retest results for every type of entry path."
+      "tags": ["404", "Debugging", "Static Assets"],
+      "short": "Chase down the 404s and failed assets, checking the request path, the deploy root, and the path base.",
+      "content": "Find the 404s and the assets that fail to load instead of guessing at paths. Pull the failing URLs out of the request records and the server log, compare the build manifest, the deploy root, and the path base, and check that both the root path and the subpaths work. Deliver the root-cause evidence and the configuration fixes, plus the retest results for every entry path."
     },
     "p-c58f35adece48a6d": {
       "title": "Troubleshoot Network Connectivity",
       "tags": ["Troubleshooting", "Networking", "Connections"],
-      "short": "Find why a connection fails by checking the network, ports, proxy, and certificates layer by layer.",
-      "content": "Find a concrete cause when a service cannot be reached, instead of retrying blindly. First determine whether the problem lies with the local machine, the local network, or the remote service, then check network reachability, port listening, proxies, and certificates layer by layer to locate the specific failing point. Deliver the cause, verification method, and corrective action, along with verification that the connection works after the fix."
+      "short": "Work out why the connection fails, checking the network, the ports, the proxy, and the certificates.",
+      "content": "Make a failed connection point at one specific layer instead of repeated retries. First work out whether it is this machine, the local network, or the other service, then walk down the network reachability, the listening ports, the proxy, and the certificates until you land on the failing step. Deliver the cause, the way to verify it, and the fix, plus the verification that the connection works afterwards."
     },
     "p085": {
       "title": "Troubleshoot Production Incidents",
-      "tags": ["Operations", "Incidents", "Logs"],
-      "short": "Troubleshoot production incidents: mitigate first, correlate logs and metrics to find the root cause, and provide a timeline after fixing it.",
-      "content": "Restore production service as quickly as possible and keep the incident response well documented. First take reversible mitigation measures, then correlate logs, metrics, and recent changes to locate and fix the root cause, and confirm the affected users, functionality, and time range. Deliver an incident timeline, response steps, and root-cause evidence, along with verification results and preventive measures."
+      "tags": ["Operations", "Incidents", "Logging"],
+      "short": "Mitigate the incident first, dig the root cause out of logs and metrics, and deliver a timeline.",
+      "content": "Get the production service back quickly and keep a record of what happened. Take the reversible mitigation steps first, then line up the logs, the metrics, and the recent changes to find the root cause and fix it, and confirm which users, which features, and which time span were hit. Deliver the incident timeline, the response steps, and the root-cause evidence, plus the verification results and the preventive measures."
     },
     "p-4e5df5c82934bb01": {
       "title": "Write Operations Automation Scripts",
       "tags": ["Operations", "Scripts", "Automation"],
-      "short": "Turn repetitive operations tasks into parameterized scripts that can be rerun safely.",
-      "content": "Turn daily operations tasks into scripts that can be run repeatedly. First document the steps and prerequisites, parameterize target objects and time ranges, and support dry runs, aborting on failure, and idempotent reruns. Deliver the scripts, usage instructions, and execution records from the test environment, flagging actions that require manual confirmation."
+      "short": "Turn the daily operations work into a script that takes parameters and can be rerun safely.",
+      "content": "Give the operations you repeat every day a script to run. Write down the steps and the prerequisites first, turn the target objects and the time range into parameters, support a dry run, stop on failure, and produce the same result when run again. Deliver the scripts, the usage instructions, and the records of running them in the test environment, marking the actions that need a human to confirm."
+    },
+    "p-1ed25ee499b4af92": {
+      "title": "Troubleshoot Process and File Locks",
+      "tags": ["Troubleshooting", "Processes", "Locks"],
+      "short": "Find the process holding a port or a file, handle it, and keep the operation safe to rerun.",
+      "content": "Free the port, the file, or the folder that is being held, so the operation can be run again safely. Find the process that holds it, confirm where it came from, shut it down safely, and retry the operation without touching any other process. Deliver where the lock came from, how you handled it, and the result of rerunning the operation, plus the suggestions for keeping it from happening again."
+    },
+    "p-0aad11c5093a9f8d": {
+      "title": "Troubleshoot Blank Pages and Errors",
+      "tags": ["Blank Page", "Errors", "Troubleshooting"],
+      "short": "Trace the console errors and network requests until the blank page or error is gone.",
+      "content": "Get the blank page or the error fixed so the feature works again. Start from the console errors and the network requests to find the root cause, check the resource loading, the API data and the runtime environment, then fix it and walk the main operations again. Deliver the root-cause explanation and the changes, with retests of the scenes that produced the error."
     }
   }
 }

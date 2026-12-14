@@ -8,16 +8,21 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://prompt.guanjihuan.com/">
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <script>
 try {
   var savedTheme = JSON.parse(localStorage.getItem('plib.theme.v1'));
   if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
-  var savedLanguage = JSON.parse(localStorage.getItem('plib.lang.v1'));
-  if (savedLanguage === 'en') document.documentElement.setAttribute('lang', 'en');
-} catch (e) { /* 使用默认暗色主题与中文 */ }
+} catch (e) { /* 使用默认暗色主题 */ }
+/* 404 可能是在 /en/ 或 /zh-en/ 下的缺失路径上触发的：按路径前缀定语言档 */
+(function () {
+  var seg = (location.pathname.split('/')[1] || '').toLowerCase();
+  var mode = seg === 'en' ? 'en' : (seg === 'zh-en' ? 'both' : 'zh');
+  document.documentElement.setAttribute('data-lang', mode);
+  if (mode === 'en') document.documentElement.setAttribute('lang', 'en');
+})();
 </script>
 <style>
   :root {
@@ -70,12 +75,32 @@ try {
   .brand-text small { margin-top: 3px; color: var(--fg-mute); font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; }
   /* 语言切换：与首页顶栏同一套按钮形态 */
   .lang-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
     padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px;
     background: transparent; color: var(--fg-dim);
     font-family: inherit; font-size: 11.5px; font-weight: 650; letter-spacing: .4px;
+    white-space: nowrap; text-decoration: none;
     cursor: pointer; transition: color .15s, border-color .15s, background .15s;
   }
   .lang-toggle:hover { color: var(--accent-fg); border-color: var(--accent); background: var(--accent-soft); }
+  /* 窄屏放不下「中文/EN」时换成短称「中英」 */
+  .lang-toggle .lg-short { display: none; }
+  @media (max-width: 440px) {
+    .lang-toggle .lg-full { display: none; }
+    .lang-toggle .lg-short { display: inline; }
+    .lang-toggle { padding: 0 6px; }
+  }
+
+  /* 中英并列（中文/En 档）：中文在前，英文在后，英文压暗一档 */
+  .bi-en { opacity: .8; margin-left: .45em; }
+  /* 标题与整段说明另起一行：两版分开摆，读起来不挤 */
+  .box > h1 .bi-en, .box > p:not(.hints) .bi-en { display: block; margin: 6px 0 0; font-size: .92em; }
+  /* 底部提示由中英两段组成：英文档只看英文，双语档两段都摆 */
+  .hint-text { min-width: 0; }
+  .hint-zh, .hint-en { display: block; }
+  .hint-en { display: none; }
+  html[data-lang="en"] .hint-zh { display: none; }
+  html[data-lang="both"] .hint-en { display: block; margin-top: 6px; }
 
   .code {
     margin: 0 0 10px; font-size: 56px; font-weight: 650; line-height: 1.05;
@@ -115,9 +140,9 @@ try {
 <body>
   <main class="box">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><img src="assets/icon-180.png" alt="" width="34" height="34"></span>
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/icon-180.png" alt="" width="34" height="34"></span>
       <span class="brand-text"><strong data-i18n="GUAN 提示词库">GUAN 提示词库</strong><small>PROMPT LIBRARY</small></span>
-      <button class="lang-toggle" type="button" id="btn-language" aria-label="EN: Switch to English" lang="en">EN</button>
+      <a class="lang-toggle" id="btn-language" href="/zh-en/" lang="zh-Hans" title="中文/EN: 中英对照 · Bilingual" aria-label="中文/EN: 中英对照 · Bilingual"><span class="lg-full">中文/EN</span><span class="lg-short">中英</span></a>
     </div>
 
     <p class="code" aria-hidden="true">404</p>
@@ -131,10 +156,13 @@ try {
 
     <p class="hints">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <span><span data-i18n="在首页按">在首页按</span> <code>/</code> <span data-i18n="直接搜索；分享链接形如">直接搜索；分享链接形如</span> <code data-i18n="#条目 id">#条目 id</code><span data-i18n="，带 id 的地址能直接定位到那一条提示词。">，带 id 的地址能直接定位到那一条提示词。</span></span>
+      <span class="hint-text">
+        <span class="hint-zh">在首页按 <code>/</code> 直接搜索；分享链接形如 <code>#条目 id</code>，带 id 的地址能直接定位到那一条提示词。</span>
+        <span class="hint-en" lang="en">On the home page, press <code>/</code> to search. Share links look like <code>#prompt id</code>; a URL with an id opens that prompt directly.</span>
+      </span>
     </p>
   </main>
-<script src="assets/i18n.js"></script>
-<script src="assets/404.js"></script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/404.js"></script>
 </body>
 </html>

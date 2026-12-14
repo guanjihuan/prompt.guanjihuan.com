@@ -1,0 +1,68 @@
+{
+  "category": {
+    "name": "Paper Ideation and Argument",
+    "desc": "The argument of the whole paper: the structure led by the conclusion, the rebuild around a theoretical framework, the mechanism, the repair of the logical gaps, the trade-offs in length, the statement of the contribution, and the testable propositions"
+  },
+  "prompts": {
+    "p195": {
+      "title": "Structure the Paper Around Its Core Conclusion",
+      "tags": ["Paper", "Outline", "Structure"],
+      "short": "Let the core conclusion drive the structure, and give each section its argument, evidence, and supporting figures and tables.",
+      "content": "Make every section serve the same conclusion. Structure the whole text around the core conclusion, find the key evidence that supports it, and write out for each section the argument, the evidence, and the figures and tables that back it, merging the routine result figures that do nearly the same job. Deliver the outline, the table mapping the figures and tables to the sections, and the migration list, noting the reason for each change and anything that cannot be compared."
+    },
+    "p196": {
+      "title": "Restructure the Paper Around a Theoretical Framework",
+      "tags": ["Paper", "Restructuring", "Narrative"],
+      "short": "Make the paper theory-driven: state the hypotheses and the predictions first, then support or refute them with the results.",
+      "content": "Rewrite the paper so a theoretical framework leads it. Go through the existing hypotheses, the conceptual framework, and the numerical results, then put forward the testable hypotheses and the predictions, and let the computed results support or refute them one by one. Deliver the outline of the new structure, the rewritten text, and a move list, marking where the argument changed."
+    },
+    "p198": {
+      "title": "Control and Balance the Paper's Length",
+      "tags": ["Paper", "Length", "Structure"],
+      "short": "Keep the main text to 5-6 pages and 3-5 figures and tables, and move the rest into the supplement.",
+      "content": "Keep the main text to 5 to 6 pages and 3 to 5 figures and tables in total, with the length of each section matching the job it has to do. Count the words and the figures and tables per section, and move the repetitive or the weakly connected content into the supplementary material. Deliver the main text, the length breakdown, and the change list, marking the reason for each addition and removal and what moved."
+    },
+    "p200": {
+      "title": "Rewrite a Tighter Version",
+      "tags": ["Paper", "Concision", "Rewriting"],
+      "short": "Compress the target section by 30%, merge the similar paragraphs, and keep the conclusions and the qualifiers.",
+      "content": "Compress the target section by 30% while keeping the conclusions and the qualifiers. If no section is named, work out which one the paper most needs shortened and say why, then cut the repeated setup, merge the paragraphs that overlap, and move the key derivation earlier. Deliver the tightened text and a list of the changes, marking what was merged or deleted and giving the new word count."
+    },
+    "p-120b9cec3cd91cd1": {
+      "title": "State What the Paper Contributes",
+      "tags": ["Paper", "Contribution", "Innovation"],
+      "short": "Say in three sentences what is new here, and relative to which work.",
+      "content": "Let the reviewer see the novelty at once. Compare against the closest existing work and write down what this paper adds, what assumption it changes and what new opening it creates, and how it differs from the most recent work. Deliver the list of contributions, the work each one is compared against, and where in the text it is supported."
+    },
+    "p-e2c249013803c869": {
+      "title": "Rewrite the Conclusions as Testable Claims",
+      "tags": ["Paper", "Conclusion", "Falsifiability"],
+      "short": "Turn each conclusion into a proposition a later reader could confirm or overturn.",
+      "content": "Keep the conclusions from hanging in the air. Rewrite each one as a proposition that can be confirmed or overturned, and say what data and what method would decide it. Deliver the list of propositions, the test that goes with each, and the gaps in the evidence as it stands."
+    },
+    "p-7330603263e7ae4a": {
+      "title": "Explain Mechanisms and Concepts Clearly",
+      "tags": ["Polishing", "Mechanism", "Expression"],
+      "short": "Explain the mechanism and the core concepts clearly, organize the manuscript around that thread, and do not just list data.",
+      "content": "Make the reader able to say what the mechanism and the core concepts are, instead of only seeing a list of data. Put the mechanism diagram and the meaning of the concepts into the story of the main text, let the data and the derivations serve the argument, and move the incidental details to the supplementary material. Deliver the revised manuscript and a note on the changes, and mark the paragraphs that still leave the reader to fill the gap themselves."
+    },
+    "p218": {
+      "title": "Fix Logical Gaps Throughout the Manuscript",
+      "tags": ["Polishing", "Logic", "Argument"],
+      "short": "Repair the logical gaps, fill in the missing steps, and flag circular reasoning and causal overreach.",
+      "content": "Join up the broken reasoning before a reviewer says the argument is thin. Rebuild the chain from premises to reasoning to conclusion, check that the definitions, the assumptions and the evidence come before the conclusions that rely on them, and flag the missing steps, the circular reasoning and the causal claims the evidence will not carry. Deliver the revised text and a table of the logical problems, each with its location, the kind of problem and the reason for the fix."
+    },
+    "p-635533e594cec2bd": {
+      "title": "Cut the Padding of Numbers and Statistics",
+      "tags": ["Paper", "Concision", "Statistics"],
+      "short": "Drop the numbers and statistics that back no conclusion, and move them into the supplementary material.",
+      "content": "Make the argument of the paper rest on its conclusions instead of on walls of numbers. Check what each statistic and each number is there for, keep only the ones that back the core conclusion, move the repeated significance tests and the listings of metrics into the supplementary material, and keep the sample sizes, the errors and the key numbers. Deliver the shortened text and a list of what was cut or moved."
+    },
+    "p-e1cc2ad9c62f36ba": {
+      "title": "Add the Mechanism Layer to the Discussion",
+      "tags": ["Paper", "Mechanism", "Argument"],
+      "short": "Give every main result a mechanism analysis, with causes and scales, not just statistics.",
+      "content": "Make the discussion say the mechanism behind the results instead of stopping at significance and trends. For each main result, add a stretch of mechanism analysis that says what drives what and whether the sizes and the scalings line up, and let the statistics stand as side evidence. Mark every inference that goes beyond the evidence as speculative. Deliver the rewritten discussion and the locations of the new analysis."
+    }
+  }
+}

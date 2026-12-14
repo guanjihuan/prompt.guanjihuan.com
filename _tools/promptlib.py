@@ -19,23 +19,32 @@ sys.path.insert(0, ROOT)
 import build as site_build  # noqa: E402
 
 
-def load(prompt_dir=None):
-    """读全部条目，返回 [{file, cat, title, id, tags, short, note, content}]。
+def load(prompt_dir=None, errors=None):
+    """读全部条目，返回 [{file, cat, section, title, id, tags, short, note, content}]。
 
     content 是条目正文（不含 id/t/s/n 注释行），与构建产物里的正文一致。
+
+    传入 errors 可以收集解析阶段的问题（正文为空、代码块没闭合等）。
+    不传就自己收集并在结束时打印——解析时出的错不能默默吞掉：
+    正文为空的条目会被直接丢弃，吞掉的话审计脚本会对着少了条目的库
+    报「全部通过」，而真正的问题只有 build.py --check 才看得见。
     """
     prompt_dir = prompt_dir or site_build.PROMPT_DIR
+    own_errors = errors is None
+    if own_errors:
+        errors = []
     out = []
     for fn in sorted(os.listdir(prompt_dir)):
         if not fn.endswith(".md"):
             continue
-        errors = []
         meta, items = site_build.parse_category(os.path.join(prompt_dir, fn), errors)
         cat = meta.get("name", fn)
+        section = meta.get("section", "")
         for it in items:
             out.append({
                 "file": fn,
                 "cat": cat,
+                "section": section,
                 "title": it["title"],
                 "id": it["id"],
                 "tags": it["tags"],
@@ -43,16 +52,23 @@ def load(prompt_dir=None):
                 "note": it["note"],
                 "content": it["content"],
             })
+    if own_errors and errors:
+        print("解析时发现 %d 个问题：" % len(errors))
+        for e in errors:
+            print("  - " + e)
     return out
 
 
 def scan_blob(it):
-    """条目里所有会被用户看到的文字：标题、正文、标签、简洁表达。
+    """条目里所有会被用户看到的文字：标题、正文、标签、简洁表达、备注。
 
     脱敏扫描用这个整体——专名可能藏在标签或简洁表达里，只扫正文会漏。
+    备注（<!-- n: -->）也一并扫：它会显示在卡片上，同样属于对外可见的文字。
     """
     parts = [it["title"], it["content"]]
     parts.extend(it["tags"])
     if it["short"]:
         parts.append(it["short"])
+    if it.get("note"):
+        parts.append(it["note"])
     return "\n".join(parts)

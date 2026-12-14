@@ -1,56 +1,56 @@
 {
   "category": {
-    "name": "Paper Components and Deliverables",
-    "desc": "Supplementary material, figure captions and table notes, acknowledgments and contributions, keywords, titles, reference entries, and compiled outputs"
+    "name": "Paper Elements and Outputs",
+    "desc": "The separate pieces of a paper: the standalone supplementary material, the captions, the acknowledgments and the contributions, the data and code availability statement, the keywords, the title, and the compiled output"
   },
   "prompts": {
     "p201": {
       "title": "Write Supplementary Material as a Standalone Document",
       "tags": ["Paper", "Supplementary Material", "Appendix"],
-      "short": "Organize content that does not fit in the main text as supplementary material or an appendix, and check cross-references.",
-      "content": "Ensure the supplementary material reads coherently on its own when reviewers want to examine the details. Turn content that does not fit in the main text into standalone supplementary material, organized into derivations, additional data, and parameter tables. Standardize figure, table, and equation numbering. Deliver a document that can be read independently, a table of moved content, and a list of cross-references, checking for undefined references and duplicate numbers."
+      "short": "Turn what does not fit in the main text into supplementary material or an appendix, and check the cross-references.",
+      "content": "Make the supplementary material readable on its own when a reviewer wants the details. Move the content the main text cannot hold into a standalone supplement, organize it as the derivations, the extra data and the parameter tables, and settle the numbering of the figures, the tables and the equations. Deliver a document that reads on its own, a migration table, and the list of cross-references, checking for the undefined references and the repeated numbers."
     },
     "p202": {
       "title": "Check How Figures Correspond to the Main Text",
-      "tags": ["Paper", "Figures", "Narrative"],
-      "short": "Check which argument each figure supports and whether the main text cites it, listing figures to add and references to revise.",
-      "content": "Ensure every figure supports a specific argument and is cited in the main text. Check each figure for the argument it supports and where it is cited, flagging figures with no corresponding argument and figures never cited in the main text. Deliver a figure-by-figure correspondence table and a list of revisions, identifying figures to add, figures to revise, and missing in-text citations, with priorities for each item."
+      "tags": ["Paper", "Figure", "Narrative"],
+      "short": "Check which claim each figure supports and whether the text cites it, and list what to fix.",
+      "content": "Make every figure support one clear argument and actually get cited in the text. Go figure by figure, note the argument it supports and where it is cited, and flag the figures that support no claim and the figures the text never cites. Deliver a figure-by-figure correspondence table and a list of the changes, with the figures to add, the figures to change and the citations to insert, in priority order."
     },
     "p206": {
       "title": "Complete Figure and Table Captions",
       "tags": ["Paper", "Figure Captions", "Table Notes"],
-      "short": "Check figure and table captions: figures must be understandable without the main text, and table notes must explain units, error meanings, and special symbols.",
-      "content": "Complete the caption for every figure and table so reviewers can understand them without consulting the main text. Figure captions must state the content, axes, units, and meaning of each curve. Table notes must supply error definitions and special symbols. Standardize terminology and numbering. Deliver the revised captions and notes with an itemized checklist, separately listing any data, definitions, or error explanations still missing."
+      "short": "Check the captions: each figure must stand alone, and the notes must give the units and the error meanings.",
+      "content": "Make every figure and table readable without turning to the main text. Work through them one by one and complete the captions and the notes: the figure caption says what is shown, the axes, the units and what each curve means, and the table notes add the error definitions and the special symbols, with the terms and the numbering kept consistent. Deliver the finished captions and notes with a checklist, and list separately the data, the definitions or the error explanations that are still missing."
     },
     "p207": {
       "title": "Complete Acknowledgments and Author Contributions",
       "tags": ["Paper", "Acknowledgments", "Authorship"],
-      "short": "Complete the acknowledgments and author contributions, and use only confirmed information for authorship.",
-      "content": "Acknowledge everyone who should be acknowledged and clearly attribute each contribution. Complete the acknowledgments and author-contribution statements based on actual contributions. Use only confirmed information for authorship, record funding, assistance, and computing-resource support, and identify the person responsible for each type of contribution. Deliver two paragraphs ready for inclusion in the paper and a list of information sources, with a separate list of items requiring confirmation."
+      "short": "Complete the acknowledgments and the author contributions, using only confirmed names.",
+      "content": "Make sure nobody who deserves credit is left out and that each contribution is attributed. Fill in the acknowledgments and the author contribution statement from what was actually done, put only confirmed names on the author list, and record the funding, the help and the computing support. Deliver the two paragraphs ready to drop into the paper, the list of where the information came from, and the items that still need confirming."
     },
     "p208": {
       "title": "Propose Paper Keywords",
       "tags": ["Paper", "Keywords", "Search"],
-      "short": "Write 5–8 keywords covering the research subject, methods, core metrics, and field, balancing general concepts and search terms.",
-      "content": "Propose 5–8 keywords based on the research subject, methods, core metrics, and field. Balance general concepts in the field with terms actually used in searches, retain phrases that distinguish this work, and merge synonymous expressions. Deliver a keyword list ordered by importance, annotating each keyword with its location in the main text and its role in retrieval."
+      "short": "Draft 5 to 8 keywords that make the paper findable and distinct, and say which search each one supports.",
+      "content": "Make the paper easy to find and easy to tell apart from the work around it. Pick 5 to 8 keywords from the research subject, the method, the core metrics and the field, mixing the general words with the words people actually type in. Deliver the keywords in order, mark where each one shows up in the text and which search it supports, and merge the synonyms."
     },
     "p210": {
       "title": "Propose Paper Titles",
       "tags": ["Paper", "Title", "Abstract"],
-      "short": "Propose 10 title candidates based on the core problem, methods, and findings, covering concise, method-focused, and finding-focused styles.",
-      "content": "Provide enough accurate, specific, discoverable title candidates in one pass. Propose 10 titles based on the core problem, methods, and main findings, covering concise, method-focused, and finding-focused styles. State only contributions supported by evidence. Deliver the 10 candidates with an explanation of their categories, recommend 3 with reasons, and list words that should be avoided."
-    },
-    "p-22ab9e420652dbef": {
-      "title": "Generate Properly Formatted Reference Entries",
-      "tags": ["References", "Citations", "Entries"],
-      "short": "Generate importable reference entries in the target citation style, checking the fields and flagging the uncertain ones.",
-      "content": "Generate the entries in the target citation format so they can be imported straight into EndNote or Zotero, or turned into a BibTeX file, without filling in fields by hand. Check the author, title, journal, volume, issue, pages, and DOI, and unify abbreviations and capitalisation. Deliver the entry file and the import result, marking the missing fields and the doubtful references."
+      "short": "Draft 10 candidate titles from the core question, the method and the findings, in three styles: plain, method-led, and finding-led.",
+      "content": "Make the titles accurate, specific and searchable, and give all the candidates in one go. Draft 10 titles from the core question, the method and the main findings, covering the plain, the method-led and the finding-led styles. Deliver the 10 candidates with a note on each style, recommend 3 of them and say why, and list the words to steer clear of."
     },
     "p209": {
       "title": "Compile the Paper and Check the Output",
       "tags": ["Paper", "Compilation", "PDF"],
-      "short": "Compile the paper to PDF and check the output: page count, embedded fonts, image resolution, and any overflow or misalignment.",
-      "content": "Compile the main text and the supplementary material into PDFs and check the output. Handle the blocking errors, look for undefined references, duplicate numbering, and missing files, then check the page count, font embedding, image resolution, and the overflow and misalignment of the layout. Deliver the PDFs, the compile log, and the problem list, marking the fixed items and the warnings still to judge."
+      "short": "Compile the paper to PDF and check the output: page count, embedded fonts, image resolution, overflow and misalignment.",
+      "content": "Make sure both the main text and the supplementary material compile to PDF. Compile them separately, clear the errors that block the build, look for the undefined references, the repeated numbers and the missing files, then check the page count, the embedded fonts, the image resolution and the overflow. Deliver the PDFs, the compile log and the list of problems, marking what is fixed and the warnings that still need a decision."
+    },
+    "p-e5a4e4fa3d4b8ab1": {
+      "title": "State What Data and Code Are Available",
+      "tags": ["Reproduction", "Data", "Availability"],
+      "short": "Say what a reader can get, how to get it, and what is missing.",
+      "content": "Make sure anyone trying to reproduce this knows who to ask for what. List the data, the code, the models and the environment you will release, say how to get them, under what license and at which version, and for the parts you will not release give the reason for withholding it and an alternative way to verify the result. Deliver the availability list, the access instructions and the statement about the code."
     }
   }
 }

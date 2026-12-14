@@ -1,62 +1,74 @@
 {
   "category": {
-    "name": "Plotting and Charts",
-    "desc": "Publication-quality plotting, axes and numerical display, vector export, self-explanatory figures, and standards for flowcharts and multi-panel figures"
+    "name": "Figures and Charts",
+    "desc": "Choosing and drawing the figures: pick the chart by the analytical goal, draw publication-quality figures and standardized schematics, standardize the axes and the numerical display, export vector graphics, make each figure read on its own, check the flowcharts against the code, lay out multi-panel figures, unify the color theme, and standardize the error bars"
   },
   "prompts": {
     "p232": {
       "title": "Create Publication-Quality Figures",
       "tags": ["Plotting", "Academic", "Reproducibility"],
-      "short": "Use Python to create paper figures, saving the code, data, and images in commonly used formats.",
-      "content": "Produce figures that meet journal publication standards and can be regenerated simply by changing the data. Use Python to create publication-quality figures. Define the horizontal and vertical axes according to the meaning of the data, label units and legends, and put all plotting parameters into reproducible code. Deliver the code, a description of the data, and PNG and PDF images, encoding series with both color and line style."
+      "short": "Draw the paper figures with Python and keep the code, the data, and the images together.",
+      "content": "Make the figures good enough for a journal and possible to redraw when the data changes. Use Python to draw the paper figures, set the axes to what the data means, label the units and the legend, and put the plotting parameters into code that reproduces the figure. Deliver the code, a description of the data, and the PNG and PDF images, with the color and the line style both encoding the series."
     },
     "p238": {
       "title": "Create a Standardized Schematic",
       "tags": ["Schematic", "Vector", "Figure"],
-      "short": "Create a standardized schematic with arrows showing direction, and deliver a vector version and a black-and-white preview.",
-      "content": "Create a schematic of a model or process whose relationships and directions of action can be understood without reading the main text. Use consistent geometric shapes and line styles for the same meanings, use arrows to show direction and functional relationships, and standardize fonts and line widths. Deliver an editable source file, a vector graphic, and a black-and-white preview. The caption must explain every symbol and use terminology consistent with the main text."
+      "short": "Draw a standard schematic with the arrows showing the direction, and deliver the vector file and a black-and-white preview.",
+      "content": "Make the schematic of the model or the process readable without the main text. Use the same geometric shapes and line styles for the same meanings, use the arrows to show the direction and what acts on what, and standardize the fonts and the line widths. Deliver the editable source file, the vector figure, and a black-and-white preview, with a caption that explains every symbol and uses the same terms as the text."
     },
     "p-02e30347a2599560": {
       "title": "Standardize Chart Axes and Numerical Display",
       "tags": ["Plotting", "Axes", "Numerical Display"],
-      "short": "Make chart axes easy to read: match ranges and ticks to the data, avoid misleading truncation or nonzero baselines, and use appropriate notation for orders of magnitude.",
-      "content": "Make the axes and numerical values easy to read and not misleading. Choose ranges and tick marks according to the data distribution, and label any truncation or magnified inset. As a rule, bar charts must use a zero baseline on the vertical axis; when other chart types use a nonzero baseline, do not exaggerate differences. Scientific notation may be used for extreme orders of magnitude, and decimal places must match the precision. Deliver the figures and verification results."
+      "short": "Match the axis range and ticks to the data, flag any truncation, and do not mislead with the baseline.",
+      "content": "Make the axes and the numbers easy to read and hard to misread, choosing the range and the ticks from the distribution of the data and labeling any truncation or zoomed inset. Bar charts should start at zero on the vertical axis, and when another chart type starts above zero it must not exaggerate the difference. Use the scientific notation for the extreme magnitudes and match the decimals to the precision. Deliver the figures and a record of the checking."
     },
     "p-2589750faa406eb8": {
       "title": "Export Charts as Vector Graphics",
       "tags": ["Plotting", "Vector Graphics", "Export"],
-      "short": "Export the figures in vector format so they remain sharp when enlarged, with fonts and line widths preserved.",
-      "content": "Ensure that the delivered figures remain sharp when enlarged. Modify the plotting scripts to export vector formats, embedding fonts or converting them to paths and ensuring that line widths and transparency do not change with the format. Save bitmap versions separately at resolutions appropriate to their intended uses. Deliver both vector and bitmap versions, and check their clarity at the intended print size."
+      "short": "Export in a vector format so the figure stays sharp when enlarged, with the fonts and line widths intact.",
+      "content": "Make the delivered figures stay sharp when they are enlarged. Change the plotting scripts to export the vector formats, embed the fonts or convert them to paths, keep the line widths and the transparency unchanged by the format, and save the bitmap versions at the resolution each use needs. Deliver both the vector and the bitmap version and check the clarity at the print size."
     },
     "p233": {
       "title": "Check Whether Figures Are Self-Explanatory",
       "tags": ["Plotting", "Schematic", "Self-Explanatory"],
-      "short": "Check each figure for whether it can be understood independently of the main text, fill in missing elements, and deliver revised figures.",
-      "content": "Check whether every figure in the manuscript can be understood independently of the main text. Fill in missing axes, units, and legends. Mark key processes and causal directions in schematics, and label mechanisms with insufficient evidence as schematic. Deliver a figure-by-figure checklist and the revised figures, explaining the core message of each figure."
+      "short": "Check each figure on its own, fill in what is missing, and deliver the revised figures.",
+      "content": "Check that every figure in the manuscript can be read without the main text. Fill in the missing axes, units, and legends, mark the key process and the causal directions on the schematics, and mark the mechanisms that rest on weak evidence as schematic. Deliver the figure-by-figure checklist and the revised figures, saying what each figure is meant to convey."
     },
     "p234": {
       "title": "Check the Flowchart Against the Algorithm",
-      "tags": ["Flowchart", "Algorithm", "Review"],
-      "short": "Check the flowchart against the code, reconstruct the execution process, and identify omitted branches and incorrect loops.",
-      "content": "Make sure the flowchart describes exactly what the code does. Reconstruct the execution process from the inputs and state transitions, compare it with the code to find omitted branches and incorrect loops, and walk through normal, boundary, and failure cases. Deliver a list of algorithm issues and a revised flowchart. If the strategy is adjusted, provide the rationale and a comparison of the results."
+      "tags": ["Flowchart", "Algorithm", "Inspection"],
+      "short": "Check the flowchart against the code, trace the execution, and find the missing branches and the erroneous back-edges.",
+      "content": "Make the flowchart say the same thing as the code. Rebuild the execution from the inputs and the state transitions, compare it with the code to find the missing branches and the erroneous back-edges, and walk through a normal case, a boundary case, and a failure case. Deliver the list of the algorithm problems and the revised flowchart, with the reason and a result comparison when the strategy changes."
     },
     "p235": {
-      "title": "Standardize Multi-Panel Figure Layout",
-      "tags": ["Plotting", "Layout", "Standards"],
-      "short": "Standardize multi-panel figure layout parameters and check panel numbering, cross-references, and export dimensions.",
-      "content": "Make the multi-panel figure clear and readable at its target publication size. Standardize font sizes, line widths, and panel spacing. Complete every axis with its variable and unit, and distinguish series using colorblind-friendly encodings that also remain distinguishable in grayscale. Deliver the revised figure and layout parameters, checking panel labels, references, and export dimensions panel by panel."
+      "title": "Standardize Multi-Panel Figure Typography",
+      "tags": ["Plotting", "Typography", "Conventions"],
+      "short": "Standardize the multi-panel layout, and check the panel numbering, the cross-references, and the export size.",
+      "content": "Make the multi-panel figure readable at the size it will be printed. Standardize the font sizes, the line widths, and the spacing between the panels, complete every axis with its variable and its unit, and separate the series with encodings that work for color-blind readers and still read in grayscale. Deliver the revised figure and the layout parameters, checking panel by panel that the numbering, the cross-references, and the export size all line up."
     },
     "p236": {
       "title": "Unify the Color Theme Across a Figure Set",
       "tags": ["Plotting", "Color Palette", "Style"],
-      "short": "Define a color palette for the figure set, with hexadecimal values and a mapping to their roles.",
-      "content": "Define a consistent set of color rules for the entire figure set. Assign primary, secondary, and neutral colors by series and level of emphasis. Use the same color for the same variable across figures, and add line styles or markers to any series distinguished by color alone. Deliver a table mapping hexadecimal color values to their roles, explaining limitations for color, grayscale, and light or dark backgrounds."
+      "short": "Give the figure set one palette, with the hex values and what each color is for.",
+      "content": "Set one set of color rules for the whole figure set. Split the colors into primary, secondary, and neutral by the series and by how much they matter, keep the same variable the same color across the figures, and add a line style or a marker to any series told apart by color alone. Deliver the hex values and a table of what each one is for, and state the limits of each one in color, in grayscale, and on light and dark backgrounds."
     },
     "p237": {
       "title": "Standardize Error Bars and Statistical Presentation",
       "tags": ["Plotting", "Statistics", "Error"],
-      "short": "State what the error bars represent and the sample size, and handle outliers according to predefined rules.",
-      "content": "Ensure there is a ready answer when reviewers ask what the error bars represent and how large the sample is. State whether error bars show standard deviation, standard error, or confidence intervals. In the caption, specify the sample size, replication level, and calculation method, and handle outliers according to predefined rules. Deliver a description of the statistical conventions and recalculation code, and verify the error values against the source data."
+      "short": "State what the error bars mean and the sample size, and set the outlier rule in advance.",
+      "content": "Have an answer ready when a reviewer asks what the error bars mean and how large the sample is. Say whether they show the standard deviation, the standard error, or the confidence interval, put the sample size, the replication level, and the calculation method in the caption, and handle the outliers by a rule fixed in advance. Deliver the note on the statistical definitions and the code that recomputes them, and check the error values against the source data."
+    },
+    "p-1a361bc4f511039a": {
+      "title": "Draw Forest Plots and Funnel Plots",
+      "tags": ["Forest Plot", "Funnel Plot", "Plotting"],
+      "short": "Order the forest plot by effect size, draw the funnel symmetry axis, deliver the plotting code and a reading guide.",
+      "content": "Let the reader judge for themselves how stable the result is. Order the forest plot by the effect size and the confidence interval and mark the pooled estimate and the weights, draw the funnel plot with its axis of symmetry and the representative dashed line, and interpret any possible bias under the rule fixed in advance. Deliver the figures, the plotting code, and a note on how to read them."
+    },
+    "p268": {
+      "title": "Choose Appropriate Charts",
+      "tags": ["Data", "Charts", "Selection"],
+      "short": "Match the chart to the goal: bars for category comparisons, histograms or box plots for distributions, line plots for trends.",
+      "content": "Pick the chart that suits the analysis. Choose by the variable type and the sample size: bars for the category comparisons, a histogram or a box plot for the distributions, scatter plots for relationships and line plots for trends. Deliver the chart choice table and the example figures."
     }
   }
 }

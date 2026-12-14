@@ -1,50 +1,44 @@
 {
   "category": {
-    "name": "Cleanup and Archiving",
-    "desc": "Project closeout, archiving and local-junk cleanup, retiring content and updating references, removing old names and codenames, process locks and deletion recovery"
+    "name": "Code Cleanup and Archiving",
+    "desc": "Remove what is no longer needed and keep a way back: close the project out, archive the obsolete files, clear the local junk, retire the content and rewrite the references, the old names and codenames, and the recoverable deletion"
   },
   "prompts": {
     "p058": {
       "title": "Clean Up and Update Documentation",
       "tags": ["Cleanup", "Closeout", "README"],
-      "short": "Bring documentation up to date with the project's current state while preserving the real test cases.",
-      "content": "At project closeout, bring documentation up to date with the current state without accidentally deleting the real test cases. Check that the README matches actual functionality and commands, correct outdated descriptions, and add missing explanations. Deliver a list of documentation changes and the results of checking that tests were retained, along with a record of verifying the documented steps by following them."
+      "short": "Bring the documentation in line with the project as it is now, and keep the official test cases.",
+      "content": "Get the documentation in line with the project at closeout without deleting the official test cases by accident. Check that the README matches what the project does and the commands it lists, correct the descriptions that went stale, add the missing instructions, confirm the official test files are still there one by one, and leave the temporary scripts alone. Deliver the list of documentation changes and the checking result on the tests you kept, plus the record of following the documented steps yourself."
     },
     "p059": {
       "title": "Archive Obsolete and Unrelated Files",
-      "tags": ["Archiving", "Backups", "Obsolete Files"],
-      "short": "Move obsolete and unrelated files into an archive directory, classify them by references, and update affected paths.",
-      "content": "Leave only actively used content in the workspace while archiving obsolete files in a traceable way. Classify files by references: keep the ones in use, move the unrelated ones into an archive directory, and list the ones awaiting confirmation separately with a reason. After moving files, update affected paths and configuration. Deliver lists of files moved out and retained, along with reference changes and how to trace the archived files."
+      "tags": ["Archiving", "Backup", "Obsolete Files"],
+      "short": "Move the obsolete and unrelated files into an archive folder, sort them by references, and fix paths.",
+      "content": "Leave only the files still in use in the workspace, and keep the obsolete ones retrievable. Sort the files by what refers to them: keep the ones in use, move the unrelated ones into an archive folder, and list the ones waiting for a decision separately with a reason. After moving them, fix the paths and the configuration that pointed at them. Deliver the lists of what moved out and what stayed, plus the reference changes and the way to get the archived files back."
     },
     "p061": {
       "title": "Clean Up Local Junk",
       "tags": ["Cleanup", "gitignore"],
-      "short": "Remove ignored local junk, listing everything before deletion and leaving tracked files untouched.",
-      "content": "Clear accumulated local junk without losing a single tracked file. Identify temporary directories, coverage reports, logs, and caches; exclude tracked files; and list paths and disk usage before deleting anything. Deliver what was cleaned up and retained, along with the space freed and verification that tracked files were unaffected."
+      "short": "Clear out the ignored local junk, list everything before you delete it, and leave the tracked files alone.",
+      "content": "Stop the temporary files and the caches from piling up, and keep every tracked file. Pick out the temporary folders, the coverage reports, the logs, and the caches, leave the tracked files out of it, list the paths and the disk usage, and only then delete. Deliver what you cleaned up and what you kept, plus the space freed and the checking result that the tracked files were untouched."
     },
     "p310": {
       "title": "Retire Content and Update References",
       "tags": ["Retirement", "Links", "References"],
-      "short": "Retire the content to be removed, redirect internal references to replacement pages or remove them, flag external references for confirmation, and check for broken links.",
-      "content": "Leave no broken links after content is retired. Find internal links, documentation, navigation, and external references pointing to the content being removed; change each to a replacement page or remove it; keep the reason each item was retired; and confirm that targets are reachable. Deliver a list of reference changes and broken-link results, flagging external references that require manual confirmation."
+      "short": "Take the retired content down, point the internal references at a replacement page or remove them.",
+      "content": "Leave no broken link behind the content you retire. Search out the internal links, the documentation, the navigation, and the external references that point at the content going away, move each one to a replacement page or delete it, keep the reason it was retired, and confirm the target opens. Deliver the list of reference changes and the broken-link check results, marking the external references that need a human to confirm."
     },
     "p-1b13f8cc63e501f1": {
       "title": "Remove Old Names and Internal Codenames",
       "tags": ["Cleanup", "Naming", "Consistency"],
-      "short": "After a rename, replace the old name and internal codename everywhere in the code, the docs, and the interface, leaving no leftovers.",
-      "content": "Leave only one way of naming things in the project. List where the old name and internal codenames appear, covering code identifiers, configuration keys, documentation, interface text, and artifact names, replace each one, and double-check for omissions. Deliver the replacement list and the leftover check results, marking the places that cannot change for now because of external dependencies."
-    },
-    "p-1ed25ee499b4af92": {
-      "title": "Investigate Process and File Locks",
-      "tags": ["Troubleshooting", "Processes", "Locks"],
-      "short": "Find and handle processes holding ports or files so the operation can be rerun safely.",
-      "content": "When an operation is blocked because a file, directory, or port is in use, identify the source and release it safely. Find the process holding the port, file, or directory and confirm its origin, terminate it safely, and retry the operation without touching anything outside this task. Deliver the lock source, how it was handled, and the result of rerunning the operation, along with suggestions for preventing recurrence."
+      "short": "After the rename, swap the old name and codename everywhere in the code, the docs, and the interface.",
+      "content": "Leave the project with only one way of naming things, with no shadow of the old name. Find where the old name and the internal codenames appear, covering the code identifiers, the configuration keys, the documentation, the interface text, and the artifact names, swap each one, and review it once more to catch what was missed. Deliver the replacement list and the leftover check result, marking the places you cannot change yet because of an external dependency."
     },
     "p-3a4baf32c285f2c4": {
       "title": "Implement Undo and Recovery for Deletions",
-      "tags": ["Deletion", "Recovery", "Accidental-Deletion Prevention"],
-      "short": "Add a recycle bin and undo support to deletion: restore mistaken deletions and confirm again before permanent emptying.",
-      "content": "Make deletions reversible so accidental deletion does not lose data. Send deleted items to a recycle bin that retains their original category information, support individual and bulk restoration, require another confirmation before permanently emptying it, and clean it up automatically when items expire. Deliver the recycle-bin implementation and restoration flow, along with verification results for deletion, restoration, and expiration cleanup."
+      "tags": ["Removal", "Recovery", "Accidental-Deletion Prevention"],
+      "short": "Give the deletion a recycle bin and an undo, and confirm once more before emptying it.",
+      "content": "Make a deletion reversible so a mistake does not lose the data. Send deleted items to a recycle bin that keeps their original category information, allow restoring them one by one or in batches, ask for a second confirmation before emptying it for good, and clear it out automatically when the items expire. Deliver the recycle-bin implementation and the restore flow, plus the verification results for deleting, restoring, and expiring."
     }
   }
 }

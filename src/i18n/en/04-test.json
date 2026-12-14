@@ -1,62 +1,68 @@
 {
   "category": {
     "name": "Testing and Verification",
-    "desc": "Add tests, run tests, address flaky tests, perform end-to-end and regression verification, and generate test data"
+    "desc": "Guard the behavior with tests: add the unit tests, run the whole suite, remove the flaky ones, cover the critical paths, verify a flow end to end, and set up the benchmarks"
   },
   "prompts": {
     "p029": {
       "title": "Add Unit Tests",
       "tags": ["Testing", "Unit Tests"],
-      "short": "Add unit tests for the module covering normal, boundary, and exceptional paths.",
-      "content": "Give the module's public behavior independently runnable tests as a safety net. First define the public behavior and dependency boundaries, cover normal, boundary, and exceptional paths, and isolate external dependencies with controllable test doubles. Deliver the test files and run command, and explain any uncovered branches."
+      "short": "Add unit tests for the module covering the normal, boundary, and error paths.",
+      "content": "Give the module's public behavior tests that can run on their own. Write down the public behavior and the dependency boundaries first, cover the normal, boundary, and error paths, and swap the outside dependencies for fakes you control. Deliver the test files and the command to run them, and say which branches are still uncovered."
     },
     "p030": {
       "title": "Get the Full Test Suite Passing",
       "tags": ["Testing", "Verification"],
-      "short": "Run the full test suite, locate the cause of each failure, and fix them until the tests genuinely pass.",
-      "content": "Make all tests genuinely pass rather than being skipped. Group errors to locate and fix root causes, distinguishing among product code, test code, and environment issues. Confirm the cause of each failure before changing anything, and do not make the results green by skipping or deleting test cases. Deliver a failure classification and the locations changed, with the complete run results."
+      "short": "Run the whole suite, find out why each failure happens, and fix it for real.",
+      "content": "Make every test genuinely pass, not pass because cases were skipped or deleted. Group the errors and find the root cause of each, tell the product code, the test code, and the environment apart, and only change something once you know the cause. Deliver the failure classification and the locations changed, with the full run output."
     },
     "p-0d73469426537a9c": {
       "title": "Eliminate Flaky Tests",
       "tags": ["Testing", "Stability", "Troubleshooting"],
-      "short": "Find why tests fail randomly and fix them so they pass repeatedly.",
-      "content": "Make randomly failing tests stable instead of relying on reruns to pass. Collect failure samples and execution environments, reproduce the failures, and distinguish intermittent from consistent failures. Then investigate shared state, timing dependencies, and external dependencies. Deliver failure samples, the fixes, and records of consecutive runs, marking any cases that remain unstable."
+      "short": "Find out why the test fails at random and fix it so it passes again and again.",
+      "content": "Make the randomly failing tests stable instead of relying on a rerun to pass. Collect the failure samples and the environments they ran in, reproduce them and tell the intermittent failures from the consistent ones, then look at shared state, timing dependencies, and outside dependencies. Deliver the failure samples, the changes, and the record of consecutive runs, marking the cases that are still flaky."
     },
     "p031": {
       "title": "Verify Feature Flows End to End",
       "tags": ["Testing", "Verification", "End to End"],
-      "short": "Operate each feature for real according to the feature list, cover exceptions and boundaries, and record expected and actual results.",
-      "content": "Actually operate every feature instead of declaring it sound based only on reading code. Follow the feature list, covering main flows, exceptional paths, and key boundaries, and check interface feedback and recovery from dangerous operations. Deliver expected and actual results for every step, marking features that were not tested hands-on."
+      "short": "Work through the feature list for real and record expected and actual results.",
+      "content": "Make sure every feature has actually been operated rather than declared fine after reading the code. Follow the feature list, covering the main flow, the error paths, and the key boundaries, and check the UI feedback and the recovery after a risky action. Deliver the expected and actual result for each step, marking the features you did not exercise."
     },
     "p032": {
       "title": "Add Regression Tests",
       "tags": ["Testing", "Regression"],
-      "short": "Add regression tests that keep this change or defect from coming back, and confirm they reproduce the original problem before the fix.",
-      "content": "Add regression tests for this change or defect to prevent recurrence. Identify the affected public behavior and key boundaries, and confirm that the tests reproduce the original problem before the fix. Deliver the test cases and a list of affected behavior, with run results and remaining uncovered risks."
+      "short": "Add regression tests for this change so the problem cannot come back.",
+      "content": "Add regression tests for this change or defect so it cannot come back. Find the public behavior and the key boundaries it touches, and confirm the tests reproduce the original problem before the fix. Deliver the test cases and the list of affected behavior, with the run results and the risks still uncovered."
     },
     "p033": {
       "title": "Fill Critical Test Coverage Gaps",
       "tags": ["Testing", "Coverage"],
-      "short": "Add test cases for exceptions and boundaries based on business impact, with before-and-after coverage data.",
-      "content": "Find key branches not covered by tests and add the missing cases. Prioritize by business impact, cover exceptional paths and boundary conditions, and write the tests using the existing test structure. Deliver the new cases and before-and-after coverage data, and list the remaining gaps."
+      "short": "Find the uncovered branches, fill them in, and show the before and after.",
+      "content": "Make sure the important branches are backed by a test. Find the branches the tests miss and add the missing cases, rank them by business impact, cover the error paths and the edge cases, and write them in the shape the existing tests already use. Deliver the new cases and the coverage before and after, and list what is still missing."
     },
     "p034": {
       "title": "Establish Benchmarks",
       "tags": ["Testing", "Performance", "Benchmarks"],
-      "short": "Write benchmarks for the module and record elapsed time and memory usage.",
-      "content": "Establish comparable time and memory benchmarks for the module's key paths. Fix the input size, runtime environment, and repetition count, record elapsed time and memory usage, and measure multiple times to distinguish trends from fluctuations. Deliver the benchmark code, run command, and raw results."
+      "short": "Write a benchmark for the module and keep a baseline to compare against.",
+      "content": "Leave comparable time and memory baselines for the key paths of a module. Fix the input size, the environment, and the number of repeats, record the time and the memory, and measure it at least five times so a trend can be told from noise. After a change, compare the new numbers against the baseline item by item and flag anything outside the range you set. Deliver the benchmark code, the command, and the comparison conclusion."
     },
     "p-43610bb4b5e15e90": {
       "title": "Generate Test Data",
       "tags": ["Testing", "Data", "Fixtures"],
-      "short": "Generate normal, boundary, exceptional, and large-volume test data for the feature, with repeatable generation.",
-      "content": "Generate reusable test data for the feature or tests. Define field constraints and relationships, fix the random seed, and cover normal, boundary, exceptional, and representative large-volume scenarios. Deliver the generation script and sample data, containing no real personal information or production credentials."
+      "short": "Build test data that can be generated again and again for the feature.",
+      "content": "Build test data the feature or the tests can use again and again. Write down the field constraints and the relationships, fix the random seed, and cover the normal, boundary, error, and a representative large-volume case. Deliver the generation script and the sample data, with no real personal information or production credentials in it."
     },
     "p035": {
       "title": "Write a Reproducible Verification Script",
       "tags": ["Testing", "Scripts", "Reproduction"],
-      "short": "Write a reproducible verification script: pin dependency versions, execution order, and random seed, and return a nonzero status on failure.",
-      "content": "Make every run of the verification script reproduce the same conclusion. Accept input parameters and run the complete workflow, pin dependency versions, execution order, and random seed, and return a nonzero status on failure. Deliver the script and sample inputs, with the run command and expected output."
+      "short": "Set the acceptance criteria before you start, then write a script that gives the same answer every time.",
+      "content": "Make every run of the verification script reach the same conclusion, with the acceptance criteria fixed before you start. Take the input parameters and run the whole flow, pin the dependency versions, the execution order, and the random seed, and return a nonzero status on failure without loosening the acceptance criteria because the result is disappointing. Deliver the script and the sample inputs, with the command to run it and the expected output."
+    },
+    "p-baa6a994322b8815": {
+      "title": "Check Whether the Critical Paths Have Tests",
+      "tags": ["Testing", "Coverage", "Critical Paths"],
+      "short": "Decide which paths are least allowed to fail, then close the test coverage gaps on them.",
+      "content": "First decide which paths are least allowed to fail, then check whether those paths have tests covering them. Add the missing ones and correct the wrong ones, and make sure each case really runs. Deliver the coverage comparison, the cases you added, and the run record."
     }
   }
 }

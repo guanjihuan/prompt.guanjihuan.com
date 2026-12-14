@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-theme="dark">
+<html lang="__HTML_LANG__" data-theme="dark" data-lang="__MODE__">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,31 +10,30 @@
 <meta property="og:title" content="GUAN 提示词库 · 按场景分类的常用提示词">
 <meta property="og:description" content="从工程实现到学术写作，反复验证过的提示词按场景分类，搜索即取、复制即用，无需登录。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://prompt.guanjihuan.com/">
-<meta property="og:image" content="https://prompt.guanjihuan.com/assets/og.png">
+<meta property="og:url" content="__CANONICAL__">
+<meta property="og:image" content="__OG_IMAGE__">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GUAN 提示词库 · 常用智能体提示词分类检索">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:locale" content="__OG_LOCALE__">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GUAN 提示词库 · 按场景分类的常用提示词">
 <meta name="twitter:description" content="从工程实现到学术写作，反复验证过的提示词按场景分类，搜索即取、复制即用。">
-<meta name="twitter:image" content="https://prompt.guanjihuan.com/assets/og.png">
-<link rel="canonical" href="https://prompt.guanjihuan.com/">
+<meta name="twitter:image" content="__OG_IMAGE__">
+<link rel="canonical" href="__CANONICAL__">
+__ALTERNATES__
 <meta name="theme-color" content="#111111">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <script>
 try {
   var savedTheme = JSON.parse(localStorage.getItem('plib.theme.v1'));
   if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
-  var savedLanguage = JSON.parse(localStorage.getItem('plib.lang.v1'));
-  if (savedLanguage === 'en') document.documentElement.setAttribute('lang', 'en');
-} catch (e) { /* 使用默认暗色主题与中文 */ }
+} catch (e) { /* 使用默认暗色主题 */ }
 </script>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <script async src="https://stats.guanjihuan.com/tracker/tracker.min.js" data-site-id="site_2683c2401a511931"></script>
 </head>
 <body>
@@ -74,13 +73,13 @@ try {
 
     <div class="search-wrap" role="search">
       <svg class="search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-      <input id="search" type="search" placeholder="搜索全部提示词、标签或分类…" autocomplete="off" aria-label="搜索全部提示词，多个关键词用空格分隔" data-i18n-placeholder="搜索全部提示词、标签或分类…" data-i18n-aria-label="搜索全部提示词，多个关键词用空格分隔">
+      <input id="search" type="search" placeholder="搜索全部提示词、标签或分类…" autocomplete="off" maxlength="300" aria-label="搜索全部提示词，多个关键词用空格分隔" data-i18n-placeholder="搜索全部提示词、标签或分类…" data-i18n-aria-label="搜索全部提示词，多个关键词用空格分隔">
       <kbd class="search-kbd" aria-hidden="true" hidden>/</kbd>
       <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" data-i18n-aria-label="清空搜索" hidden><svg><use href="#i-close"></use></svg></button>
     </div>
 
     <div class="topbar-actions">
-      <button id="btn-language" class="lang-btn" type="button" title="Switch to English" aria-label="EN: Switch to English" lang="en">EN</button>
+      <a id="btn-language" class="lang-btn" href="__TOGGLE_HREF__" title="__TOGGLE_TITLE__" aria-label="__TOGGLE_TITLE__" lang="__TOGGLE_LANG__"><span class="lg-full">__TOGGLE_LABEL__</span><span class="lg-short">__TOGGLE_SHORT__</span></a>
       <button id="btn-fav" class="icon-btn" type="button" title="查看我的收藏" aria-label="查看我的收藏" aria-pressed="false">
         <svg><use href="#i-star"></use></svg>
       </button>
@@ -94,8 +93,8 @@ try {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow"><span></span> <b data-i18n="提示词工作台">提示词工作台</b></p>
-    <h1 id="hero-title"><span class="hero-title-main" data-i18n="需求即提示词">需求即提示词</span><span data-i18n="下一次对话，从一条好提示词开始">下一次对话，从一条好提示词开始</span></h1>
-    <p class="hero-desc" data-i18n="把需求说清楚，提示词就写好了。从工程实现到学术写作，把反复验证过的提示词按场景归类整理。无需登录，复制即用。">把需求说清楚，提示词就写好了。从工程实现到学术写作，把反复验证过的提示词按场景归类整理。无需登录，复制即用。</p>
+    <h1 id="hero-title"><span class="hero-title-main" data-i18n="需求即提示词">需求即提示词</span><span data-i18n="下一次对话，从把需求说清楚开始">下一次对话，从把需求说清楚开始</span></h1>
+    <p class="hero-desc" data-i18n="做法与验收标准按场景备好，从工程实现到学术写作反复验证过。无需登录，复制即用。">做法与验收标准按场景备好，从工程实现到学术写作反复验证过。无需登录，复制即用。</p>
   </div>
   <div class="hero-panel">
     <div class="hero-stats" aria-label="内容统计" data-i18n-aria-label="内容统计">
@@ -134,7 +133,7 @@ try {
       </div>
     </div>
 
-    <div class="filter-bar" id="filter-bar" aria-label="当前筛选条件" data-i18n-aria-label="当前筛选条件" hidden></div>
+    <div class="filter-bar" id="filter-bar" aria-label="当前筛选条件" data-i18n-aria-label="当前筛选条件"></div>
 
     <section class="copy-panel" id="copy-panel" aria-label="复制设置" data-i18n-aria-label="复制设置" hidden>
       <div class="copy-panel-head"><div><strong data-i18n="复制时自动处理">复制时自动处理</strong><p data-i18n="复制提示词时自动套用，保存在本机。">复制提示词时自动套用，保存在本机。</p></div><button id="btn-reset-options" class="text-btn" type="button" data-i18n="恢复默认">恢复默认</button></div>

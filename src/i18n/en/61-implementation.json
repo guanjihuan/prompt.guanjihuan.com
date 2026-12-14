@@ -1,0 +1,44 @@
+{
+  "category": {
+    "name": "Implementation and Iteration",
+    "desc": "Build what the requirements ask for: implement a new project or a new feature, stay with the mainstream approaches, keep the behavior consistent across multiple devices, and iterate until the criteria are met"
+  },
+  "prompts": {
+    "p001": {
+      "title": "Implement the Project or a New Feature",
+      "tags": ["Initiation", "Implementation"],
+      "short": "Implement this project or feature as the requirements ask, without changing existing behavior.",
+      "content": "Build this project or feature so it actually works, solving the specific problem the requirements spell out, for the people who will really use it, without changing how anything behaves today. Familiarize yourself with the current structure and constraints, then pick the simplest approach that fits the project's style. Deliver a list of changes and the verification results, and add tests for the new paths."
+    },
+    "p-ae9fea267e5b676a": {
+      "title": "Implement Using Standard Approaches",
+      "tags": ["Initiation", "Implementation", "Approach"],
+      "short": "Build it on mature industry practice and write down the reasons for key trade-offs.",
+      "content": "Put the new project on mainstream industry practice, so it holds up when someone else looks at it rather than relying on personal taste. Use the usual approach for the design, stay away from obscure methods nobody maintains, and write down why you made each important trade-off. Deliver the implementation along with the design notes, and the results of an item-by-item check."
+    },
+    "p003": {
+      "title": "Implement Across Multiple Platforms with Consistent Behavior",
+      "tags": ["Multiple Devices", "Consistency"],
+      "short": "Make the feature behave the same on both platforms, and deliver a comparison matrix and retest results.",
+      "content": "Make this feature behave the same on the client and on the web, so the two do not drift apart. Share one copy of the core logic between them, push the platform differences into an adapter layer, and line up the fields, validation rules, and error messages one by one. Deliver both implementations with a comparison matrix, and retest the same inputs on both to show they behave identically."
+    },
+    "p-8a8996b920548e44": {
+      "title": "Build a Verifiable Core When the Direction Is Unsettled",
+      "tags": ["Core", "Direction", "Verification"],
+      "short": "While the direction is open, build a core that shows whether it is right, then grow outward from it.",
+      "content": "When the direction is still open, do not write the whole plan yet: build a small core that runs on its own and can be judged right or wrong. Use that core to test the assumptions that matter, then grow outward from it. Deliver the core implementation, what it settled, and the grounds for growing it further."
+    },
+    "p-8b688a99254b1662": {
+      "title": "Iterate Until Acceptance Criteria Are Met",
+      "tags": ["Iteration", "Acceptance", "Loop"],
+      "short": "Keep checking and changing until the criteria are met, and stop after two rounds with no real progress.",
+      "content": "Make the output actually meet the acceptance criteria, and if two rounds in a row produce no real improvement, stop and say clearly what is in the way. Each round, take the biggest remaining gap against the acceptance criteria and shrink that first. If the acceptance criteria were never written down, draft them from the requirements first. Deliver a record of what changed each round and the final comparison against the acceptance criteria."
+    },
+    "p-f773f49768a9e395": {
+      "title": "Find the Parts of the Project That Were Never Finished",
+      "tags": ["Gaps", "Action Items", "Completion"],
+      "short": "Find the unfinished features, empty branches, and to-do code, then complete them by impact.",
+      "content": "Get the half-finished parts of the project finished. Look for features that were never implemented, branches left empty, code marked to-do, and flows that were never connected, then complete them in order of how much they matter. Deliver the list of gaps, where each one was filled in, and the verification results."
+    }
+  }
+}

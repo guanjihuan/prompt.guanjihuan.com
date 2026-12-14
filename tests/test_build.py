@@ -33,6 +33,10 @@ class BuildTests(unittest.TestCase):
         self.assets.mkdir()
         (self.assets / "app.js").write_text("console.log('ok');\n", encoding="utf-8")
         (self.assets / "style.css").write_text("body{}\n", encoding="utf-8")
+        (self.src / "404.html").write_text(
+            '<!doctype html><html><head><link rel="stylesheet" href="assets/style.css">'
+            '</head><body><a href="/">回到首页</a></body></html>',
+            encoding="utf-8")
         self.write_template()
         self.originals = {
             name: getattr(site_build, name)
@@ -157,6 +161,83 @@ class BuildTests(unittest.TestCase):
         data = json.loads(match.group(1))
         self.assertEqual(hostile, data["categories"][0]["prompts"][0]["content"])
 
+    def test_html_comment_in_body_cannot_break_out_of_the_data_block(self):
+        """正文里出现 `<!--` 会让 HTML 解析器进入 script-data-double-escaped 状态，
+        之后真正的 </script> 不再闭合数据块，整页从数据处起全变成脚本文本。"""
+        hostile = "先写 <!-- 再写 <script>window.bad=true</script> 收尾"
+        self.write_category("01-a.md", "a", "甲", "A", [
+            {"id": "p001", "title": "安全注入", "content": hostile},
+        ])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(0, site_build.build(write=True))
+        html = (self.dist / "index.html").read_text(encoding="utf-8")
+        match = re.search(
+            r'<script id="prompt-data" type="application/json">(.*?)</script>',
+            html,
+            re.S,
+        )
+        self.assertIsNotNone(match, "数据块被正文里的 <!-- 撑开了")
+        data = json.loads(match.group(1))
+        self.assertEqual(hostile, data["categories"][0]["prompts"][0]["content"])
+
+    def test_unclosed_code_fence_is_rejected(self):
+        """代码块没闭合时，后面的条目会被并进上一条，构建必须报错而不是照旧通过。"""
+        (self.prompts / "01-a.md").write_text(
+            "---\nid: a\nname: 甲\nicon: \"A\"\ndesc: 测试分类\nsection: 测试\norder: 1\n---\n\n"
+            "## 条目甲\n<!-- id: p001 -->\n<!-- t: 测试 -->\n\n"
+            "正文带一个没闭合的代码块：\n\n```python\nprint(1)\n\n"
+            "## 条目乙\n<!-- id: p002 -->\n<!-- t: 测试 -->\n\n"
+            "第二条的正文。\n",
+            encoding="utf-8")
+        errors = []
+        site_build.collect(errors)
+        self.assertTrue(any("代码块没有闭合" in error for error in errors),
+                        "未闭合的代码块没有被报出来：%s" % errors)
+
+    def test_metadata_inside_body_cannot_overwrite_the_entry(self):
+        """正文里的 <!-- id: / t: --> 是提示词的一部分，不能改写条目的稳定 id 与标签。"""
+        (self.prompts / "01-a.md").write_text(
+            "---\nid: a\nname: 甲\nicon: \"A\"\ndesc: 测试分类\nsection: 测试\norder: 1\n---\n\n"
+            "## 条目甲\n<!-- id: p001 -->\n<!-- t: 决策, 拆解 -->\n\n"
+            "先给结论，再补依据。\n\n"
+            "<!-- id: p999 -->\n<!-- t: 伪造标签 -->\n\n"
+            "补充说明这一段。\n",
+            encoding="utf-8")
+        categories, _ = self.collect()
+        prompt = categories[0]["prompts"][0]
+        self.assertEqual("p001", prompt["id"])
+        self.assertEqual(["决策", "拆解"], prompt["tags"])
+        self.assertIn("<!-- id: p999 -->", prompt["content"])
+
+    def test_metadata_after_a_blank_line_is_body_not_header(self):
+        """正文以空行开头时，后面那条 <!-- id: --> 是正文，不能改写条目的稳定 id。
+
+        判据是「元信息后面那一行空行」：正文之前都有一行空行，
+        空行之后再来同形注释就按正文算。
+        """
+        (self.prompts / "01-a.md").write_text(
+            "---\nid: a\nname: 甲\nicon: \"A\"\ndesc: 测试分类\nsection: 测试\norder: 1\n---\n\n"
+            "## 条目甲\n<!-- id: p001 -->\n<!-- t: 决策, 拆解 -->\n\n"
+            "<!-- id: p999 -->\n<!-- t: 伪造标签 -->\n"
+            "正文第一行。\n",
+            encoding="utf-8")
+        categories, _ = self.collect()
+        prompt = categories[0]["prompts"][0]
+        self.assertEqual("p001", prompt["id"], "正文里的注释改写了条目的稳定 id")
+        self.assertEqual(["决策", "拆解"], prompt["tags"], "正文里的注释改写了标签")
+        self.assertIn("<!-- id: p999 -->", prompt["content"])
+        self.assertIn("正文第一行。", prompt["content"])
+
+    def test_tags_split_on_chinese_punctuation_too(self):
+        """标签分隔符要认中文逗号与顿号，否则「拆解，问题」会变成一个标签。"""
+        (self.prompts / "01-a.md").write_text(
+            "---\nid: a\nname: 甲\nicon: \"A\"\ndesc: 测试分类\nsection: 测试\norder: 1\n---\n\n"
+            "## 条目甲\n<!-- id: p001 -->\n<!-- t: 决策，拆解、验收 -->\n\n"
+            "先给结论，再补依据。\n",
+            encoding="utf-8")
+        categories, _ = self.collect()
+        self.assertEqual(["决策", "拆解", "验收"], categories[0]["prompts"][0]["tags"])
+
     def test_payload_is_compact_single_line_json(self):
         self.write_category("01-a.md", "a", "甲", "A", [
             {"id": "p001", "title": "条目甲", "content": "第一行\n第二行"},
@@ -185,8 +266,8 @@ class BuildTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(mapping, ensure_ascii=False), encoding="utf-8")
 
-    def read_payload(self):
-        html = (self.dist / "index.html").read_text(encoding="utf-8")
+    def read_payload(self, page="index.html"):
+        html = (self.dist / page).read_text(encoding="utf-8")
         match = re.search(
             r'<script id="prompt-data" type="application/json">(.*?)</script>',
             html, re.S,
@@ -206,12 +287,22 @@ class BuildTests(unittest.TestCase):
         self.write_section_translations({"测试": "Test section"})
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(0, site_build.build(write=True))
-        data = self.read_payload()
-        en = data["en"]
+        # 中文页不带英文数据：每个地址只带自己那一种语言
+        zh = self.read_payload()
+        self.assertNotIn("en", zh)
+        self.assertEqual("条目甲", zh["categories"][0]["prompts"][0]["title"])
+        # 英文页带英文译文，中文正文不带（标签要留：指令块按中文标签认）
+        en = self.read_payload("en/index.html")["en"]
         self.assertEqual("Item A", en["prompts"]["p001"]["title"])
         self.assertEqual("English body", en["prompts"]["p001"]["content"])
         self.assertEqual("Category A", en["categories"]["a"]["name"])
         self.assertEqual("Test section", en["sections"]["测试"])
+        en_page = self.read_payload("en/index.html")
+        self.assertNotIn("content", en_page["categories"][0]["prompts"][0])
+        # 对照页两版都带
+        both = self.read_payload("zh-en/index.html")
+        self.assertEqual("条目甲", both["categories"][0]["prompts"][0]["title"])
+        self.assertEqual("Item A", both["en"]["prompts"]["p001"]["title"])
 
     def test_missing_english_translation_blocks_build(self):
         self.write_category("01-a.md", "a", "甲", "A", [
@@ -387,6 +478,114 @@ class BuildTests(unittest.TestCase):
         self.assertTrue((target / "assets" / "app.js").exists())
 
 
+class PipelineSafetyTests(unittest.TestCase):
+    """产物管线的几处「静默坏掉」要挡住。
+
+    这些都用真实的 build.py 跑一遍：造一份带陷阱的临时站点，
+    看产物是不是正如预期。
+    """
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.src = self.root / "src"
+        (self.src / "prompts").mkdir(parents=True)
+        (self.src / "assets").mkdir()
+        (self.src / "assets" / "app.js").write_text("console.log(1);\n", encoding="utf-8")
+        (self.src / "assets" / "style.css").write_text("body{}\n", encoding="utf-8")
+        (self.src / "404.html").write_text("<!doctype html><html></html>", encoding="utf-8")
+        (self.src / "index.html").write_text(
+            '<!doctype html><html><head><link rel="canonical" href="__CANONICAL__">'
+            '<meta property="og:locale" content="__OG_LOCALE__">'
+            '<meta property="og:image" content="__OG_IMAGE__">'
+            '__ALTERNATES__</head><body>'
+            '<script id="prompt-data" type="application/json">/*__PROMPT_DATA__*/</script>'
+            '<script src="assets/app.js"></script></body></html>',
+            encoding="utf-8")
+        self.originals = {
+            name: getattr(site_build, name)
+            for name in ("SRC", "PROMPT_DIR", "ASSET_DIR", "DIST")
+        }
+        site_build.SRC = str(self.src)
+        site_build.PROMPT_DIR = str(self.src / "prompts")
+        site_build.ASSET_DIR = str(self.src / "assets")
+        site_build.DIST = str(self.root / "dist")
+
+    def tearDown(self):
+        for name, value in self.originals.items():
+            setattr(site_build, name, value)
+        self.temp.cleanup()
+
+    def write_prompt(self, body, pid="p-0123456789abcdef"):
+        (self.src / "prompts" / "00-t.md").write_text(
+            "---\nid: t\nname: 甲\nicon: \"A\"\ndesc: 测试分类\nsection: 测试\norder: 1\n---\n\n"
+            "## 条目甲\n<!-- id: %s -->\n<!-- t: 标签 -->\n<!-- s: 短版 -->\n\n%s\n" % (pid, body),
+            encoding="utf-8")
+
+    def payload_of(self, page):
+        html = (self.root / "dist" / page).read_text(encoding="utf-8")
+        m = re.search(r'<script id="prompt-data" type="application/json">(.*?)</script>', html, re.S)
+        return json.loads(m.group(1))
+
+    def test_prompt_text_is_not_rewritten_by_template_substitutions(self):
+        """正文里的占位符与资源路径不能被模板替换改掉。
+
+        数据是整页字符串替换之后才塞进去的：要是先塞数据，
+        正文里的 __ALTERNATES__ 会被换成 HTML，JSON 当场解析失败，
+        整页一条提示词都出不来；正文里的 assets/… 也会被当成资源引用改写，
+        三档语言就地对不上了。
+        """
+        self.write_prompt("用 __ALTERNATES__ 占位，并引用 assets/style.css 与 __MODE__。")
+        self.assertEqual(0, site_build.build(write=True))
+        data = self.payload_of("index.html")
+        content = data["categories"][0]["prompts"][0]["content"]
+        self.assertIn("__ALTERNATES__", content, "正文里的占位符被模板替换吃掉了")
+        self.assertIn("assets/style.css", content, "正文里的资源路径被改写了")
+        self.assertIn("__MODE__", content, "正文里的占位符被模板替换吃掉了")
+
+    def test_out_refuses_to_wipe_a_source_tree(self):
+        """--out 指向源码目录时必须拒绝：产物目录会被整个删掉再重建。"""
+        self.write_prompt("正文。")
+        site_build.DIST = str(self.src)
+        self.assertEqual(1, site_build.build(write=True))
+        self.assertTrue((self.src / "prompts" / "00-t.md").exists(), "源码目录被删了")
+
+    def test_missing_english_translations_only_emit_the_chinese_page(self):
+        """没有英文译文时只出中文档：出了也是两张正文被裁掉的空页面。"""
+        self.write_prompt("正文。")
+        self.assertEqual(0, site_build.build(write=True))
+        self.assertTrue((self.root / "dist" / "index.html").exists())
+        self.assertFalse((self.root / "dist" / "en").exists(),
+                         "没有英文译文却生成了英文档")
+        self.assertFalse((self.root / "dist" / "zh-en").exists(),
+                         "没有英文译文却生成了对照档")
+
+    def test_every_language_variant_lists_all_alternates(self):
+        """三档地址都要出现在 hreflang 里，且每页列的是同一组。
+
+        少了中英对照档，/zh-en/ 就只能从 sitemap 进，搜索引擎关联不上它。
+        """
+        self.write_prompt("正文。")
+        en_dir = self.src / "i18n" / "en"
+        en_dir.mkdir(parents=True)
+        (en_dir / "00-t.json").write_text(json.dumps({
+            "category": {"name": "Category A", "desc": "A test category."},
+            "prompts": {"p-0123456789abcdef": {
+                "title": "Item A", "tags": ["Tag"],
+                "short": "Short version.",
+                "content": "The full body of this item, long enough to be a real body."}},
+        }, ensure_ascii=False), encoding="utf-8")
+        (self.src / "i18n" / "sections.json").write_text(
+            json.dumps({"测试": "Testing"}, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(0, site_build.build(write=True))
+        wanted = {"/", "/en/", "/zh-en/"}
+        for page in ("index.html", "en/index.html", "zh-en/index.html"):
+            html = (self.root / "dist" / page).read_text(encoding="utf-8")
+            hrefs = set(re.findall(r'hreflang="[^"]+" href="https://prompt\.guanjihuan\.com([^"]*)"',
+                                   html))
+            self.assertEqual(wanted, hrefs, "%s 的 hreflang 没列全三档地址" % page)
+
+
 class StaticSiteTests(unittest.TestCase):
     """静态资源的自洽性检查：改页面时最容易悄悄坏掉的几处。"""
 
@@ -404,17 +603,21 @@ class StaticSiteTests(unittest.TestCase):
         return base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
 
     def test_theme_script_hash_matches_nginx_csp(self):
-        """改了主题引导脚本就要同步 nginx.conf 里的 CSP 哈希，否则主题会被拦掉。"""
-        digest = self.theme_script_hash(self.read("src", "index.html"))
-        # 404 页也带同一段脚本，两页共用一个哈希；不一致就会有一页被 CSP 拦下
-        self.assertEqual(digest, self.theme_script_hash(self.read("src", "404.html")))
-        self.assertIn(digest, self.read("deploy", "nginx.conf"))
+        """改了主题引导脚本就要同步 nginx.conf 里的 CSP 哈希，否则主题会被拦掉。
+
+        首页与 404 页的主题脚本可以不同（404 页还要按本机语言偏好定档位），
+        但两页各自的哈希都必须在 nginx 的放行名单里。
+        """
+        csp = self.read("deploy", "nginx.conf")
+        for page in ("src/index.html", "src/404.html"):
+            digest = self.theme_script_hash(self.read(*page.split("/")))
+            self.assertIn(digest, csp, "%s 的主题脚本哈希没写进 nginx.conf 的 CSP" % page)
 
     def test_not_found_page_links_and_assets_exist(self):
         page = self.read("src", "404.html")
         self.assertIn('href="/"', page)
         self.assertIn('name="robots" content="noindex"', page)
-        for ref in re.findall(r'(?:src|href)="(assets/[^"]+)"', page):
+        for ref in re.findall(r'(?:src|href)="(?:/)?(assets/[^"]+)"', page):
             self.assertTrue(ROOT.joinpath("src", ref).exists(), "404 页引用了不存在的资源：%s" % ref)
 
     def test_copied_assets_use_lf_line_endings(self):
@@ -442,9 +645,13 @@ class DocumentationNumberTests(unittest.TestCase):
         self.total = sum(len(c["prompts"]) for c in categories)
         self.cats = len(categories)
         self.by_section = {}
+        self.classes_by_section = {}
+        self.orders = sorted(c["order"] for c in categories)
         for c in categories:
             self.by_section.setdefault(c["section"], 0)
             self.by_section[c["section"]] += len(c["prompts"])
+            self.classes_by_section.setdefault(c["section"], 0)
+            self.classes_by_section[c["section"]] += 1
 
     def test_headline_total_matches_library(self):
         m = re.search(r"这里收录了 (\d+) 条", self.readme)
@@ -458,6 +665,28 @@ class DocumentationNumberTests(unittest.TestCase):
         self.assertIsNotNone(m, "README 里找不到分类数")
         self.assertEqual(self.cats, int(m.group(1)),
                          "README 写的分类数（%s）与实际（%d）对不上" % (m.group(1), self.cats))
+
+    def test_site_document_counts_match_library(self):
+        """docs/site.md 里的「N 个分区 / M 个分类」也要跟着库里走。
+
+        这份文档原先不在任何守卫的范围内：上面两条只读 README.md 与
+        docs/philosophy.md，site.md 的数字只能靠人记得回来改，
+        加分类时它最容易悄悄漂掉。
+
+        逐处核对而不是只取第一处：以后有人在 site.md 里第二次提到这组
+        数字（给某个功能单独标注一遍），search 只会盯住第一处，
+        后头那处漂了没人知道——这里改成 findall，每处都要对得上。
+        """
+        text = ROOT.joinpath("docs", "site.md").read_text(encoding="utf-8")
+        matches = re.findall(r"(\d+) 个分区 / (\d+) 个分类", text)
+        self.assertTrue(matches, "site.md 里找不到分区数与分类数")
+        for sections, cats in matches:
+            self.assertEqual(len(self.by_section), int(sections),
+                             "site.md 写的分区数（%s）与实际（%d）对不上"
+                             % (sections, len(self.by_section)))
+            self.assertEqual(self.cats, int(cats),
+                             "site.md 写的分类数（%s）与实际（%d）对不上"
+                             % (cats, self.cats))
 
     def test_short_variant_stats_match_philosophy_document(self):
         """体例文档里的简洁表达统计也要随内容一起更新。"""
@@ -480,6 +709,48 @@ class DocumentationNumberTests(unittest.TestCase):
             self.assertEqual(self.by_section[name], int(n),
                              "分区「%s」在 README 里写 %s 条，实际 %d 条"
                              % (name, n, self.by_section[name]))
+
+    def test_taxonomy_section_table_matches_library(self):
+        """taxonomy.md 的分区表逐行核对分类数与条数。"""
+        text = ROOT.joinpath("docs", "taxonomy.md").read_text(encoding="utf-8")
+        table = text.split("## 分区：一级按场景域", 1)[-1].split("## 分类：二级按任务簇", 1)[0]
+        rows = re.findall(r"^\| (\S+) \| ([A-Za-z ]+) \| (\d+) \| (\d+) \| .+ \|$", table, re.M)
+        self.assertTrue(rows, "taxonomy.md 里找不到分区表")
+        self.assertEqual(len(self.by_section), len(rows),
+                         "taxonomy.md 分区表有 %d 行，实际有 %d 个分区"
+                         % (len(rows), len(self.by_section)))
+        for name, _en, n_cats, n_items in rows:
+            self.assertIn(name, self.by_section, "taxonomy.md 分区表里的「%s」已不是库里的分区" % name)
+            self.assertEqual(self.classes_by_section[name], int(n_cats),
+                             "分区「%s」在 taxonomy.md 里写 %s 个分类，实际 %d 个"
+                             % (name, n_cats, self.classes_by_section[name]))
+            self.assertEqual(self.by_section[name], int(n_items),
+                             "分区「%s」在 taxonomy.md 里写 %s 条，实际 %d 条"
+                             % (name, n_items, self.by_section[name]))
+
+    def test_taxonomy_order_range_matches_library(self):
+        """taxonomy.md 写的 order 区间要盖住库里实际的 order。"""
+        text = ROOT.joinpath("docs", "taxonomy.md").read_text(encoding="utf-8")
+        match = re.search(r"现在 (\d+)~(\d+) 连续", text)
+        self.assertIsNotNone(match, "taxonomy.md 里找不到 order 区间")
+        self.assertEqual((self.orders[0], self.orders[-1]),
+                         tuple(int(v) for v in match.groups()),
+                         "taxonomy.md 写的 order 区间与库里实际的 %d~%d 对不上"
+                         % (self.orders[0], self.orders[-1]))
+        self.assertEqual(list(range(self.orders[0], self.orders[-1] + 1)), self.orders,
+                         "库里各分类的 order 不连续")
+
+    def test_site_doc_counts_match_library(self):
+        """site.md 写的分区数与分类数要跟库里一致。"""
+        text = ROOT.joinpath("docs", "site.md").read_text(encoding="utf-8")
+        match = re.search(r"(\d+) 个分区 / (\d+) 个分类", text)
+        self.assertIsNotNone(match, "site.md 里找不到分区数与分类数")
+        self.assertEqual(len(self.by_section), int(match.group(1)),
+                         "site.md 写的分区数（%s）与实际（%d）对不上"
+                         % (match.group(1), len(self.by_section)))
+        self.assertEqual(self.cats, int(match.group(2)),
+                         "site.md 写的分类数（%s）与实际（%d）对不上"
+                         % (match.group(2), self.cats))
 
 
 if __name__ == "__main__":

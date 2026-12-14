@@ -1,0 +1,122 @@
+{
+  "category": {
+    "name": "Project Audit and Fixes",
+    "desc": "Problems of the project as a whole: a read-only sweep (dimension-by-dimension troubleshooting, the real load, the project's own rules, a cold-start recheck, the blast radius) and the fixes that follow (reproduce and repair, close off the root cause, confirm no regression). For the code-level checks, see Code Quality Checks"
+  },
+  "prompts": {
+    "p-3f7c1a92be40d568": {
+      "title": "Inspect Dimension by Dimension and Rank the Fixes",
+      "tags": ["Inspection", "Checklist", "Troubleshooting"],
+      "short": "Check the project along each dimension, list the issues by severity, and give the fix order without touching files.",
+      "content": "Lay all the problems out at once and put them in the order they should be fixed, going through the project across structure, correctness, performance, maintainability, and documentation, and for each issue giving the evidence, what triggers it, and what it affects. Judge only by the repository as it stands, its tests, and its docs. Do not retell how the work got there and do not change any file. Deliver the inspection report, the fix order, and the reasoning behind it."
+    },
+    "p-4409fd4705a0677a": {
+      "title": "Audit Stability Under a Realistic Load",
+      "tags": ["Audit", "Load", "Stability"],
+      "short": "Set the acceptance criteria before starting, run under a realistic load, and do not loosen them afterwards.",
+      "content": "Make the project hold up under the way it is really used. Before starting, settle the acceptance criteria: response time, error rate, and whether the data stays consistent, then run it under a load close to real use and do not loosen the acceptance criteria because the numbers come out disappointing. Deliver the measured data, the result of checking against each criterion, and the items that fell short."
+    },
+    "p-aa8f721185187123": {
+      "title": "Check Against the Project's Own Rules",
+      "tags": ["Conventions", "Consistency", "Rationale"],
+      "short": "Find the project's own rules and use them as the ruler for the code and config.",
+      "content": "First find the conventions this project sets for itself, then hold the code and the config against them as a ruler. Do not pick faults by outside habit. Where something does not match, list the places that should change to follow the project's own rules and let a person decide whether to change them. Deliver the rules you found, the places to change, and the result of checking against them."
+    },
+    "p-2f70b9d4c8a1e635": {
+      "title": "Assess the Blast Radius Before Changing Anything",
+      "tags": ["Impact", "Changes", "Assessment"],
+      "short": "Set the criteria for the blast radius before starting, then find who calls this code and what depends on it.",
+      "content": "Set the criteria for what counts as in range before starting, then find out who calls the target code, where the data flows, and which configuration and docs depend on it. List the affected parts and the places to change, each with the reasoning behind it, and do not leave items off because the reach turns out bigger than expected. Deliver the list of affected parts, the reasoning behind each, and the places to change next."
+    },
+    "p-d308fee1629c41a6": {
+      "title": "Recheck the Project in a Cold Session",
+      "tags": ["Recheck", "Cold Start", "Objectivity"],
+      "short": "Recheck the project in a fresh session that inherits no earlier context.",
+      "content": "Keep the review from being carried along by assumptions the development process already settled. Run the recheck in a new session that inherits no earlier context, and judge only by the state of the repository, the tests and the documentation, checking every part for errors and reviewing the design. Do not change any file yet. Deliver the issue list ordered by severity with the locations and the reasoning, plus the parts most in need of adjustment and why."
+    },
+    "p-df377b05570a8b14": {
+      "title": "Find Where Data and State Disagree",
+      "tags": ["Data", "State", "Consistency"],
+      "short": "Trace the write, read, and state paths, and fix where data and state disagree.",
+      "content": "Stop data and state from contradicting each other. Follow the write, read, and state transition paths and find the places where an update was missed, where a cache disagrees with its source, or where stale state is left behind, then change them and test again. Deliver the places that disagreed, why each one disagreed, and the results of running the tests again."
+    },
+    "p-7a9137254622da47": {
+      "title": "Find the Errors Hidden in Edge Cases and Empty Values",
+      "tags": ["Edge Cases", "Empty Values", "Error Hunting"],
+      "short": "Run it with empty values, empty collections, oversized input, and repeated submissions, then fix what slips through.",
+      "content": "Stop the edge cases that are easy to miss from failing quietly. Run the project with empty values, empty collections, oversized input, and repeated submissions, find the places that do not handle these or handle them wrong, and fix them on the spot. Deliver the trigger conditions, where you changed things, and the results of running the tests again."
+    },
+    "p-bf7c0253b6847510": {
+      "title": "Fill in the Parts the Project Should Have",
+      "tags": ["Completion", "Documentation", "Testing"],
+      "short": "Compare the project against the docs, tests, config, and error handling it should have, and fill in what is missing.",
+      "content": "Stop the project from missing the parts it is supposed to have. First set out what this project ought to have: the docs, the tests, the configuration items, and the error handling, then compare it with what is there now and fill in what is missing, item by item. Deliver a list of what was filled in, where it was changed, and the verification results."
+    },
+    "p-6b2d07e5f3c91a4d": {
+      "title": "Find Errors with Real Inputs and Fix Them",
+      "tags": ["Error Hunting", "Fixes", "Verification"],
+      "short": "Run it with real inputs and edge cases, fix what reproduces, and check the fix.",
+      "content": "Find the errors that really happen in this project and fix them, not just list them. Run it with real inputs and edge cases, tell apart a functional bug, a data bug, and missing error handling, and fix on the spot whatever reproduces reliably. Deliver the error list, where you changed things, and the results of running the tests again, and say which errors could not be reproduced and so were left alone."
+    },
+    "p-5e8a63c1d70f9b24": {
+      "title": "Tell Real Problems from Preferences Before Acting",
+      "tags": ["Judgment", "Triage", "Fixes"],
+      "short": "Sort real defects from personal preference, change only what has evidence, and say why you left the rest.",
+      "content": "Before touching anything, work out which of the reported problems are worth changing. Go through them one by one and check whether each reproduces reliably and has clear evidence behind it, keep real defects apart from personal preference, and change only the part that has evidence. Deliver the classification of problems, where you changed things, and why you left the rest alone, with the verification results."
+    },
+    "p-8d36a05b2f7c491e": {
+      "title": "Confirm No New Problems Appear After the Change",
+      "tags": ["Self-Check", "Regression", "Changes"],
+      "short": "After the change, walk the affected features again and confirm nothing new broke.",
+      "content": "Make sure no change leaves a new problem behind. After the change, walk through the affected existing features the way people really use them and confirm the behavior is the same, the edge cases still work, and the error messages are still there, adding a test that stops the problem coming back if that is needed. Deliver the list of what you checked, the result for each item, and the run record of any test you added."
+    },
+    "p-47c9e5b0a3d86f12": {
+      "title": "Plan the Fix Before Starting",
+      "tags": ["Approach", "Completeness", "Rework"],
+      "short": "Work out the whole fix before editing, then do it in one pass.",
+      "content": "Keep one problem from needing several rounds of fixing. Work out in one go where to change, which files it touches, and what the result should look like, including the calls, configuration, and documentation that go with it, then do it that way in a single pass. Deliver the full description of the approach, the list of changes, and the verification results."
+    },
+    "p-07665fea286a10fa": {
+      "title": "Bring the Project Up to All Four Standards",
+      "tags": ["Inspection", "Optimization", "Project"],
+      "short": "Bring structure, performance, consistency, and maintainability up to a target you set first.",
+      "content": "Make the project hold up on structure, performance, consistency, and maintainability. Set a target state for each of the four, work out how far the current state is from that target, close each gap, and confirm the external behavior is unchanged. Deliver the target comparison for the four dimensions, the list of changes, and the verification results."
+    },
+    "p-b477ee4d24de95cb": {
+      "title": "Set the Acceptance Criteria Before Checking and Fixing",
+      "tags": ["Acceptance Criteria", "Inspection", "Fixes"],
+      "short": "Set the acceptance criteria before starting and check against the same standard after the fixes.",
+      "content": "Before starting, decide what this round is supposed to achieve. Look for the gap against that standard while you check, then check against the same standard again once the changes are in, and do not move the standard because the result is disappointing. Deliver the acceptance criteria, the list of problems, and the result of the second check."
+    },
+    "p-96e64670e7079cd4": {
+      "title": "Trace the Root Cause and Close the Path",
+      "tags": ["Root Cause", "Fixes", "Troubleshooting"],
+      "short": "Reproduce it, trace upstream to the root cause, and close the path that triggers it.",
+      "content": "Do not stop at the layer where the error showed up: reproduce the problem, then trace upstream to the root cause. Close off the path that triggers it as well, so the same spot does not fail again. Deliver the reasoning behind the root cause, where you changed things, and the result showing it does not come back."
+    },
+    "p-ec730a919aa8b36a": {
+      "title": "Find the Errors and Tidy Up in One Pass",
+      "tags": ["Inspection", "Tidying", "Fixes"],
+      "short": "Find the errors and the rough spots together, change both, and keep the outside behavior the same.",
+      "content": "Find the errors that are there and the places worth tidying in the same pass, and change both. Keep the tidying inside the implementation so the behavior outside stays the same, and state the reason behind each change. Deliver where you changed things, the reason behind each one, and the verification results."
+    },
+    "p012": {
+      "title": "Inspect the Whole Project and Fix Problems on the Spot",
+      "tags": ["Inspection", "Fixes"],
+      "short": "Sweep the whole project, fix what should be fixed on the spot, and sort the rest by benefit and cost.",
+      "content": "Go through the whole project and fix on the spot whatever should be fixed. Cover the architecture, the code, the tests, and the docs, and for each problem you find point at the code location or the actual behavior. Sort them by what they are worth against what they cost to fix. Deliver the list of fixes and the improvements in that order, marking the ones that can wait."
+    },
+    "p-33ef6019b78e0300": {
+      "title": "Check the Whole Project and Fix What You Can",
+      "tags": ["Inspection", "Fixes", "Sorting"],
+      "short": "Go through the whole project, fix what you can, and rank the rest for me to decide.",
+      "content": "Go through the whole project from end to end and fix on the spot what can be fixed. Sort the ones that cannot be fixed by how much they matter and hand them over for you to decide on, and say why anything was left alone for now. Deliver the list of problems, where you changed things, and the reason for leaving the rest."
+    },
+    "p-028d0f6d42f1d5de": {
+      "title": "Read It Through Before Deciding What to Change",
+      "tags": ["Reading", "Judgment", "Fixes"],
+      "short": "Read the project through, split what should change from what should not, and change only the sure parts.",
+      "content": "Read the whole project through first and sort out what should change from what can stay as it is, giving the reason for each. Change the ones you are sure about and leave the ones you are not. Deliver the conclusions from reading, where you changed things, and the list of items still open."
+    }
+  }
+}

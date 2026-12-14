@@ -1,38 +1,38 @@
 {
   "category": {
-    "name": "Job Applications and Career Choices",
-    "desc": "Role fit and gaps, work experience and achievements, resumes and cover letters, interview questions and answers, and comparing job opportunities"
+    "name": "Job Hunting and Career Choice",
+    "desc": "The job-seeker's side: the job fit and the gap, the experience and the achievements, the resume and the cover letter, the interview questions and answers, and the choice between the opportunities. For the employer's side, see Hiring and Staffing"
   },
   "prompts": {
     "p-ae477e45c86abc2c": {
       "title": "Analyze Job Fit and Gaps",
-      "tags": ["Job Search", "Role", "Fit"],
-      "short": "Compare the job requirements with your experience to identify matches, gaps, and whether the role is worth applying for.",
-      "content": "Before submitting a resume, get a clear picture of how well you fit the role. Compare each job requirement with your existing experience, distinguishing skills you already have, skills you can transfer, and skills you still lack. Do not treat every phrase in the job posting as a hard requirement. Deliver a fit comparison, evidence still needed, and an application recommendation, flagging any conditions that need confirmation from the employer."
+      "tags": ["Job Search", "Job Description", "Fit"],
+      "short": "Compare what the job asks for against what I have done, and tell me if it is worth applying.",
+      "content": "Before I send a resume, tell me how well I fit the job. Go through each requirement and match it against my experience, sorting them into what I already have, what I can transfer, and what is still missing, and do not read every phrase in the posting as a hard requirement. Deliver the fit comparison, the evidence I still need to gather, and a recommendation on whether to apply, flagging anything I should confirm with the employer."
     },
     "p-cbc72837b003f9a2": {
       "title": "Organize Work Experience and Achievements",
       "tags": ["Experience", "Achievements", "Job Search"],
-      "short": "Organize past experience into a bank of material covering task, action, and result, including numbers only when supported by evidence.",
-      "content": "Turn past experience into material you can draw on for both resumes and interview preparation. For each project or responsibility, organize the tasks, key actions, and results, and fill in the scale, duration, and your personal contribution. Include numbers only when supported by evidence. Deliver an experience material bank, an achievement list, and the information still to be supplied."
+      "short": "Turn my past jobs into material I can reuse, with numbers only where I have proof.",
+      "content": "Turn the past into material I can use for both the resume and the interview prep. For each project or responsibility, sort out the task, what I actually did, and the result, and fill in the scale, the time it took, and my own part in it, writing down a number only when I can back it up. Deliver the material library, the list of achievements, and what is still missing."
     },
     "p-d37a8fb4565dcf1d": {
       "title": "Write a Resume and Cover Letter",
       "tags": ["Job Search", "Resume", "Communication"],
-      "short": "Tailor a resume to the target role and write a cover letter that explains actual contributions rather than listing everything you did.",
-      "content": "Align the resume and cover letter with the target role instead of merely listing past activities. Select relevant experience based on the job requirements, explain what you did and what results it produced, and remove irrelevant material. Include a clearly structured cover letter. Deliver the resume text, cover letter, and a list of experience details that still need to be supplied."
+      "short": "Rewrite the resume for this job and add a cover letter, and make both say what I actually contributed.",
+      "content": "Make the resume and the cover letter point at this specific job instead of listing everything I have ever done. Pull out the experience the posting asks for, say what I did and what came out of it in both the resume and the letter, drop what is irrelevant, and write a cover letter with a clear structure. Deliver the resume text, the cover letter, and the list of experience details I still need to fill in."
     },
     "p-ca67b854a587a446": {
       "title": "Prepare Interview Questions and Answers",
-      "tags": ["Interview", "Preparation", "Communication"],
-      "short": "Predict likely interview questions and prepare key points and delivery for each one.",
-      "content": "Focus interview preparation rather than relying on improvisation. First predict likely questions based on the role and resume. For each question, write key points, an example, and a one-sentence opening, then flag weak areas you cannot yet answer well. Deliver a question list, answer points for each question, and areas requiring further study."
+      "tags": ["Interview", "Preparation", "Expression"],
+      "short": "Guess what they will ask me, and prepare the key points and the wording for each one.",
+      "content": "Make the interview prep about the things that matter rather than improvising on the day. Work out from the role and the resume what is likely to come up, and for each question write the key points, an example, and a one-line way to open it, then mark the areas I still cannot answer. Deliver the question list, the answer points for each, and what I still need to study."
     },
     "p-409ebd07aa6da477": {
       "title": "Compare Job Opportunities and Make a Decision",
       "tags": ["Career Choice", "Comparison", "Decision-making"],
-      "short": "Compare several job opportunities side by side in terms of income, growth, stability, and impact on your life.",
-      "content": "Compare job opportunities in terms of their effects on your life and long-term development. Review responsibilities, growth, compensation and costs, team, and stability item by item, distinguishing written terms, verbal promises, and personal preferences. List any deal-breakers. Deliver a weighted comparison, risk list, and recommendation, flagging questions to resolve before signing."
+      "short": "Score each offer on responsibilities, growth, pay and cost, and stability, then pick one.",
+      "content": "Make the comparison land on my life and where it is heading, not just on paper. Go through responsibilities, growth, pay and cost, and how stable the team is, score each one, and keep the written terms, the verbal promises, and my own preferences apart, listing the things I would not accept. Deliver the score comparison table, the risk list, and a recommendation, flagging what to settle before signing."
     }
   }
 }

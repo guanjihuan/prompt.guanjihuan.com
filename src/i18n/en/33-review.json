@@ -1,74 +1,104 @@
 {
   "category": {
-    "name": "Peer Review and Self-Assessment",
-    "desc": "Review self-checks and peer comments, responses and tracking, journal selection and submission, conference abstracts, and defense Q&A"
+    "name": "Review and Self-Check",
+    "desc": "The reviewer's view before the submission: the rejection risks, the self-review, the peer review and the response, the journal choice, the cover letter and the checklist, the conference abstract and the defense, the pre-registration, the authorship, and the thesis submission material"
   },
   "prompts": {
     "p239": {
       "title": "Review a Manuscript and Identify Rejection Risks",
       "tags": ["Peer Review", "Review", "Constructive"],
-      "short": "Review the manuscript from a strict reviewer's perspective, listing prioritized comments and rejection risks.",
-      "content": "Identify the most likely reasons this manuscript would be rejected before submission. Review the manuscript, examining its concepts, novelty, and chain of logic. Distinguish problems with the conclusions from problems of presentation, and list the five issues most likely to cause rejection together with corrective actions. Deliver a risk table and a prioritized revision order, indicating the triggering scenario and corresponding location for each item."
+      "short": "Review the manuscript from a strict reviewer's angle, and list the issues most likely to get rejected and the risks.",
+      "content": "Make it clear before you submit where this manuscript is most likely to get rejected. Read it as a strict reviewer would, looking at the concepts, the novelty and the chain of logic, and separate the problems with the conclusions from the problems with the writing. Deliver the five issues most likely to cause a rejection and the fix for each, plus the risk table and the order to work through them, marking what would trigger each concern, where it sits, and whether it is a problem with the conclusions or with the writing."
     },
     "p240": {
       "title": "Iterate Through Self-Review and Revision",
       "tags": ["Peer Review", "Self-Review", "Iteration"],
-      "short": "Self-review before revising, addressing high-priority issues round by round and keeping records.",
-      "content": "Make the manuscript genuinely better after each self-review round. After the self-review finds problems, revise it round by round, handling only the high-priority problems in one direction per round, and re-check the affected arguments and data after each change. Iterate at most 5 rounds, stopping and keeping a record if there is no substantive improvement. Deliver the changes from each round, the verification results, and the remaining issues."
+      "short": "Self-review first, then revise, taking the high-priority problems round by round and recording each round.",
+      "content": "Make the manuscript genuinely better after every round of self-review. Once the review turns up the problems, work through them round by round, handling only the high-priority ones in one direction per round, and review the arguments and the data the change touches. Go through at most 5 rounds, and if a round brings no real improvement, stop and write down what happened. Deliver the changes from each round, the verification results and what is still open."
     },
     "p-bbfae97935c4c07d": {
       "title": "Write a Peer-Review Report",
       "tags": ["Review", "Peer", "Comments"],
-      "short": "Review the manuscript as a peer, providing prioritized comments and a recommendation.",
-      "content": "Give the manuscript's authors specific, actionable review comments. Independently assess whether the research question, methods, and conclusions hold. Identify each problem and its basis, and give a clear recommendation to accept, request major revisions, or reject. Deliver the review report and the locations of the evidence supporting the conclusions under review, flagging anything that cannot be assessed."
+      "short": "Review the manuscript as a peer reviewer, and give graded comments and a clear recommendation.",
+      "content": "Make sure the authors get comments they can act on. Review on your own whether the research question, the methods and the conclusions hold up, say where each problem is and what backs it up, and give a clear call: accept, major revision or reject. Deliver the review report and the places where the evidence for those conclusions sits, and flag the parts you cannot judge."
     },
     "p241": {
       "title": "Simulate Reviewer Reports and Responses",
       "tags": ["Peer Review", "Response", "Submission"],
-      "short": "Simulate conclusions from two reviewers, then write a response letter as the author.",
-      "content": "Simulate two independent reviewers assessing the manuscript, and write a point-by-point response letter on the author's behalf. Each reviewer must independently recommend acceptance, major revisions, or rejection, citing specific passages or data. In the response, address every comment and describe the corresponding revisions. Deliver two independent review reports and one complete response letter."
+      "short": "Have two reviewers give their verdicts, then write the response letter as the author.",
+      "content": "Make the two reviewers speak for themselves, then write the answer as the author would. Each of them assesses the manuscript on their own and gives an accept, major revision or reject call with the passage or the data behind it, and the response answers every comment and names the matching change. Deliver the two separate reviews and one complete response letter."
     },
     "p244": {
       "title": "Turn Reviewer Comments into a Tracking Table",
       "tags": ["Peer Review", "Follow-Through", "Tracking"],
-      "short": "Organize reviewer comments into a filterable tracking table that records status and locations.",
-      "content": "Give every request in the review a state and evidence behind it. Split each comment into a problem that can be handled on its own, keep the original comment number, and record the problem type, severity, the change to make, the location, and the completion state row by row. Deliver a filterable tracking table, and give the reason and the alternative for the comments you leave for now."
+      "short": "Turn the reviewer comments into a table you can filter, with the status and the location.",
+      "content": "Make every request from the reviewers carry a status and some evidence. Split each comment into one problem you can handle on its own, keep the original comment number, and record the type, the severity, the change to make, where to make it and whether it is done, row by row. Deliver the filterable table, and for the comments you leave for now say why and what you will do instead."
     },
     "p245": {
       "title": "Respond to Actual Reviewer Comments",
       "tags": ["Peer Review", "Response", "Revision"],
-      "short": "Restate each issue before giving the response and revisions; provide evidence and an alternative for any suggestion not adopted.",
-      "content": "Respond to the reviewer comments point by point while revising the manuscript accordingly. For each comment, first restate the issue accurately, then explain the response, the specific revisions, and where those revisions can be found. Correct the manuscript directly when a comment is valid; when a suggestion is not adopted, provide evidence and an alternative. Deliver the response letter, a comparison table of revisions, and any evidence still needed."
+      "short": "Restate each point before answering it, and give evidence and an alternative for anything you turn down.",
+      "content": "Answer the reviewer comments one by one and change the manuscript as you go. For each comment, restate the issue accurately first, then say how you respond, what you changed and where to find it. Where the comment holds, just fix it, and where you do not accept it, give the evidence and an alternative. Deliver the response letter, the table of the revisions and the evidence still to be gathered."
     },
     "p-a8832d72ef34c85d": {
       "title": "Identify Suitable Journals for Submission",
       "tags": ["Submission", "Journal", "Fit"],
-      "short": "Identify suitable journals for the paper based on scope, review timeline, fees, and publication risks.",
-      "content": "Find journals whose scope fits the paper and whose review and fee information can be verified. Check each candidate journal's subject scope, length limits, and figure and table requirements. Compare review timelines and fees, and investigate whether the journal has ceased publication or presents predatory-publishing risks. Deliver a candidate list, recommended ranking, and information sources, flagging promotional claims that cannot be verified."
+      "short": "Find journals whose scope fits the paper, with the review time, the fees and the publishing risks checked.",
+      "content": "Make the paper land at a journal whose scope fits and whose review and fee information you can actually check. Look at the scope, the length limits and the figure and table rules of each candidate, compare the review times and the fees, and check whether the journal has closed or looks predatory. Deliver the candidate list, the order you would send them in and where the information came from, and flag the claims you could not verify."
     },
     "p-82e147981bc0b720": {
       "title": "Write a Cover Letter and Submission Checklist",
       "tags": ["Cover Letter", "Submission", "Materials"],
-      "short": "Write a cover letter that explains the contribution and journal fit, and list the submission materials.",
-      "content": "Help the editor understand within a few minutes why this work deserves peer review. Explain the research question, core contribution, and advance over existing work, and describe how it fits the target journal's scope. Deliver the cover letter and a checklist of submission materials, identifying reviewers to be excluded and items that must be adapted to journal requirements."
+      "short": "Write a cover letter that says what is new and why it fits, and list the submission materials.",
+      "content": "Make the editor see in a few minutes why this work is worth sending out for review. Say what the research question is, what the core contribution is and how it moves past what has been done, and explain how it fits the scope of the target journal. Deliver the cover letter and the checklist of the materials, flagging the reviewers to avoid and the items that have to match the journal's own rules."
     },
     "p242": {
       "title": "Run a Pre-Submission Self-Check",
       "tags": ["Submission", "Self-Check", "Checklist"],
-      "short": "Check the manuscript item by item before submission, and give a checklist with the pass state and the fixes to make.",
-      "content": "Check the manuscript item by item against the requirements of the target journal or conference. Assess the evidence for the novelty claims, the reproducibility of the method, the data support, and the quality of the figures and tables, check whether the conclusions go beyond the evidence, and check the citations and the compliance statements. Deliver a checklist with the pass state, giving the location and the evidence for each item, and write the reason and the fix for the items that fail."
+      "short": "Check every item against the journal or conference rules, and deliver a checklist with the pass state and the fixes.",
+      "content": "Make the submission clear the bar the target journal or conference sets. Go through the requirements one by one, judging the evidence for the novelty, whether the method can be reproduced, whether there is enough data and whether the conclusions stay inside the evidence, then check the citations and the compliance statements, and record the agent's involvement and the human review in the disclosure. Deliver the list with a pass state on every item, the location and the evidence, and for the failures the reason and the fix."
     },
     "p-8e8af25306453d5c": {
       "title": "Write a Conference Abstract and Oral Presentation",
-      "tags": ["Conference", "Abstract", "Presentation"],
-      "short": "Write an abstract and oral presentation script for an academic conference, highlighting the problem and conclusions.",
-      "content": "Make the conference abstract and oral presentation explain the same problem and conclusions. Write the abstract according to the conference requirements, covering the problem, methods, key results, and significance. Structure the spoken script by time allocation, with an opening, argument, and closing. Deliver the abstract, spoken script, and time allocation, flagging sections that could not be finished if the presentation runs over time."
+      "tags": ["Conference", "Abstract", "Report"],
+      "short": "Write the abstract and the talk for a conference, keeping the same problem and conclusion in both.",
+      "content": "Make the abstract and the spoken talk carry the same problem and the same conclusion. Write the abstract to meet the conference requirements, covering the problem, the method, the key results and why it matters, and write the spoken script to fit the time slot with an opening, the argument and a closing. Deliver the abstract, the script and the timing breakdown, and flag the parts that will not fit if you run over."
     },
     "p-bd7c569f612fb5ff": {
       "title": "Prepare Defense Questions and Answers",
       "tags": ["Defense", "Q&A", "Rehearsal"],
-      "short": "Simulate 10 defense questions, each with key points for the answer.",
-      "content": "Prepare a Q&A rehearsal for the defense of a paper or project. From the examiners' perspective, formulate the 10 questions most likely to be asked, organized into fundamentals, methods, and contributions. Include key answer points and possible follow-up questions for each. Deliver a question list and answer outlines, flagging questions that require additional evidence."
+      "short": "Come up with the 10 questions the panel is most likely to ask, each with answer points and follow-ups.",
+      "content": "Make sure the defense has its answers ready. Ask the 10 questions an examiner is most likely to put, grouped into the basics, the method and the contribution, and give each one the key points to say and the follow-up question it might draw. Deliver the list of the questions and the answer outline, and mark the ones that still need evidence behind them."
+    },
+    "p-c7d11f6624bb9881": {
+      "title": "Treat Simulated Review Comments as a Checklist",
+      "tags": ["Peer Review", "Checklist", "Verification"],
+      "short": "Treat the simulated comments as a list of things to check, not as a verdict.",
+      "content": "Let the simulated review do the one job it can do. Take the comments as nothing more than a list of points worth checking, verify each one yourself, do not treat them as the verdict and do not expect them to imitate a real reviewer's taste, then make your own call on the points you pick up and write down why. Deliver the checklist, what the verification found and your own judgment."
+    },
+    "p-8d6ad8136f2e73f3": {
+      "title": "Pre-register the Study Plan",
+      "tags": ["Research", "Pre-Registration", "Analysis Plan"],
+      "short": "Register the hypotheses, the analysis plan and the sample size first, and leave a trail of any later change.",
+      "content": "Make the analysis plan come before the results. Register the hypotheses, the main outcome, the analysis plan, the sample size and the exclusion criteria in advance, and if anything changes afterwards, write down the reason and the date. Deliver the registration text, the link to it and the note of what changed later."
+    },
+    "p-2c39554e4d1ea205": {
+      "title": "Settle Authorship and Roles with the Co-Authors",
+      "tags": ["Collaboration", "Authorship", "Roles"],
+      "short": "Write down the name order, what each person did and how decisions get made, and get it agreed in writing.",
+      "content": "Make the collaboration rest on paper rather than on assumptions. List what each person actually did, the order of the names and how the group decides, including what happens when two of you disagree and who has the last word. Deliver the division of roles and the naming agreement, the decision rule and the record that everyone agreed to it."
+    },
+    "p-79ff8d979f7223ac": {
+      "title": "Prepare a Blind Manuscript and Check Format Compliance",
+      "tags": ["Submission", "Format", "Compliance"],
+      "short": "Check the manuscript against the target journal's structure and format rules, and deliver the list of fixes.",
+      "content": "Make the submission meet the rules the target journal has actually written down. List that journal's structure and length limits, the cap on the figures and tables, the reference style and the journal's anonymization requirements, then check the manuscript item by item and mark every part that does not comply along with the fix. Deliver the compliance checklist, the fix for each item and the points that still need the author to decide."
+    },
+    "p-8c25322ba5ee0e3e": {
+      "title": "Prepare a Thesis for Submission Review",
+      "tags": ["Thesis", "Submission", "Conventions"],
+      "short": "Check the consistency and the formatting conventions, and deliver the submission draft, the checklist and the defense key points.",
+      "content": "Turn a thesis into a draft that can go out for review. Check that each chapter matches the scope set at the proposal stage, verify the formatting, the figure and table numbering, and the references against the target degree requirements, and mark where the reviewers may press and which statements still lack the evidence. Deliver the submission draft, the checklist against the conventions, and a list of the key points for the defense."
     }
   }
 }
